@@ -10,13 +10,12 @@ import HowWeWorkSection from "@/components/how-we-work";
 import OtherBrandsSection from "@/components/other-brands";
 import WhyBrandsTrustSection from "@/components/why-brands-trust";
 import PricingSection from "@/components/pricing-section";
-import SplashScreen from "@/components/splash-screen";
 import SmoothScroll from "@/components/smooth-scroll";
 import TextReveal from "@/components/text-reveal";
 import TransitionSection from "@/components/transition-section";
 import CompanyReveal from "@/components/company-reveal";
 import WhatWeDoSection from "@/components/what-we-do";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -24,8 +23,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
-  const [heroEntered, setHeroEntered] = useState(false);
-  const [splashFinished, setSplashFinished] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [heroCovered, setHeroCovered] = useState(false);
   // The floating dock flips to a white pill while a dark service card is on screen.
@@ -44,15 +41,7 @@ export default function Home() {
     });
   }, []);
 
-  // Stable callbacks: an unstable handler identity used to re-run the splash
-  // timers on every parent render, which could keep the splash alive forever.
-  const handleTransitionStart = useCallback(() => setHeroEntered(true), []);
-  const handleSplashComplete = useCallback(() => setSplashFinished(true), []);
-
   useEffect(() => {
-    // Single refresh, only after the splash is gone and fonts/images settled.
-    // (Never refresh from inside a ScrollTrigger callback — that recurses.)
-    if (!splashFinished) return;
     let cancelled = false;
 
     // Re-assert the top position immediately before the first refresh, so no
@@ -75,7 +64,7 @@ export default function Home() {
     return () => {
       cancelled = true;
     };
-  }, [splashFinished]);
+  }, []);
 
   useEffect(() => {
     // One rAF-throttled scroll listener instead of a setState on every event.
@@ -114,21 +103,15 @@ export default function Home() {
 
   return (
     <>
-      {!splashFinished && (
-        <SplashScreen
-          onTransitionStart={handleTransitionStart}
-          onComplete={handleSplashComplete}
-        />
-      )}
       <main className="relative min-h-screen bg-white text-[#2d2f33] overflow-x-clip">
         {/* Lenis smooth scroll, synced to GSAP ScrollTrigger */}
         <SmoothScroll />
         {/* Masked line-slide reveal for section headings / body copy */}
-        <TextReveal enabled={splashFinished} />
+        <TextReveal enabled={true} />
         {/* Section 1: Hero Section — stays completely still; content slides over it */}
         <div className="sticky top-0 z-0">
           <HeroSection
-            isEntered={heroEntered}
+            isEntered={true}
             isNavVisible={!scrolledPastHero}
             paused={heroCovered}
           />
@@ -138,34 +121,34 @@ export default function Home() {
         {/* All content after the hero sits on an opaque layer so the sticky hero
           never shows through at the sides of max-width sections. */}
       <div className="relative z-10 bg-white">
-      <CompanyReveal enabled={splashFinished}>
+      <CompanyReveal enabled={true}>
           <TransitionSection />
-          <CompaniesSection enabled={splashFinished} />
+          <CompaniesSection enabled={true} />
         </CompanyReveal>
 
-        {/* Section 3: CEO & Platform Stats — pinned quote/stats after splash */}
-        <CeoSection enabled={splashFinished} />
+        {/* Section 3: CEO & Platform Stats — pinned quote/stats */}
+        <CeoSection enabled={true} />
 
         {/* Section 4: See Pricing & Availability */}
-        <PricingSection enabled={splashFinished} />
+        <PricingSection enabled={true} />
 
         {/* Section 5: How We Work (Folder Tabs) */}
-        <HowWeWorkSection enabled={splashFinished} />
+        <HowWeWorkSection enabled={true} />
 
         {/* Section 6: Client Reviews (Video Testimonials) */}
-        <ClientReviewSection enabled={splashFinished} />
+        <ClientReviewSection enabled={true} />
 
         {/* Section 7: What We Do (Signature Contrast Dark Showcase) */}
-        <WhatWeDoSection enabled={splashFinished} onDarkSlideChange={setDockInverted} />
+        <WhatWeDoSection enabled={true} onDarkSlideChange={setDockInverted} />
 
         {/* Section 8: Specialist Brands (KodeMount & KodeOrbit) */}
         <OtherBrandsSection />
 
         {/* Section 9: Digital Products (Case Studies Grid — Figma 565:576) */}
-        <DigitalProductsSection enabled={splashFinished} />
+        <DigitalProductsSection enabled={true} />
 
         {/* Section 10: Why Brands Trust Us (Figma 678:17744) */}
-        <WhyBrandsTrustSection enabled={splashFinished} />
+        <WhyBrandsTrustSection enabled={true} />
       </div>
 
         {/* Floating Bottom Navigation Dock */}

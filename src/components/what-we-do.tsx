@@ -87,12 +87,8 @@ export default function WhatWeDoSection({
           1,
           Math.max(0, (progress * TIMELINE_UNITS - RAIL_START_AT) / RAIL_DURATION),
         );
-        // Match the rail tween's power1.inOut ease so the dock flips exactly
-        // when the card under it changes.
-        const eased =
-          railProgress < 0.5
-            ? 2 * railProgress * railProgress
-            : 1 - Math.pow(-2 * railProgress + 2, 2) / 2;
+        // Linear 1:1 match with ease: "none"
+        const eased = railProgress;
         const railX = railStartX() + (railEndX() - railStartX()) * eased;
         // The screen point the dock sits over, expressed in the rail's design
         // coordinates (the rail is scaled by CSS `zoom`).
@@ -133,6 +129,14 @@ export default function WhatWeDoSection({
           start: "top 92%",
           end: "top top",
           scrub: 0.5,
+          onEnter: () => {
+            lastDark = true;
+            setDark(true);
+          },
+          onLeaveBack: () => {
+            lastDark = false;
+            setDark(false);
+          },
         },
       });
 
@@ -143,7 +147,7 @@ export default function WhatWeDoSection({
           end: "+=420%",
           pin: true,
           pinSpacing: true,
-          scrub: 0.9,
+          scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onEnter: (self) => syncDock(self.progress),
@@ -154,14 +158,14 @@ export default function WhatWeDoSection({
             setDark(false);
           },
           onLeaveBack: () => {
-            lastDark = false;
-            setDark(false);
+            lastDark = true;
+            setDark(true);
           },
         },
       });
 
-      tl.to(stage, { opacity: 0, ease: "power2.in", duration: 0.35 }, 0)
-        .to(rail, { x: () => railEndX(), ease: "power1.inOut", duration: RAIL_DURATION }, RAIL_START_AT);
+      tl.to(stage, { opacity: 0, ease: "power2.inOut", duration: 0.35 }, 0)
+        .to(rail, { x: () => railEndX(), ease: "none", duration: RAIL_DURATION, force3D: true }, RAIL_START_AT);
     }, rootRef);
 
     return () => {
@@ -200,7 +204,14 @@ export default function WhatWeDoSection({
 
         {/* Full service rail — exact 1:1 Figma 694:17772 interlocking card rail */}
         <div className="absolute inset-0 flex items-center overflow-hidden">
-          <div className="what-rail relative h-[1080px] w-[3688px] shrink-0" style={{ zoom }}>
+          <div
+            className="what-rail relative h-[1080px] w-[3688px] shrink-0 will-change-transform"
+            style={{
+              zoom,
+              transform: "translate3d(0,0,0)",
+              backfaceVisibility: "hidden",
+            }}
+          >
             {/* ---------------- CARD 1: UI/UX Design (Light) ---------------- */}
             <article
               className="absolute left-0 top-0 z-20 h-[1080px] w-[790px]"
@@ -239,13 +250,17 @@ export default function WhatWeDoSection({
                 </a>
 
                 {/* Desk with keyboard & wireframe sketchbook */}
-                <div className="absolute bottom-[121px] left-1/2 h-[475px] w-[502px] -translate-x-1/2 overflow-hidden rounded-[16px]">
+                <div
+                  className="absolute bottom-[121px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px]"
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                >
                   <Image
                     src="/what-we-do/raw_11.jpeg"
                     alt="UI/UX Design"
                     fill
                     sizes="502px"
                     className="object-cover"
+                    style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
                     priority
                   />
                 </div>
@@ -281,18 +296,25 @@ export default function WhatWeDoSection({
                   </svg>
                 </a>
 
-                {/* iPhone mockup on purple gradient with bottom frosted glass blur */}
-                <div className="absolute top-[484px] left-1/2 h-[475px] w-[502px] -translate-x-1/2 overflow-hidden rounded-[16px] bg-gradient-to-b from-[#f8f2fe] to-[#ce96ff]">
-                  <div className="absolute top-[23px] left-1/2 h-[507px] w-[275px] -translate-x-1/2">
+                {/* iPhone mockup on purple gradient */}
+                <div
+                  className="absolute top-[484px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px] bg-gradient-to-b from-[#f8f2fe] to-[#ce96ff]"
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                >
+                  <div
+                    className="absolute top-[23px] left-1/2 h-[507px] w-[275px]"
+                    style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                  >
                     <Image
                       src="/what-we-do/raw_0.png"
                       alt="App Development"
                       fill
                       sizes="275px"
                       className="object-cover"
+                      style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
                     />
                   </div>
-                  <div className="pointer-events-none absolute bottom-0 left-0 h-[160px] w-full backdrop-blur-[14px] bg-gradient-to-b from-transparent via-[rgba(0,0,0,0.25)] to-[rgba(0,0,0,0.25)]" />
+                  <div className="pointer-events-none absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent via-[rgba(0,0,0,0.25)] to-[rgba(0,0,0,0.45)]" />
                 </div>
               </div>
             </article>
@@ -335,17 +357,24 @@ export default function WhatWeDoSection({
                 </a>
 
                 {/* Tablet dashboard mockup on warm coral gradient */}
-                <div className="absolute bottom-[121px] left-1/2 h-[475px] w-[502px] -translate-x-1/2 overflow-hidden rounded-[16px] bg-gradient-to-b from-[#ffd9d0] to-[#fe6946]">
-                  <div className="absolute bottom-0 left-1/2 h-[380px] w-[502px] -translate-x-1/2">
+                <div
+                  className="absolute bottom-[121px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px] bg-gradient-to-b from-[#ffd9d0] to-[#fe6946]"
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                >
+                  <div
+                    className="absolute bottom-0 left-1/2 h-[380px] w-[502px]"
+                    style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                  >
                     <Image
                       src="/what-we-do/raw_1.png"
                       alt="Web Development"
                       fill
                       sizes="502px"
                       className="object-contain"
+                      style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
                     />
                   </div>
-                  <div className="pointer-events-none absolute bottom-0 left-0 h-[160px] w-full backdrop-blur-[14px] bg-gradient-to-b from-transparent via-[rgba(0,0,0,0.25)] to-[rgba(0,0,0,0.25)]" />
+                  <div className="pointer-events-none absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent via-[rgba(0,0,0,0.25)] to-[rgba(0,0,0,0.45)]" />
                 </div>
               </div>
             </article>
@@ -380,13 +409,17 @@ export default function WhatWeDoSection({
                 </a>
 
                 {/* Orange phone mockup on concrete steps */}
-                <div className="absolute top-[484px] left-1/2 h-[475px] w-[502px] -translate-x-1/2 overflow-hidden rounded-[16px] bg-gradient-to-b from-[#ffecd8] to-[#ff8200]">
+                <div
+                  className="absolute top-[484px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px] bg-gradient-to-b from-[#ffecd8] to-[#ff8200]"
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                >
                   <Image
                     src="/what-we-do/raw_6.png"
                     alt="AI Integration"
                     fill
                     sizes="502px"
                     className="object-cover"
+                    style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
                   />
                 </div>
               </div>
@@ -438,13 +471,17 @@ export default function WhatWeDoSection({
                 </a>
 
                 {/* Tote bag on bush under blue sky */}
-                <div className="absolute bottom-[121px] left-1/2 h-[475px] w-[502px] -translate-x-1/2 overflow-hidden rounded-[16px] bg-gradient-to-b from-[#ffecd8] to-[#ff8200]">
+                <div
+                  className="absolute bottom-[121px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px] bg-gradient-to-b from-[#ffecd8] to-[#ff8200]"
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                >
                   <Image
                     src="/what-we-do/raw_2.png"
                     alt="Logo & Branding"
                     fill
                     sizes="502px"
                     className="object-cover"
+                    style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
                   />
                 </div>
               </div>

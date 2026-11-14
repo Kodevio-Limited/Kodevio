@@ -30,9 +30,9 @@ const PHASES = [
     badge: "rgba(243, 175, 170, 0.25)",
     produces: ["Discovery Report", "User Personas", "Content Hierarchy"],
     icons: [
-      { name: "Figma", bg: "#F24E1E", letter: "F", svg: null as string | null },
-      { name: "Notion", bg: "#000000", letter: "N", svg: null },
-      { name: "Miro", bg: "#FFD02F", letter: "M", svg: null },
+      { name: "Figma", bg: "#1E1E1E", letter: "", svg: "/how-we-work/figma.svg" },
+      { name: "Notion", bg: "#000000", letter: "", svg: "/how-we-work/notion.svg" },
+      { name: "Miro", bg: "#FFDD33", letter: "", svg: "/how-we-work/miro.svg" },
     ],
   },
   {
@@ -45,9 +45,9 @@ const PHASES = [
     badge: "rgba(205, 179, 255, 0.25)",
     produces: ["Visual Direction", "UI Screens", "Design System"],
     icons: [
-      { name: "Figma", bg: "#A259FF", letter: "F", svg: null },
-      { name: "Spline", bg: "#FF3366", letter: "S", svg: null },
-      { name: "Adobe", bg: "#FF0000", letter: "A", svg: null },
+      { name: "Figma", bg: "#1E1E1E", letter: "", svg: "/how-we-work/figma.svg" },
+      { name: "Spline", bg: "#000000", letter: "", svg: "/how-we-work/spline.svg" },
+      { name: "Adobe", bg: "#FA0F00", letter: "", svg: "/how-we-work/adobe.svg" },
     ],
   },
   {
@@ -60,9 +60,9 @@ const PHASES = [
     badge: "rgba(171, 222, 254, 0.25)",
     produces: ["Code Base", "CMS Integration", "Component Docs"],
     icons: [
-      { name: "Next.js", bg: "#000000", letter: "N", svg: null },
-      { name: "Supabase", bg: "#3ECF8E", letter: "S", svg: null },
-      { name: "Tailwind", bg: "#06B6D4", letter: "T", svg: null },
+      { name: "Next.js", bg: "#000000", letter: "", svg: "/how-we-work/nextjs.svg" },
+      { name: "Supabase", bg: "#1C1C1C", letter: "", svg: "/how-we-work/supabase.svg" },
+      { name: "Tailwind", bg: "#0F172A", letter: "", svg: "/how-we-work/tailwind.svg" },
     ],
   },
   {
@@ -116,77 +116,80 @@ function FolderCard({
         />
       )}
 
-      <div className={compact ? "relative" : "absolute left-[36px] top-[45px] w-[848px]"}>
-        <h3
-          className={`font-['Satoshi'] font-bold text-[#2d2f33] ${
-            compact ? "text-[22px]" : "h-[46px] text-[33px] leading-[1.4]"
-          }`}
-        >
-          {phase.title}
-        </h3>
-        <p
-          className={`font-['Satoshi'] font-normal text-[#2d2f33] ${
-            compact ? "mt-2 text-[14px] leading-[1.5]" : "mt-[24px] h-[96px] w-[848px] text-[23px] leading-[1.4]"
-          }`}
-        >
-          {phase.description}
-        </p>
-      </div>
-
-      {/* White panel */}
-      <div
-        className={
-          compact
-            ? "relative mt-4 rounded-[12px] bg-white p-4"
-            : "absolute left-[36px] top-[246px] h-[342px] w-[838px] overflow-hidden rounded-[14px] bg-white"
-        }
-      >
-        <div className={`flex gap-[8.878px] ${compact ? "" : "pl-[35px] pt-[35px]"}`}>
-          {phase.icons.map((icon) => (
-            <div
-              key={icon.name}
-              className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-[18px]"
-              style={{
-                width: iconSize,
-                height: iconSize,
-                backgroundColor: icon.bg,
-              }}
-            >
-              {icon.svg ? (
-                <Image
-                  src={icon.svg}
-                  alt={icon.name}
-                  width={iconSize}
-                  height={iconSize}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <span className="text-[42px] font-bold text-white">{icon.letter}</span>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className={compact ? "mt-5" : "absolute left-[35px] top-[191px] w-[613px]"}>
-          <p
-            className={`font-['Satoshi'] font-medium text-[#989898] ${
-              compact ? "text-[12px]" : "text-[23px] leading-[1.4]"
+      {/* Folder Interior Content (faded when card is in the background stack) */}
+      <div className="folder-content relative h-full w-full">
+        <div className={compact ? "relative" : "absolute left-[36px] top-[45px] w-[838px]"}>
+          <h3
+            className={`font-['Satoshi'] font-bold text-[#2d2f33] ${
+              compact ? "text-[22px]" : "h-[46px] text-[33px] leading-[1.4]"
             }`}
           >
-            PRODUCES:
+            {phase.title}
+          </h3>
+          <p
+            className={`font-['Satoshi'] font-normal text-[#2d2f33] ${
+              compact ? "mt-2 text-[14px] leading-[1.5]" : "mt-[24px] h-[96px] w-[838px] text-[23px] leading-[1.4]"
+            }`}
+          >
+            {phase.description}
           </p>
-          <div className={`flex flex-nowrap gap-[12px] ${compact ? "mt-2" : "mt-[28px]"}`}>
-            {phase.produces.map((tag) => (
-              <span
-                key={tag}
-                className={`shrink-0 whitespace-nowrap rounded-[9px] font-['Satoshi'] font-medium text-[#4b4b4b] ${
-                  compact ? "px-2 py-1.5 text-[11px]" : "p-[12px] text-[23px] leading-[1.4]"
-                }`}
-                style={{ backgroundColor: phase.badge }}
+        </div>
+
+        {/* White panel */}
+        <div
+          className={
+            compact
+              ? "relative mt-4 rounded-[12px] bg-white p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)]"
+              : "absolute left-[36px] top-[246px] h-[342px] w-[838px] overflow-hidden rounded-[14px] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.05)]"
+          }
+        >
+          <div className={`flex gap-[12px] ${compact ? "" : "pl-[35px] pt-[35px]"}`}>
+            {phase.icons.map((icon) => (
+              <div
+                key={icon.name}
+                className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-[18px]"
+                style={{
+                  width: iconSize,
+                  height: iconSize,
+                  backgroundColor: icon.bg,
+                }}
               >
-                {tag}
-              </span>
+                {icon.svg ? (
+                  <Image
+                    src={icon.svg}
+                    alt={icon.name}
+                    width={iconSize}
+                    height={iconSize}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="text-[42px] font-bold text-white">{icon.letter}</span>
+                )}
+              </div>
             ))}
+          </div>
+
+          <div className={compact ? "mt-5" : "absolute left-[35px] top-[191px] w-[768px]"}>
+            <p
+              className={`font-['Satoshi'] font-medium text-[#989898] ${
+                compact ? "text-[12px]" : "text-[23px] leading-[1.4]"
+              }`}
+            >
+              PRODUCES:
+            </p>
+            <div className={`flex flex-nowrap gap-[12px] ${compact ? "mt-2 overflow-x-auto no-scrollbar pb-1" : "mt-[28px]"}`}>
+              {phase.produces.map((tag) => (
+                <span
+                  key={tag}
+                  className={`shrink-0 whitespace-nowrap rounded-[9px] font-['Satoshi'] font-medium text-[#4b4b4b] ${
+                    compact ? "px-2 py-1.5 text-[11px]" : "p-[12px] text-[23px] leading-[1.4]"
+                  }`}
+                  style={{ backgroundColor: phase.badge }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -244,20 +247,17 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
           }
 
           // Card states are set by GSAP only; hidden cards sit below the clip.
-          // On compact layouts the cards are shorter than their 640px stage,
-          // so a percentage offset is not enough to clear the clip — use a full
-          // pixel offset there instead.
-          const hiddenYPercent = compact ? 0 : 112;
-          const hiddenY = compact ? 900 : 0;
+          const hiddenYPercent = compact ? 0 : 115;
+          const hiddenY = compact ? 800 : 0;
 
           cards.forEach((card, i) => {
             gsap.set(card, {
               yPercent: i === 0 ? 0 : hiddenYPercent,
               y: i === 0 ? 0 : hiddenY,
-              scale: i === 0 ? 1 : 0.94,
-              opacity: 1,
-              rotationY: 0,
-              transformOrigin: "50% 50%",
+              scale: i === 0 ? 1 : 0.92,
+              opacity: i === 0 ? 1 : 0.6,
+              rotateX: i === 0 ? 0 : 4,
+              transformOrigin: "50% 80%",
               force3D: true,
             });
           });
@@ -266,12 +266,11 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
             scrollTrigger: {
               trigger: pinRef.current,
               start: "top top",
-              end: "+=260%",
+              end: "+=280%",
               pin: true,
               pinSpacing: true,
-              // A little more lag than before: the card glides after the wheel
-              // instead of tracking every raw scroll tick.
-              scrub: 1.05,
+              // Smooth gliding scrub with natural friction
+              scrub: 1.2,
               anticipatePin: 1,
               invalidateOnRefresh: true,
               onToggle: (self) => {
@@ -280,17 +279,36 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
             },
           });
 
-          // Card 1 stays put. Each next card lifts up over the stack, easing
-          // from 94% so the pop-up has a soft landing and settles 24px lower,
-          // leaving the layers underneath peeking out.
+          // Smooth cushioned pop-up with natural physical easing
           cards.forEach((card, i) => {
             if (i === 0) return;
+            // Fade out previous card's inner content so title/body never leaks into the tab strip
+            tl.to(
+              cards[i - 1].querySelector(".folder-content"),
+              { opacity: 0, duration: 0.35, ease: "power2.out" },
+              (i - 1) * 1.0,
+            );
             tl.fromTo(
               card,
-              { yPercent: hiddenYPercent, y: hiddenY, scale: 0.94 },
-              { yPercent: 0, y: i * 24, scale: 1, ease: "power2.out", duration: 1.15 },
-              (i - 1) * 0.9,
+              { yPercent: hiddenYPercent, y: hiddenY, scale: 0.92, opacity: 0.6, rotateX: 4 },
+              {
+                yPercent: 0,
+                y: i * (compact ? 12 : 22),
+                scale: 1,
+                opacity: 1,
+                rotateX: 0,
+                ease: "power3.out",
+                duration: 1.25,
+              },
+              (i - 1) * 1.0,
             );
+            if (i > 1) {
+              tl.to(
+                cards[i - 1],
+                { scale: 0.98, opacity: 0.88, ease: "power2.out", duration: 0.9 },
+                (i - 1) * 1.0 + 0.1,
+              );
+            }
           });
 
           // Release the pin as soon as the last card settles — no static hold.
@@ -348,7 +366,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
                 strategy call to post-launch scaling.
               </p>
             </div>
-            <div className="relative h-[640px] overflow-hidden">
+            <div className="relative h-[640px] overflow-hidden" style={{ perspective: "1200px" }}>
               {CARD_ORDER.map((phase) => (
                 <div key={phase.id} className="absolute inset-x-0 top-0">
                   <FolderCard phase={phase} compact />
@@ -389,7 +407,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
             </div>
 
             {/* Right folder stack — phase 4 ends on top */}
-            <div className="relative h-[700px] w-[910px] overflow-hidden">
+            <div className="relative h-[700px] w-[910px] overflow-hidden" style={{ perspective: "1400px" }}>
               {CARD_ORDER.map((phase) => (
                 <div key={phase.id} className="absolute inset-0">
                   <FolderCard phase={phase} compact={false} />

@@ -323,7 +323,7 @@ export default function OtherBrandsSection() {
           {/* Logo target bounding box */}
           <div
             ref={mountBoxRef}
-            className="relative size-[340px] sm:size-[440px] lg:size-[480px] flex items-center justify-center"
+            className="relative size-[min(340px,calc(100vw-48px))] sm:size-[440px] lg:size-[480px] flex items-center justify-center"
           />
 
           <h3 className="mt-6 font-[Poppins,sans-serif] text-[36px] sm:text-[45px] font-medium text-[#2d2f33] transition-colors duration-200 group-hover:text-[#2563eb]">
@@ -360,7 +360,7 @@ export default function OtherBrandsSection() {
           {/* Logo target bounding box */}
           <div
             ref={orbitBoxRef}
-            className="relative size-[340px] sm:size-[440px] lg:size-[480px] flex items-center justify-center"
+            className="relative size-[min(340px,calc(100vw-48px))] sm:size-[440px] lg:size-[480px] flex items-center justify-center"
           />
 
           <h3 className="mt-6 font-[Poppins,sans-serif] text-[36px] sm:text-[45px] font-medium text-[#2d2f33] transition-colors duration-200 group-hover:text-[#2563eb]">

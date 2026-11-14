@@ -112,28 +112,28 @@ export default function WhyBrandsTrustSection({ enabled = true }: { enabled?: bo
         {/* Bottom Row: Wide Card (1216px) + Dark Card (525px) */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-[23px] items-stretch mt-0 lg:mt-2">
           {/* Card 3: Future-Proof Code That Scales (Spans 8 cols on desktop) */}
-          <div className="trust-card group relative flex min-h-[440px] lg:min-h-[484px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#7d91f5] p-8 lg:p-11 shadow-[0px_1px_4px_rgba(0,0,0,0.08)] lg:col-span-8 transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(125,145,245,0.3)] hover:-translate-y-1">
-            <div className="relative z-10 max-w-[420px] lg:max-w-[460px]">
-              <h3 className="font-['Satoshi'] text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.2] text-white">
+          <div className="trust-card group relative flex min-h-[440px] lg:min-h-[484px] flex-col md:flex-row justify-between overflow-hidden rounded-[20px] bg-[#7d91f5] p-8 lg:p-11 shadow-[0px_1px_4px_rgba(0,0,0,0.08)] lg:col-span-8 transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(125,145,245,0.3)] hover:-translate-y-1">
+            {/* Left text column: constrained so it never touches the illustration */}
+            <div className="relative z-10 flex flex-col justify-between w-full md:max-w-[46%] lg:max-w-[48%] shrink-0">
+              <h3 className="font-['Satoshi'] text-[28px] sm:text-[34px] lg:text-[40px] font-medium leading-[1.2] text-white">
                 Future-Proof Code That Scales
               </h3>
-            </div>
-
-            <div className="relative z-10 max-w-[420px] lg:max-w-[460px] mt-8">
-              <p className="font-['Satoshi'] text-[18px] sm:text-[22px] lg:text-[24px] font-normal leading-[1.4] text-white">
+              <p className="mt-6 md:mt-8 font-['Satoshi'] text-[16px] sm:text-[20px] lg:text-[24px] font-normal leading-[1.4] text-white">
                 Built with React, Next.js, and modular components, our software architecture grows effortlessly alongside your user base without technical debt.
               </p>
             </div>
 
-            {/* Illustration Graphic at right */}
-            <div className="pointer-events-none absolute bottom-0 right-0 top-0 hidden w-1/2 sm:block md:w-[55%] lg:w-[60%]">
-              <Image
-                src="/why-trust/6613c.png"
-                alt="Code Architecture Mockup"
-                fill
-                sizes="(max-width: 1024px) 50vw, 724px"
-                className="object-contain object-right-bottom transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-              />
+            {/* Illustration Graphic: dedicated container, stacks neatly on mobile, side-by-side on tablet/desktop */}
+            <div className="relative z-10 mt-6 md:mt-0 w-full md:w-[52%] lg:w-[50%] h-[200px] sm:h-[260px] md:h-auto min-h-[200px] md:min-h-[300px] flex items-end justify-center md:justify-end">
+              <div className="relative w-full h-full max-h-[360px] lg:max-h-[400px]">
+                <Image
+                  src="/why-trust/6613c.png"
+                  alt="Code Architecture Mockup"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
+                  className="object-contain object-bottom md:object-right-bottom transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                />
+              </div>
             </div>
           </div>
 

@@ -41,20 +41,22 @@ export default function FooterShowcase({ enabled = true }: { enabled?: boolean }
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch">
         {/* Future-Proof Code That Scales */}
-        <article className="footer-card relative h-[400px] w-full overflow-hidden rounded-[20px] bg-[#7d91f5] shadow-[0_1px_3.8px_rgba(0,0,0,0.07)] sm:h-[484px] lg:w-[1216px]">
-          <p className="absolute left-[44px] top-[44px] max-w-[40%] font-['Satoshi'] text-[28px] font-medium leading-[1.4] text-white sm:text-[40px]">
-            Future-Proof Code That Scales
-          </p>
-          <p className="absolute left-[44px] top-[240px] max-w-[40%] font-['Satoshi'] text-[18px] leading-[1.4] text-white sm:top-[284px] sm:text-[28px]">
-            Built with React, Next.js, and modular components, our software architecture grows effortlessly alongside your user base without technical debt.
-          </p>
-          <div className="absolute bottom-0 left-[41.5%] right-0 top-[9px]">
+        <article className="footer-card relative min-h-[400px] w-full overflow-hidden rounded-[20px] bg-[#7d91f5] shadow-[0_1px_3.8px_rgba(0,0,0,0.07)] p-8 sm:p-11 lg:w-[1216px] flex flex-col md:flex-row justify-between items-center">
+          <div className="relative z-10 flex flex-col justify-between h-full w-full md:max-w-[46%] shrink-0">
+            <p className="font-['Satoshi'] text-[28px] font-medium leading-[1.3] text-white sm:text-[40px]">
+              Future-Proof Code That Scales
+            </p>
+            <p className="mt-6 md:mt-8 font-['Satoshi'] text-[16px] leading-[1.4] text-white sm:text-[24px]">
+              Built with React, Next.js, and modular components, our software architecture grows effortlessly alongside your user base without technical debt.
+            </p>
+          </div>
+          <div className="relative z-10 mt-6 md:mt-0 w-full md:w-[50%] h-[200px] sm:h-[260px] md:h-[340px] flex items-end justify-center md:justify-end">
             <Image
               src="/figma_assets/footer-code.png"
               alt="Code editor showing a scalable React architecture"
               fill
-              sizes="(max-width: 1024px) 60vw, 724px"
-              className="object-cover object-left-top"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
+              className="object-contain object-bottom md:object-right-bottom"
             />
           </div>
         </article>

@@ -24,7 +24,7 @@ function ChevronDown({ className = "h-5 w-[19px]" }: { className?: string }) {
     <svg viewBox="0 0 19 20" fill="none" className={className} aria-hidden="true">
       <path
         d="M15.4356 6.6582L9.5 12.748L3.56436 6.6582C3.45834 6.54952 3.3162 6.48869 3.16821 6.48869C3.02023 6.48869 2.87809 6.54952 2.77207 6.6582C2.6627 6.76902 2.60156 6.91745 2.60156 7.07195C2.60156 7.22645 2.6627 7.37488 2.77207 7.4857L9.08623 13.9492C9.19705 14.0626 9.34548 14.126 9.5 14.126C9.65452 14.126 9.80295 14.0626 9.91377 13.9492L16.2279 7.4857C16.3373 7.37488 16.3984 7.22645 16.3984 7.07195C16.3984 6.91745 16.3373 6.76902 16.2279 6.6582C16.1219 6.54952 15.9798 6.48869 15.8318 6.48869C15.6838 6.48869 15.5416 6.54952 15.4356 6.6582Z"
-        fill="#e9e9e9"
+        fill="currentColor"
       />
     </svg>
   );
@@ -86,7 +86,7 @@ export default function HeroSection({
   paused?: boolean;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [settled, setSettled] = useState(false);
+  const [settled, setSettled] = useState(true);
   const copyRef = useRef<HTMLDivElement>(null);
   const [logoTop, setLogoTop] = useState<number>(455);
 
@@ -169,14 +169,14 @@ export default function HeroSection({
         Crisp, crystal-clear, high-contrast cumulus clouds drifting across the sky
       */}
       <div className="hero-sky-clouds" aria-hidden="true">
-        {/* Tier 1: Primary crisp drifting cloud bank */}
+        {/* Tier 2: Primary crisp drifting cloud bank */}
         <div className="cloud-track cloud-track-primary">
           <div className="cloud-slice">
             <Image
               src="/hero/clouds-crisp.webp"
               alt=""
-              width={2752}
-              height={850}
+              width={2754}
+              height={853}
               priority
               className="cloud-img"
             />
@@ -185,8 +185,8 @@ export default function HeroSection({
             <Image
               src="/hero/clouds-crisp.webp"
               alt=""
-              width={2752}
-              height={850}
+              width={2754}
+              height={851}
               priority
               className="cloud-img"
             />
@@ -220,7 +220,7 @@ export default function HeroSection({
         Grass layer & 3D Logo (parts 1 & 2 of 3: grass / logo / clouds)
         - Cut-out meadow plate
         - 3D Kodevio Logo planted in the middle of the grass
-        - Animated SVG blades and daisies swaying in front of the logo
+        - Animated foreground blades and daisies swaying gently in front
       */}
       <div className="hero-grass" aria-hidden="true">
         <Image
@@ -316,10 +316,10 @@ export default function HeroSection({
             : "-translate-y-12 opacity-0 pointer-events-none"
         }`}
       >
-        {/* ---------- Top nav bar (Figma: 1159×75, radius 154, glass white 31%) ---------- */}
+        {/* ---------- Top nav bar (Figma: 1159×75, radius 154, glassy transparent with white text) ---------- */}
         <nav
           aria-label="Primary"
-          className="relative flex h-[75px] items-center justify-between overflow-visible rounded-[154px] bg-white/45 pr-2 pl-[38px] backdrop-blur-lg"
+          className="relative flex h-[75px] items-center justify-between overflow-visible rounded-[154px] bg-[rgba(20,25,35,0.22)] backdrop-blur-2xl border border-white/25 shadow-[0_8px_32px_rgba(0,0,0,0.16),inset_0_1px_1px_rgba(255,255,255,0.35)] pr-2 pl-[38px]"
         >
           <a href="#" aria-label="Kodevio home" className="shrink-0">
             <Image
@@ -328,22 +328,20 @@ export default function HeroSection({
               width={141}
               height={33}
               priority
-              className="h-[33px] w-[141px] object-contain"
+              className="h-[33px] w-[141px] object-contain drop-shadow-[0_1px_4px_rgba(0,0,0,0.25)]"
             />
           </a>
 
-          {/* Desktop links — Satoshi Regular 20px #686868, gap 59px.
-              Figma 324:23973: group spans x288.5–839.5, i.e. its center is
-              15.5px left of the nav's center. */}
+          {/* Desktop links — Satoshi Regular 20px, gap 59px, crisp white text with soft shadow */}
           <ul className="absolute top-1/2 left-[calc(50%-15.5px)] hidden -translate-x-1/2 -translate-y-1/2 items-center gap-[59px] lg:flex">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <a
                   href="#"
-                  className="flex items-center gap-[3px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-[#e9e9e9] transition-colors duration-200 hover:text-white"
+                  className="flex items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-white transition-colors duration-200 hover:text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
                 >
-                  {link.label}
-                  {link.hasMenu && <ChevronDown />}
+                  <span>{link.label}</span>
+                  {link.hasMenu && <ChevronDown className="h-5 w-[19px] text-white" />}
                 </a>
               </li>
             ))}
@@ -382,15 +380,15 @@ export default function HeroSection({
 
           {/* Mobile dropdown */}
           {menuOpen && (
-            <ul className="menu-drop absolute top-[83px] right-0 left-0 flex flex-col gap-1 rounded-[24px] bg-white p-3 shadow-xl lg:hidden">
+            <ul className="menu-drop absolute top-[83px] right-0 left-0 flex flex-col gap-1 rounded-[24px] bg-[rgba(20,25,35,0.88)] backdrop-blur-2xl border border-white/20 p-3 shadow-2xl lg:hidden">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
                   <a
                     href="#"
-                    className="flex items-center justify-between rounded-2xl px-5 py-3 font-[Satoshi] text-[18px] text-[#686868] transition-colors duration-200 hover:bg-black/5"
+                    className="flex items-center justify-between rounded-2xl px-5 py-3 font-[Satoshi] text-[18px] text-white transition-colors duration-200 hover:bg-white/10"
                   >
                     {link.label}
-                    {link.hasMenu && <ChevronDown />}
+                    {link.hasMenu && <ChevronDown className="h-5 w-[19px] text-white" />}
                   </a>
                 </li>
               ))}
@@ -411,8 +409,8 @@ export default function HeroSection({
           We Build Software That Moves Businesses Forward
         </h1>
 
-        {/* Social proof */}
-        <div className="hero-enter hero-delay-1 flex max-w-full flex-wrap items-center justify-center gap-x-[17px] gap-y-3 px-2">
+        {/* Social proof badge with glassy contrast container */}
+        <div className="hero-enter hero-delay-1 flex max-w-full flex-wrap items-center justify-center gap-x-[18px] gap-y-3 rounded-full bg-white/20 px-6 py-2.5 backdrop-blur-md border border-white/40 shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
           <div className="flex items-center" aria-label="Customer avatars">
             {[
               { src: "/hero/avatar-1.png", alt: "Customer" },
@@ -425,26 +423,26 @@ export default function HeroSection({
                 alt={a.alt}
                 width={52}
                 height={52}
-                className={`size-[44px] rounded-full object-cover sm:size-[52px] ${i > 0 ? "-ml-3" : ""}`}
+                className={`size-[40px] rounded-full object-cover sm:size-[46px] border-2 border-white/80 ${i > 0 ? "-ml-3" : ""}`}
               />
             ))}
             <span
-              className="-ml-3 flex size-[44px] items-center justify-center rounded-full font-[Inter,sans-serif] text-[16px] text-[#757575] sm:size-[52px] sm:text-[18px]"
+              className="-ml-3 flex size-[40px] items-center justify-center rounded-full font-[Inter,sans-serif] text-[15px] font-semibold text-[#2d2f33] sm:size-[46px] sm:text-[17px] border-2 border-white/80"
               style={{ background: "#F1F1F1" }}
               aria-label="4 more customers"
             >
               +4
             </span>
           </div>
-          <div className="flex w-auto flex-col items-center gap-[11px] sm:items-start">
-            <div className="flex items-center gap-2" aria-label="5 out of 5 stars">
+          <div className="flex w-auto flex-col items-center gap-[5px] sm:items-start">
+            <div className="flex items-center gap-1.5" aria-label="5 out of 5 stars">
               <Star />
               <Star />
               <Star />
               <Star />
               <Star />
             </div>
-            <p className="text-center font-[Satoshi] text-[16px] leading-[1.4] font-medium whitespace-normal text-white sm:whitespace-nowrap">
+            <p className="text-center font-[Satoshi] text-[16px] leading-[1.3] font-semibold whitespace-normal text-white sm:whitespace-nowrap drop-shadow-[0_1px_4px_rgba(0,0,0,0.25)]">
               Trusted by 200+ Teams
             </p>
           </div>

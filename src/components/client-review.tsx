@@ -44,7 +44,35 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
   const railRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const playingRef = useRef<HTMLVideoElement | null>(null);
+  const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isScrollingRef = useRef(false);
+  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      isScrollingRef.current = true;
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+        hoverTimeoutRef.current = null;
+      }
+      if (playingRef.current) {
+        reset(playingRef.current);
+        playingRef.current = null;
+      }
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+      scrollTimeoutRef.current = setTimeout(() => {
+        isScrollingRef.current = false;
+      }, 150);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023px)");
@@ -96,6 +124,19 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
               scrub: 1,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                // If scrolling or scrubbing through the rail, prevent hover playback thrashing
+                if (Math.abs(self.getVelocity()) > 5) {
+                  if (hoverTimeoutRef.current) {
+                    clearTimeout(hoverTimeoutRef.current);
+                    hoverTimeoutRef.current = null;
+                  }
+                  if (playingRef.current) {
+                    reset(playingRef.current);
+                    playingRef.current = null;
+                  }
+                }
+              },
             },
           });
 
@@ -152,15 +193,30 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
 
   const handleEnter = (index: number) => {
     if (coarsePointer()) return;
-    play(index);
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    if (isScrollingRef.current) return;
+    // Debounce hover playback by 150ms so scrolling smoothly across the rail never stutters
+    hoverTimeoutRef.current = setTimeout(() => {
+      if (!isScrollingRef.current) {
+        play(index);
+      }
+    }, 150);
   };
   const handleLeave = (index: number) => {
     if (coarsePointer()) return;
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
     const video = videoRefs.current[index];
     reset(video);
     if (playingRef.current === video) playingRef.current = null;
   };
   const handleTap = (index: number) => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
     // Also works with a mouse: if the browser blocked audible hover playback,
     // this click is the gesture that unlocks sound.
     const video = videoRefs.current[index];
@@ -320,7 +376,9 @@ function ReviewCard({
       <video
         ref={videoRef}
         playsInline
-        preload="metadata"
+        preload="none"
+        disablePictureInPicture
+        disableRemotePlayback
         onPlaying={(event) => setIsPlaying(event.currentTarget.videoWidth > 0)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => {
@@ -329,10 +387,9 @@ function ReviewCard({
         }}
         className="absolute inset-0 h-full w-full object-cover"
       >
-        {/* WebM first so Chromium builds without H.264 still show the picture;
-            Safari falls through to the MP4. */}
+        {/* Faststart MP4 first: lightweight, instant-start H.264 with full hardware decoding */}
+        <source src={review.video} type="video/mp4" />
         <source src={review.webm} type='video/webm; codecs="vp9, opus"' />
-        <source src={review.video} type='video/mp4; codecs="avc1.640028, mp4a.40.2"' />
       </video>
 
       {/* Separate poster layer: some browsers keep the video's `poster` image
@@ -357,10 +414,9 @@ function ReviewCard({
         </div>
       </div>
 
-      {/* Bottom scrim — Figma 369:14483: 323px, gradient 0/25%/25%, blur 27.5px
-          masked so the blur itself fades in (no hard top edge). */}
+      {/* Bottom scrim — Figma 369:14483: gradient 0/25%/25%, blur 27.5px */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[323px]"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 ${compact ? "h-[180px]" : "h-[323px]"}`}
         style={{
           background:
             "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 51%, rgba(0,0,0,0.25) 100%)",
@@ -370,20 +426,20 @@ function ReviewCard({
           WebkitMaskImage: "linear-gradient(to bottom, transparent, black 51%)",
         }}
       >
-        <div className="absolute left-[33px] top-[136px] flex flex-col gap-[22px]">
+        <div className={`absolute ${compact ? "left-4 bottom-4 flex flex-col gap-2" : "left-[33px] top-[136px] flex flex-col gap-[22px]"}`}>
           <div className="flex items-center gap-2">
-            <span className="relative block size-[47.68px] shrink-0">
+            <span className={`relative block shrink-0 ${compact ? "size-[28px]" : "size-[47.68px]"}`}>
               <Image src="/client-reviews/svg_3.svg" alt="" fill sizes="48px" className="object-contain" />
             </span>
-            <span className="whitespace-nowrap font-['Satoshi'] text-[20px] font-bold uppercase leading-none tracking-[0.06em] text-white max-sm:text-[15px]">
+            <span className="whitespace-nowrap font-['Satoshi'] text-[20px] font-bold uppercase leading-none tracking-[0.06em] text-white max-sm:text-[13px]">
               {review.role.includes("@") ? review.role.split("@ ")[1] : review.role}
             </span>
           </div>
-          <div className="flex flex-col gap-[9px]">
-            <h3 className="font-['Satoshi'] text-[28px] font-bold text-white max-sm:text-[18px]">
+          <div className={`flex flex-col ${compact ? "gap-1" : "gap-[9px]"}`}>
+            <h3 className="font-['Satoshi'] text-[28px] font-bold text-white max-sm:text-[17px]">
               {review.name}
             </h3>
-            <p className="font-['Satoshi'] text-[21px] font-medium text-[#f2f2f2] max-sm:text-[14px]">
+            <p className="font-['Satoshi'] text-[21px] font-medium text-[#f2f2f2] max-sm:text-[13px]">
               {review.role}
             </p>
           </div>
