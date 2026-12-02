@@ -37,6 +37,13 @@ const RAIL_START = -229;
 const RAIL_MOVE = 1667; // brings the 8th card flush to the right edge (fully revealed)
 const COMPACT_RAIL_MOVE = 1742;
 
+const resetVideo = (video: HTMLVideoElement | null) => {
+  if (!video) return;
+  video.pause();
+  video.currentTime = 0;
+  video.muted = false;
+};
+
 export default function ClientReviewSection({ enabled = true }: { enabled?: boolean }) {
   const rootRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
@@ -57,7 +64,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
         hoverTimeoutRef.current = null;
       }
       if (playingRef.current) {
-        reset(playingRef.current);
+        resetVideo(playingRef.current);
         playingRef.current = null;
       }
       if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
@@ -121,9 +128,15 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
               start: "top top",
               end: compact ? "+=190%" : "+=225%",
               pin: true,
-              scrub: 1,
-              anticipatePin: 1,
+              scrub: 0.8,
               invalidateOnRefresh: true,
+              onToggle: (self) => {
+                rootRef.current?.classList.toggle("is-pin-active", self.isActive);
+                if (!self.isActive && playingRef.current) {
+                  resetVideo(playingRef.current);
+                  playingRef.current = null;
+                }
+              },
               onUpdate: (self) => {
                 // If scrolling or scrubbing through the rail, prevent hover playback thrashing
                 if (Math.abs(self.getVelocity()) > 5) {
@@ -132,7 +145,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
                     hoverTimeoutRef.current = null;
                   }
                   if (playingRef.current) {
-                    reset(playingRef.current);
+                    resetVideo(playingRef.current);
                     playingRef.current = null;
                   }
                 }
@@ -164,17 +177,10 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
   const coarsePointer = () =>
     typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
-  const reset = (video: HTMLVideoElement | null) => {
-    if (!video) return;
-    video.pause();
-    video.currentTime = 0;
-    video.muted = false;
-  };
-
   const play = (index: number) => {
     const video = videoRefs.current[index];
     if (!video) return;
-    if (playingRef.current && playingRef.current !== video) reset(playingRef.current);
+    if (playingRef.current && playingRef.current !== video) resetVideo(playingRef.current);
     playingRef.current = video;
     if (video.ended) video.currentTime = 0;
 
@@ -209,7 +215,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
       hoverTimeoutRef.current = null;
     }
     const video = videoRefs.current[index];
-    reset(video);
+    resetVideo(video);
     if (playingRef.current === video) playingRef.current = null;
   };
   const handleTap = (index: number) => {
@@ -222,7 +228,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
     const video = videoRefs.current[index];
     if (!video) return;
     if (!video.paused) {
-      reset(video);
+      resetVideo(video);
       if (playingRef.current === video) playingRef.current = null;
     } else {
       play(index);
@@ -243,7 +249,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
     >
       <div
         ref={pinRef}
-        className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-white"
+        className="relative flex h-[100svh] w-full items-center overflow-hidden bg-white"
       >
         {compact ? (
           // Distinct keys stop React from reusing the desktop node, whose
@@ -262,7 +268,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
             </div>
 
             <div className="w-full overflow-hidden">
-              <div ref={railRef} className="flex w-max gap-4 px-5">
+              <div ref={railRef} className="review-rail flex w-max gap-4 px-5">
                 {REVIEWS.map((review, i) => (
                   <div key={review.id} className="w-[250px] shrink-0">
                     <ReviewCard
@@ -296,7 +302,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
 
             {/* Card rail */}
             <div className="absolute left-0 top-[299px] h-[657px] w-full overflow-hidden">
-              <div ref={railRef} className="flex w-max" style={{ gap: GAP }}>
+              <div ref={railRef} className="review-rail flex w-max" style={{ gap: GAP }}>
                 {REVIEWS.map((review, i) => (
                   <ReviewCard
                     key={review.id}
@@ -407,23 +413,19 @@ function ReviewCard({
 
       {/* Play button */}
       <div className="pointer-events-none absolute inset-x-0 top-[32.26%] flex justify-center transition-opacity duration-200 group-hover:opacity-0">
-        <div className="flex size-[117px] items-center justify-center rounded-full border border-white/60 bg-white/30 backdrop-blur-md max-sm:size-[70px]">
+        <div className="flex size-[117px] items-center justify-center rounded-full border border-white/60 bg-white/30 max-sm:size-[70px]">
           <svg viewBox="0 0 24 24" fill="white" className="size-[56px] translate-x-1 max-sm:size-[32px]">
             <polygon points="5 3 19 12 5 21 5 3" />
           </svg>
         </div>
       </div>
 
-      {/* Bottom scrim — Figma 369:14483: gradient 0/25%/25%, blur 27.5px */}
+      {/* Bottom scrim — smooth dark gradient without per-card live backdrop-blur */}
       <div
         className={`pointer-events-none absolute inset-x-0 bottom-0 ${compact ? "h-[180px]" : "h-[323px]"}`}
         style={{
           background:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 51%, rgba(0,0,0,0.25) 100%)",
-          backdropFilter: "blur(27.5px)",
-          WebkitBackdropFilter: "blur(27.5px)",
-          maskImage: "linear-gradient(to bottom, transparent, black 51%)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent, black 51%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0.68) 100%)",
         }}
       >
         <div className={`absolute ${compact ? "left-4 bottom-4 flex flex-col gap-2" : "left-[33px] top-[136px] flex flex-col gap-[22px]"}`}>

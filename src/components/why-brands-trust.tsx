@@ -45,10 +45,10 @@ export default function WhyBrandsTrustSection({ enabled = true }: { enabled?: bo
       className="relative mx-auto w-full max-w-[1765px] bg-white px-6 py-20 sm:px-12 lg:py-28"
     >
       <div className="flex flex-col gap-6 lg:gap-[23px]">
-        {/* Top Row: Heading Block on Left + 2 Cards on Right */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-[23px] items-stretch">
-          {/* Header Block (Spans ~4.5 cols on desktop, 657px in Figma) */}
-          <div className="flex flex-col justify-between rounded-[24px] lg:col-span-5 pr-0 lg:pr-6 py-2">
+        {/* Top Row: Heading Block (657) + 2 Cards (525 + 525) matching Figma 678:17745 */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[657fr_525fr_525fr] lg:gap-[23px] items-stretch">
+          {/* Header Block (657px in Figma) */}
+          <div className="flex flex-col justify-between rounded-[24px] pr-0 lg:pr-4 py-1">
             <div>
               {/* Badge */}
               <div className="flex size-[50px] items-center justify-center rounded-[8px] border-2 border-[#9a96ff] p-2">
@@ -64,7 +64,7 @@ export default function WhyBrandsTrustSection({ enabled = true }: { enabled?: bo
               {/* Title */}
               <h2
                 data-reveal
-                className="mt-8 font-['Poppins',sans-serif] text-[34px] sm:text-[46px] lg:text-[56px] xl:text-[60px] font-medium leading-[1.25] text-[#2d2f33]"
+                className="mt-8 lg:mt-[35px] font-['Poppins',sans-serif] text-[34px] sm:text-[44px] lg:text-[48px] xl:text-[60px] font-medium leading-[1.3] xl:leading-[1.4] text-[#2d2f33]"
               >
                 Why 200+ Global Brands Trust Us With Their Vision
               </h2>
@@ -73,87 +73,85 @@ export default function WhyBrandsTrustSection({ enabled = true }: { enabled?: bo
             {/* Subcopy */}
             <p
               data-reveal
-              className="mt-6 lg:mt-8 max-w-[622px] font-['Satoshi'] text-[18px] sm:text-[22px] lg:text-[26px] font-normal leading-[1.4] text-black"
+              className="mt-6 lg:mt-[30px] max-w-[622px] font-['Satoshi'] text-[18px] sm:text-[22px] xl:text-[28px] font-normal leading-[1.4] text-black"
             >
               From rapid agile delivery to rock-solid architecture, here is what sets our design and engineering team apart from traditional agencies.
             </p>
           </div>
 
-          {/* Top Right: 2 Equal Cards (Spans ~7 cols on desktop, each 525px in Figma) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-[23px] lg:col-span-7">
-            {/* Card 1: Conversion-Driven UI/UX */}
-            <div
-              className="trust-card group relative flex min-h-[420px] lg:min-h-[484px] flex-col justify-between overflow-hidden rounded-[20px] p-8 lg:p-10 shadow-[0px_1px_4px_rgba(0,0,0,0.08)] transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(233,107,15,0.22)] hover:-translate-y-1"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at center, rgb(251, 175, 120) 0%, rgb(242, 141, 67) 50%, rgb(238, 124, 41) 75%, rgb(233, 107, 15) 100%)",
-              }}
-            >
-              <h3 className="font-['Satoshi'] text-[30px] sm:text-[34px] lg:text-[40px] font-medium leading-[1.2] text-white">
-                Conversion-Driven UI/UX
-              </h3>
-              <p className="mt-8 font-['Satoshi'] text-[18px] sm:text-[22px] lg:text-[26px] font-normal leading-[1.4] text-white">
-                We craft custom, intuitive interfaces tailored to your brand identity that guide visitors smoothly toward action.
-              </p>
-            </div>
+          {/* Card 1: Conversion-Driven UI/UX (525 × 484 in Figma) */}
+          <div
+            className="trust-card group relative flex min-h-[380px] sm:min-h-[420px] xl:min-h-[484px] flex-col justify-between overflow-hidden rounded-[20px] p-8 xl:px-[31px] xl:py-[44px] shadow-[0px_1px_3.8px_rgba(0,0,0,0.07)] transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(233,107,15,0.22)] hover:-translate-y-1"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at center, rgb(251, 175, 120) 0%, rgb(242, 141, 67) 50%, rgb(238, 124, 41) 75%, rgb(233, 107, 15) 100%)",
+            }}
+          >
+            <h3 className="font-['Satoshi'] text-[30px] sm:text-[34px] xl:text-[40px] font-medium leading-[1.3] xl:leading-[1.4] text-white">
+              Conversion-Driven UI/UX
+            </h3>
+            <p className="mt-8 font-['Satoshi'] text-[18px] sm:text-[22px] xl:text-[28px] font-normal leading-[1.4] text-white">
+              We craft custom, intuitive interfaces tailored to your brand identity that guide visitors smoothly toward action.
+            </p>
+          </div>
 
-            {/* Card 2: Rapid Agile Delivery */}
-            <div className="trust-card group relative flex min-h-[420px] lg:min-h-[484px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#ebf86f] p-8 lg:p-10 shadow-[0px_1px_4px_rgba(0,0,0,0.08)] transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(235,248,111,0.35)] hover:-translate-y-1">
-              <h3 className="font-['Satoshi'] text-[30px] sm:text-[34px] lg:text-[40px] font-medium leading-[1.2] text-black">
-                Rapid Agile Delivery
-              </h3>
-              <p className="mt-8 font-['Satoshi'] text-[18px] sm:text-[22px] lg:text-[26px] font-normal leading-[1.4] text-[#1e1e1e]">
-                Through iterative sprints, real-time progress tracking, and clear communication, we take your product from concept to launch.
-              </p>
-            </div>
+          {/* Card 2: Rapid Agile Delivery (525 × 484 in Figma) */}
+          <div className="trust-card group relative flex min-h-[380px] sm:min-h-[420px] xl:min-h-[484px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#ebf86f] p-8 xl:px-[31px] xl:py-[44px] shadow-[0px_1px_3.8px_rgba(0,0,0,0.07)] transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(235,248,111,0.35)] hover:-translate-y-1">
+            <h3 className="font-['Satoshi'] text-[30px] sm:text-[34px] xl:text-[40px] font-medium leading-[1.3] xl:leading-[1.4] text-black">
+              Rapid Agile Delivery
+            </h3>
+            <p className="mt-8 font-['Satoshi'] text-[18px] sm:text-[22px] xl:text-[28px] font-normal leading-[1.4] text-[#1e1e1e]">
+              Through iterative sprints, real-time progress tracking, and clear communication, we take your product from concept to launch.
+            </p>
           </div>
         </div>
 
-        {/* Bottom Row: Wide Card (1216px) + Dark Card (525px) */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-[23px] items-stretch mt-0 lg:mt-2">
-          {/* Card 3: Future-Proof Code That Scales (Spans 8 cols on desktop) */}
-          <div className="trust-card group relative flex min-h-[440px] lg:min-h-[484px] flex-col md:flex-row justify-between overflow-hidden rounded-[20px] bg-[#7d91f5] p-8 lg:p-11 shadow-[0px_1px_4px_rgba(0,0,0,0.08)] lg:col-span-8 transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(125,145,245,0.3)] hover:-translate-y-1">
-            {/* Left text column: constrained so it never touches the illustration */}
-            <div className="relative z-10 flex flex-col justify-between w-full md:max-w-[46%] lg:max-w-[48%] shrink-0">
-              <h3 className="font-['Satoshi'] text-[28px] sm:text-[34px] lg:text-[40px] font-medium leading-[1.2] text-white">
+        {/* Bottom Row: Wide Card (1216 × 484) + Dark Card (525 × 484) matching Figma 678:17762 */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1216fr_525fr] lg:gap-[23px] items-stretch">
+          {/* Card 3: Future-Proof Code That Scales */}
+          <div className="trust-card group relative flex min-h-[400px] sm:min-h-[440px] xl:min-h-[484px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#7d91f5] p-8 pb-0 sm:pb-8 xl:p-[44px] shadow-[0px_1px_3.8px_rgba(0,0,0,0.07)] transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(125,145,245,0.3)] hover:-translate-y-1">
+            <div className="relative z-10 max-w-full sm:max-w-[38%] 2xl:max-w-[465px]">
+              <h3 className="font-['Satoshi'] text-[28px] sm:text-[32px] xl:text-[40px] font-medium leading-[1.3] xl:leading-[1.4] text-white">
                 Future-Proof Code That Scales
               </h3>
-              <p className="mt-6 md:mt-8 font-['Satoshi'] text-[16px] sm:text-[20px] lg:text-[24px] font-normal leading-[1.4] text-white">
+            </div>
+
+            <div className="relative z-10 mt-6 max-w-full sm:max-w-[38%] 2xl:max-w-[485px]">
+              <p className="font-['Satoshi'] text-[17px] sm:text-[20px] xl:text-[28px] font-normal leading-[1.4] text-white">
                 Built with React, Next.js, and modular components, our software architecture grows effortlessly alongside your user base without technical debt.
               </p>
             </div>
 
-            {/* Illustration Graphic: dedicated container, stacks neatly on mobile, side-by-side on tablet/desktop */}
-            <div className="relative z-10 mt-6 md:mt-0 w-full md:w-[52%] lg:w-[50%] h-[200px] sm:h-[260px] md:h-auto min-h-[200px] md:min-h-[300px] flex items-end justify-center md:justify-end">
-              <div className="relative w-full h-full max-h-[360px] lg:max-h-[400px]">
-                <Image
-                  src="/why-trust/6613c.png"
-                  alt="Code Architecture Mockup"
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
-                  className="object-contain object-bottom md:object-right-bottom transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                />
-              </div>
+            {/* Illustration Graphic — Figma 678:17766: left 505/1216 (41.5%), top 9px, full height to bottom & right */}
+            <div className="relative mt-6 h-[240px] w-full sm:pointer-events-none sm:mt-0 sm:h-auto sm:w-auto sm:absolute sm:left-[42.5%] xl:left-[41.5%] sm:right-[-13px] sm:top-[9px] sm:bottom-0">
+              <Image
+                src="/why-trust/6613c.png"
+                alt="Code Architecture Mockup"
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 724px"
+                className="object-cover object-left-top transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              />
             </div>
           </div>
 
-          {/* Card 4: Ultra-Fast Speed (Spans 4 cols on desktop) */}
-          <div className="trust-card group relative flex min-h-[420px] lg:min-h-[484px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#0d1f1f] p-8 lg:p-10 shadow-[0px_1px_4px_rgba(0,0,0,0.08)] lg:col-span-4 transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(13,31,31,0.5)] hover:-translate-y-1">
-            {/* Background Wave Graphic */}
-            <div className="pointer-events-none absolute inset-0 opacity-80 mix-blend-screen transition-opacity duration-200 group-hover:opacity-100">
+          {/* Card 4: Ultra-Fast Speed (525 × 484 in Figma) */}
+          <div className="trust-card group relative flex min-h-[380px] sm:min-h-[420px] xl:min-h-[484px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#0d1f1f] p-8 xl:px-[31px] xl:py-[44px] shadow-[0px_1px_3.8px_rgba(0,0,0,0.07)] transition-[translate,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_36px_rgba(13,31,31,0.5)] hover:-translate-y-1">
+            {/* Background Wave Graphic — Figma 678:17768 */}
+            <div className="pointer-events-none absolute inset-[7.64%_-15.39%_10.33%_-22.67%] opacity-85 mix-blend-screen transition-opacity duration-200 group-hover:opacity-100">
               <Image
                 src="/why-trust/40191.svg"
                 alt="Wave"
                 fill
+                sizes="(max-width: 1024px) 100vw, 525px"
                 className="object-cover object-center"
               />
             </div>
 
-            <h3 className="relative z-10 font-['Satoshi'] text-[30px] sm:text-[34px] lg:text-[40px] font-medium leading-[1.2] text-white">
+            <h3 className="relative z-10 font-['Satoshi'] text-[30px] sm:text-[34px] xl:text-[40px] font-medium leading-[1.3] xl:leading-[1.4] text-white">
               Ultra-Fast Speed
             </h3>
 
-            <p className="relative z-10 mt-8 font-['Satoshi'] text-[18px] sm:text-[22px] lg:text-[26px] font-normal leading-[1.4] text-[#f2f2f2]">
+            <p className="relative z-10 mt-8 font-['Satoshi'] text-[18px] sm:text-[22px] xl:text-[28px] font-normal leading-[1.4] text-[#f2f2f2]">
               We optimize every line of code so your platform loads in under a second maximizing user retention.
             </p>
           </div>

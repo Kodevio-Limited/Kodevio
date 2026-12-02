@@ -136,7 +136,7 @@ export default function BottomDock({
 
       {/* Floating Pill Dock (Figma node 369:1446, 464px x 75px, radius 154px, bg #0d0d0d) */}
       <div
-        className={`flex h-[68px] sm:h-[75px] w-[min(464px,calc(100vw-24px))] items-center justify-between rounded-[154px] px-4 sm:px-6 backdrop-blur-md transition-colors duration-300 ${
+        className={`flex h-[68px] sm:h-[75px] w-[min(464px,calc(100vw-24px))] items-center justify-between rounded-[154px] px-4 sm:px-6 transition-colors duration-300 ${
           inverted
             ? "bg-white shadow-[0_8px_32px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.06]"
             : "bg-[#0d0d0d] shadow-[0_8px_32px_rgba(0,0,0,0.35)]"

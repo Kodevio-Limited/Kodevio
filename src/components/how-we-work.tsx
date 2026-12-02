@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /*
  * Figma node 324:36262 "How we Work" — 1765 × 624, white:
@@ -269,9 +268,8 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
               end: "+=280%",
               pin: true,
               pinSpacing: true,
-              // Smooth gliding scrub with natural friction
-              scrub: 1.2,
-              anticipatePin: 1,
+              // Smooth gliding scrub without sluggish overshoot
+              scrub: 0.8,
               invalidateOnRefresh: true,
               onToggle: (self) => {
                 rootRef.current?.classList.toggle("is-pin-active", self.isActive);
@@ -322,15 +320,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
       );
     }, rootRef);
 
-    let alive = true;
-    Promise.resolve(document.fonts?.ready)
-      .catch(() => undefined)
-      .then(() => {
-        if (alive) requestAnimationFrame(() => ScrollTrigger.refresh());
-      });
-
     return () => {
-      alive = false;
       ctx.revert();
       mm.revert();
     };
@@ -345,7 +335,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
     >
       <div
         ref={pinRef}
-        className="flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-4"
+        className="flex h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-4"
       >
         {compact ? (
           // Distinct keys keep React from reusing the desktop node (which

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import LivingGrass from "@/components/living-grass";
+import MeadowFloraLayer from "@/components/living-grass";
 
 /* Exact icon geometry pulled from Figma (node 1:2 subtree) */
 function ArrowUpRight({ className = "size-6" }: { className?: string }) {
@@ -69,11 +69,98 @@ function CtaButton({
   );
 }
 
-const NAV_LINKS = [
-  { label: "Brands", hasMenu: true },
-  { label: "Products", hasMenu: true },
-  { label: "Services", hasMenu: false },
-  { label: "Company", hasMenu: true },
+type NavSubItem = {
+  label: string;
+  description: string;
+  href: string;
+};
+
+type NavItem = {
+  label: string;
+  href: string;
+  items?: NavSubItem[];
+};
+
+const NAV_LINKS: NavItem[] = [
+  {
+    label: "Brands",
+    href: "#brands",
+    items: [
+      {
+        label: "KodeMount",
+        description: "Systems, platforms & core engineering",
+        href: "#brands",
+      },
+      {
+        label: "KodeOrbit",
+        description: "Connected apps, plugins & ecosystems",
+        href: "#brands",
+      },
+      {
+        label: "Partnered Companies",
+        description: "Chosen by 105+ SaaS startups & teams",
+        href: "#companies",
+      },
+    ],
+  },
+  {
+    label: "Products",
+    href: "#products",
+    items: [
+      {
+        label: "Calorie Tracker App",
+        description: "Consumer mobile health & wellness experience",
+        href: "#products",
+      },
+      {
+        label: "Sales Analytics SaaS",
+        description: "Real-time revenue & pipeline intelligence",
+        href: "#products",
+      },
+      {
+        label: "Fintech Mobile Wallet",
+        description: "Modern digital finance & payments platform",
+        href: "#products",
+      },
+      {
+        label: "All Case Studies",
+        description: "Explore shipped digital products",
+        href: "#products",
+      },
+    ],
+  },
+  { label: "Services", href: "#services" },
+  {
+    label: "Company",
+    href: "#ceo",
+    items: [
+      {
+        label: "Leadership & Vision",
+        description: "Our impact & 100% on-time delivery",
+        href: "#ceo",
+      },
+      {
+        label: "Pricing & Availability",
+        description: "Flexible plans built to scale",
+        href: "#pricing",
+      },
+      {
+        label: "How We Work",
+        description: "From product strategy to continuous growth",
+        href: "#how-we-work",
+      },
+      {
+        label: "Client Reviews",
+        description: "Stories from 200+ partnered teams",
+        href: "#reviews",
+      },
+      {
+        label: "Why Brands Trust Us",
+        description: "Future-proof engineering that scales",
+        href: "#why-trust",
+      },
+    ],
+  },
 ];
 
 export default function HeroSection({
@@ -86,9 +173,67 @@ export default function HeroSection({
   paused?: boolean;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hoveredDropdown, setHoveredDropdown] = useState<string | null>(null);
+  const [pinnedDropdown, setPinnedDropdown] = useState<string | null>(null);
+  const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
   const [settled, setSettled] = useState(true);
   const copyRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [logoTop, setLogoTop] = useState<number>(455);
+
+  const clearHoverTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const openMenuFor = (label: string) => {
+    clearHoverTimer();
+    setHoveredDropdown(label);
+    if (pinnedDropdown && pinnedDropdown !== label) {
+      setPinnedDropdown(null);
+    }
+  };
+
+  const scheduleCloseMenu = () => {
+    clearHoverTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setHoveredDropdown(null);
+    }, 140);
+  };
+
+  const toggleMenuPin = (label: string) => {
+    clearHoverTimer();
+    if (pinnedDropdown === label) {
+      setPinnedDropdown(null);
+      setHoveredDropdown(null);
+    } else {
+      setPinnedDropdown(label);
+      setHoveredDropdown(label);
+    }
+  };
+
+  const scrollToSection = (href: string) => {
+    setHoveredDropdown(null);
+    setPinnedDropdown(null);
+    setMenuOpen(false);
+    setMobileAccordion(null);
+    if (!href.startsWith("#")) return;
+    const target = document.querySelector<HTMLElement>(href);
+    if (!target) return;
+    const lenis = (
+      window as unknown as {
+        lenis?: { scrollTo: (el: HTMLElement, opts?: { offset?: number }) => void };
+      }
+    ).lenis;
+    if (lenis) {
+      lenis.scrollTo(target);
+    } else {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   useEffect(() => {
     const copy = copyRef.current;
@@ -128,10 +273,26 @@ export default function HeroSection({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setHoveredDropdown(null);
+        setPinnedDropdown(null);
+      }
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setHoveredDropdown(null);
+        setPinnedDropdown(null);
+        setMenuOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
   }, []);
 
   return (
@@ -141,7 +302,7 @@ export default function HeroSection({
       /* Full-bleed per Figma node 324:23968 — exact 1378px height on 1920px canvas.
          Requires scrolling through the full hero height, so the bottom dissolve
          is placed at the bottom of the 1378px hero and NOT visible on initial load. */
-      className={`relative w-full overflow-hidden transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+      className={`relative w-full overflow-hidden bg-[#4d8cb0] transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
         settled ? "" : "will-change-transform motion-reduce:will-change-auto"
       } ${paused ? "hero-paused" : ""} ${
         isEntered
@@ -154,86 +315,45 @@ export default function HeroSection({
         }
       }}
       style={{
-        /* Sky sampled straight from the original hero clip's poster frame
-           (public/hero/hero-figma-2752.png), so the screen keeps the exact
-           colours it had while the video played. The meadow plate is a
-           cut-out, so this gradient is what shows above its horizon. */
+        /* Rich sky gradient matching Figma 324:23968 so white headline, nav,
+           and social proof always have strong contrast above the clouds & meadow. */
         background:
-          "linear-gradient(180deg, #70b7d8 0%, #81b9d5 10.8%, #a4c2d5 26.9%, #c0ced7 37.7%, #bdbcd1 48.4%, #b8b7cb 53.8%, #cfe4f2 78%, #d9effd 100%)",
+          "linear-gradient(180deg, #3e7ca0 0%, #5294ba 16%, #6fa8cb 34%, #95bed7 54%, #bdd2e2 76%, #cfe4f2 100%)",
         height: "max(100vh, calc(100vw * 1378 / 1920))",
         minHeight: "850px",
       }}
     >
       {/*
-        Clouds layer — moving cloud system (part 3 of 3: grass / logo / clouds)
-        Crisp, crystal-clear, high-contrast cumulus clouds drifting across the sky
+        Clouds layer — pure CSS background-image repeating track (single cached bitmap)
+        drifting smoothly across the sky without multiplying decoded texture RAM
       */}
       <div className="hero-sky-clouds" aria-hidden="true">
-        {/* Tier 2: Primary crisp drifting cloud bank */}
-        <div className="cloud-track cloud-track-primary">
-          <div className="cloud-slice">
-            <Image
-              src="/hero/clouds-crisp.webp"
-              alt=""
-              width={2754}
-              height={853}
-              priority
-              className="cloud-img"
-            />
-          </div>
-          <div className="cloud-slice">
-            <Image
-              src="/hero/clouds-crisp.webp"
-              alt=""
-              width={2754}
-              height={851}
-              priority
-              className="cloud-img"
-            />
-          </div>
-        </div>
-
-        {/* Tier 2: Distant parallax clouds for cinematic atmospheric depth */}
-        <div className="cloud-track cloud-track-secondary">
-          <div className="cloud-slice">
-            <Image
-              src="/hero/clouds-crisp.webp"
-              alt=""
-              width={2752}
-              height={850}
-              className="cloud-img cloud-img-secondary"
-            />
-          </div>
-          <div className="cloud-slice">
-            <Image
-              src="/hero/clouds-crisp.webp"
-              alt=""
-              width={2752}
-              height={850}
-              className="cloud-img cloud-img-secondary"
-            />
-          </div>
-        </div>
+        <div className="cloud-track cloud-track-primary" />
+        <div className="cloud-track cloud-track-secondary" />
       </div>
 
       {/*
         Grass layer & 3D Logo (parts 1 & 2 of 3: grass / logo / clouds)
-        - Cut-out meadow plate
+        - Cut-out natural daylight DSLR meadow plate
         - 3D Kodevio Logo planted in the middle of the grass
-        - Animated foreground blades and daisies swaying gently in front
+        - Animated foreground blades and natural wildflowers swaying gently in front
       */}
       <div className="hero-grass" aria-hidden="true">
-        <Image
-          src="/hero/meadow.png"
-          alt=""
-          width={2752}
-          height={1536}
-          priority
-          sizes="108vw"
-          className="meadow"
-        />
+        {/* Shared responsive meadow plane: DSLR background + distant/midground botanical flora */}
+        <div className="meadow-stage meadow-stage-mid">
+          <Image
+            src="/hero/meadow-editorial.webp"
+            alt=""
+            width={1600}
+            height={893}
+            priority
+            sizes="(max-width: 650px) 150vw, 108vw"
+            className="meadow"
+          />
+          <MeadowFloraLayer layer="mid" />
+        </div>
 
-        {/* 3D Kodevio Logo planted in the middle of the grass, just below Contact Us */}
+        {/* 3D Kodevio Logo planted between midground hills and foreground grass */}
         <div
           className="hero-k-logo-wrap"
           style={{ top: `${logoTop}px` }}
@@ -244,67 +364,28 @@ export default function HeroSection({
               alt="Kodevio 3D Icon"
               width={758}
               height={1083}
+              sizes="(max-width: 650px) 40vw, 360px"
               priority
               className="hero-k-logo-img"
             />
             {/* Ground contact shadow where the logo embeds into the earth */}
             <div className="hero-k-ground-shadow" aria-hidden="true" />
-            {/* Foreground grass tuft & flowers rooting the base into the soil */}
-            <svg
-              className="hero-k-root-grass"
-              viewBox="0 0 320 60"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              {/* Natural grass blades & daisy blossoms overlapping the bottom legs */}
-              <g fill="#276332">
-                <path d="M10 60 C12 40 18 20 22 5 C20 25 18 45 14 60 Z" />
-                <path d="M35 60 C38 35 46 15 52 0 C48 22 44 42 40 60 Z" />
-                <path d="M70 60 C68 38 60 18 55 2 C62 20 65 40 72 60 Z" />
-                <path d="M110 60 C114 36 122 14 130 0 C125 22 120 42 116 60 Z" />
-                <path d="M145 60 C143 38 135 18 130 5 C138 22 142 42 148 60 Z" />
-                <path d="M185 60 C188 35 196 15 204 2 C198 22 194 42 190 60 Z" />
-                <path d="M225 60 C223 38 215 18 208 4 C216 22 220 42 228 60 Z" />
-                <path d="M260 60 C264 36 272 14 280 0 C275 22 270 42 266 60 Z" />
-                <path d="M295 60 C293 38 285 20 280 8 C287 25 291 43 298 60 Z" />
-              </g>
-              <g fill="#4c8a35">
-                <path d="M20 60 C24 38 32 18 38 6 C34 25 30 44 26 60 Z" />
-                <path d="M55 60 C58 36 68 16 75 4 C70 24 66 44 62 60 Z" />
-                <path d="M95 60 C92 38 84 20 78 8 C86 25 90 43 98 60 Z" />
-                <path d="M130 60 C134 38 142 18 148 4 C144 24 140 44 136 60 Z" />
-                <path d="M170 60 C168 38 160 20 154 8 C162 25 166 43 174 60 Z" />
-                <path d="M205 60 C208 36 218 16 226 2 C220 22 216 42 212 60 Z" />
-                <path d="M245 60 C243 38 235 20 228 8 C236 25 240 43 248 60 Z" />
-                <path d="M280 60 C284 38 292 20 298 6 C294 25 290 44 286 60 Z" />
-              </g>
-              {/* Small white daisy blossoms at the root base */}
-              <g transform="translate(68, 42) scale(0.7)">
-                <circle cx="0" cy="0" r="12" fill="white" />
-                <circle cx="0" cy="0" r="4.5" fill="#FFE23F" />
-              </g>
-              <g transform="translate(182, 38) scale(0.8)">
-                <circle cx="0" cy="0" r="12" fill="white" />
-                <circle cx="0" cy="0" r="4.5" fill="#FFE23F" />
-              </g>
-              <g transform="translate(252, 45) scale(0.65)">
-                <circle cx="0" cy="0" r="12" fill="white" />
-                <circle cx="0" cy="0" r="4.5" fill="#FFE23F" />
-              </g>
-            </svg>
           </div>
         </div>
 
-        <LivingGrass />
+        {/* Foreground extracted wildflowers & lush grass clumps framing the K base */}
+        <div className="meadow-stage meadow-stage-front">
+          <MeadowFloraLayer layer="front" />
+        </div>
       </div>
 
-      {/* Top scrim — Figma 10:298: black 28% → transparent at 53.59% */}
+      {/* Top scrim — keeps navbar, headline, and social proof readable over clouds */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-full"
         aria-hidden="true"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 53.59%)",
+            "linear-gradient(to bottom, rgba(10,22,36,0.42) 0%, rgba(10,22,36,0.18) 36%, rgba(0,0,0,0) 62%)",
         }}
       />
 
@@ -316,12 +397,13 @@ export default function HeroSection({
             : "-translate-y-12 opacity-0 pointer-events-none"
         }`}
       >
-        {/* ---------- Top nav bar (Figma: 1159×75, radius 154, glassy transparent with white text) ---------- */}
+        {/* ---------- Top nav bar (Figma: 1159×75, radius 154, translucent glass with crisp white text) ---------- */}
         <nav
+          ref={navRef}
           aria-label="Primary"
-          className="relative flex h-[75px] items-center justify-between overflow-visible rounded-[154px] bg-[rgba(20,25,35,0.22)] backdrop-blur-2xl border border-white/25 shadow-[0_8px_32px_rgba(0,0,0,0.16),inset_0_1px_1px_rgba(255,255,255,0.35)] pr-2 pl-[38px]"
+          className="relative flex h-[75px] items-center justify-between overflow-visible rounded-[154px] bg-[rgba(16,32,48,0.28)] backdrop-blur-md border border-white/35 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.35)] pr-2 pl-[38px]"
         >
-          <a href="#" aria-label="Kodevio home" className="shrink-0">
+          <a href="#hero" aria-label="Kodevio home" className="shrink-0">
             <Image
               src="/navbar/kodevio-logo.svg"
               alt="Kodevio"
@@ -332,19 +414,81 @@ export default function HeroSection({
             />
           </a>
 
-          {/* Desktop links — Satoshi Regular 20px, gap 59px, crisp white text with soft shadow */}
+          {/* Desktop links — Satoshi Regular 20px, gap 59px, interactive dropdowns */}
           <ul className="absolute top-1/2 left-[calc(50%-15.5px)] hidden -translate-x-1/2 -translate-y-1/2 items-center gap-[59px] lg:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.label}>
-                <a
-                  href="#"
-                  className="flex items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-white transition-colors duration-200 hover:text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+            {NAV_LINKS.map((link) => {
+              const isOpen =
+                pinnedDropdown === link.label || hoveredDropdown === link.label;
+              if (!link.items) {
+                return (
+                  <li key={link.label} onMouseEnter={() => scheduleCloseMenu()}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(link.href);
+                      }}
+                      className="flex items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-white transition-colors duration-200 hover:text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+                    >
+                      <span>{link.label}</span>
+                    </a>
+                  </li>
+                );
+              }
+              return (
+                <li
+                  key={link.label}
+                  className="relative"
+                  onMouseEnter={() => openMenuFor(link.label)}
+                  onMouseLeave={scheduleCloseMenu}
                 >
-                  <span>{link.label}</span>
-                  {link.hasMenu && <ChevronDown className="h-5 w-[19px] text-white" />}
-                </a>
-              </li>
-            ))}
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-haspopup="menu"
+                    onClick={() => toggleMenuPin(link.label)}
+                    className="flex cursor-pointer items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-white transition-colors duration-200 hover:text-white/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+                  >
+                    <span>{link.label}</span>
+                    <ChevronDown
+                      className={`h-5 w-[19px] text-white transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div
+                      role="menu"
+                      aria-label={`${link.label} submenu`}
+                      className="menu-drop absolute top-full left-1/2 z-50 w-[320px] -translate-x-1/2 pt-4"
+                    >
+                      <div className="rounded-[24px] border border-black/10 bg-white p-2.5 text-[#141820] shadow-[0_20px_50px_rgba(10,20,35,0.22)]">
+                        {link.items.map((sub) => (
+                          <a
+                            key={sub.label}
+                            role="menuitem"
+                            href={sub.href}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              scrollToSection(sub.href);
+                            }}
+                            className="group flex flex-col gap-0.5 rounded-[16px] px-4 py-3 transition-colors duration-150 hover:bg-[#5851ea]/10"
+                          >
+                            <span className="font-[Satoshi] text-[16px] font-semibold leading-snug text-[#141820] group-hover:text-[#5851ea]">
+                              {sub.label}
+                            </span>
+                            <span className="font-[Satoshi] text-[13px] leading-snug text-[#545d6b]">
+                              {sub.description}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           <div className="flex items-center gap-2">
@@ -380,18 +524,69 @@ export default function HeroSection({
 
           {/* Mobile dropdown */}
           {menuOpen && (
-            <ul className="menu-drop absolute top-[83px] right-0 left-0 flex flex-col gap-1 rounded-[24px] bg-[rgba(20,25,35,0.88)] backdrop-blur-2xl border border-white/20 p-3 shadow-2xl lg:hidden">
-              {NAV_LINKS.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href="#"
-                    className="flex items-center justify-between rounded-2xl px-5 py-3 font-[Satoshi] text-[18px] text-white transition-colors duration-200 hover:bg-white/10"
-                  >
-                    {link.label}
-                    {link.hasMenu && <ChevronDown className="h-5 w-[19px] text-white" />}
-                  </a>
-                </li>
-              ))}
+            <ul className="menu-drop absolute top-[83px] right-0 left-0 flex flex-col gap-1 rounded-[24px] bg-[#121926] border border-white/20 p-3 text-white shadow-2xl lg:hidden">
+              {NAV_LINKS.map((link) => {
+                const isExpanded = mobileAccordion === link.label;
+                if (!link.items) {
+                  return (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToSection(link.href);
+                        }}
+                        className="flex items-center justify-between rounded-2xl px-5 py-3 font-[Satoshi] text-[18px] font-medium text-white transition-colors duration-200 hover:bg-white/10"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={link.label} className="flex flex-col">
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() =>
+                        setMobileAccordion((prev) =>
+                          prev === link.label ? null : link.label
+                        )
+                      }
+                      className="flex w-full items-center justify-between rounded-2xl px-5 py-3 text-left font-[Satoshi] text-[18px] font-medium text-white transition-colors duration-200 hover:bg-white/10"
+                    >
+                      <span>{link.label}</span>
+                      <ChevronDown
+                        className={`h-5 w-[19px] text-white transition-transform duration-200 ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isExpanded && (
+                      <div className="mx-3 mb-2 flex flex-col gap-1 rounded-2xl bg-white/8 p-1.5">
+                        {link.items.map((sub) => (
+                          <a
+                            key={sub.label}
+                            href={sub.href}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              scrollToSection(sub.href);
+                            }}
+                            className="flex flex-col rounded-xl px-4 py-2.5 text-white transition-colors duration-150 hover:bg-white/10"
+                          >
+                            <span className="font-[Satoshi] text-[15px] font-medium text-white">
+                              {sub.label}
+                            </span>
+                            <span className="font-[Satoshi] text-[12px] text-white/70">
+                              {sub.description}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
               <li className="pt-1 sm:hidden">
                 <CtaButton className="w-full">Get Started</CtaButton>
               </li>
@@ -405,12 +600,12 @@ export default function HeroSection({
         ref={copyRef}
         className="absolute top-[138px] left-1/2 z-30 flex w-[min(997px,calc(100%-40px))] -translate-x-1/2 flex-col items-center gap-[25px] pointer-events-auto sm:top-[138px]"
       >
-        <h1 className="hero-enter w-full max-w-[851px] text-center font-[Satoshi] text-[clamp(2rem,1.05rem+4.4vw,3.75rem)] leading-[1.39] font-medium text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.18)]">
+        <h1 className="hero-enter w-full max-w-[851px] text-center font-[Satoshi] text-[clamp(2rem,1.05rem+4.4vw,3.75rem)] leading-[1.39] font-medium text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.28)]">
           We Build Software That Moves Businesses Forward
         </h1>
 
-        {/* Social proof badge with glassy contrast container */}
-        <div className="hero-enter hero-delay-1 flex max-w-full flex-wrap items-center justify-center gap-x-[18px] gap-y-3 rounded-full bg-white/20 px-6 py-2.5 backdrop-blur-md border border-white/40 shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
+        {/* Social proof — Figma 324:24002 (no pill container, clean over sky) */}
+        <div className="hero-enter hero-delay-1 flex max-w-full flex-wrap items-center justify-center gap-x-[17px] gap-y-3 px-2">
           <div className="flex items-center" aria-label="Customer avatars">
             {[
               { src: "/hero/avatar-1.png", alt: "Customer" },
@@ -423,26 +618,26 @@ export default function HeroSection({
                 alt={a.alt}
                 width={52}
                 height={52}
-                className={`size-[40px] rounded-full object-cover sm:size-[46px] border-2 border-white/80 ${i > 0 ? "-ml-3" : ""}`}
+                className={`size-[44px] rounded-full object-cover sm:size-[52px] ${i > 0 ? "-ml-3" : ""}`}
               />
             ))}
             <span
-              className="-ml-3 flex size-[40px] items-center justify-center rounded-full font-[Inter,sans-serif] text-[15px] font-semibold text-[#2d2f33] sm:size-[46px] sm:text-[17px] border-2 border-white/80"
+              className="-ml-3 flex size-[44px] items-center justify-center rounded-full font-[Inter,sans-serif] text-[16px] text-[#757575] sm:size-[52px] sm:text-[18px]"
               style={{ background: "#F1F1F1" }}
               aria-label="4 more customers"
             >
               +4
             </span>
           </div>
-          <div className="flex w-auto flex-col items-center gap-[5px] sm:items-start">
-            <div className="flex items-center gap-1.5" aria-label="5 out of 5 stars">
+          <div className="flex w-auto flex-col items-center gap-[11px] sm:items-start">
+            <div className="flex items-center gap-2" aria-label="5 out of 5 stars">
               <Star />
               <Star />
               <Star />
               <Star />
               <Star />
             </div>
-            <p className="text-center font-[Satoshi] text-[16px] leading-[1.3] font-semibold whitespace-normal text-white sm:whitespace-nowrap drop-shadow-[0_1px_4px_rgba(0,0,0,0.25)]">
+            <p className="text-center font-[Satoshi] text-[16px] leading-[1.4] font-semibold whitespace-normal text-white sm:whitespace-nowrap [text-shadow:0_1px_10px_rgba(0,0,0,0.34)]">
               Trusted by 200+ Teams
             </p>
           </div>

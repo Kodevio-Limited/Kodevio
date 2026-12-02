@@ -245,6 +245,7 @@ body {
 
 /* ============================================================
    Hero sky & moving clouds layer (part 3 of 3: grass / logo / clouds)
+   Single cached CSS cloud bitmap avoids 4x full-width decoded textures.
    ============================================================ */
 .hero-sky-clouds {
   position: absolute;
@@ -256,35 +257,23 @@ body {
   overflow: hidden;
   z-index: 0;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 80%);
-  mask-image: linear-gradient(to bottom, #000 40%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 42%, transparent 82%);
+  mask-image: linear-gradient(to bottom, #000 42%, transparent 82%);
 }
 
 .cloud-track {
   position: absolute;
   top: 0;
   left: 0;
-  display: flex;
-  width: 200%;
+  width: 3840px;
   height: 100%;
   pointer-events: none;
   will-change: transform;
   transform: translate3d(0, 0, 0);
-}
-
-.cloud-slice {
-  position: relative;
-  width: 50%;
-  height: 100%;
-  flex-shrink: 0;
-}
-
-.cloud-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: bottom center;
-  filter: saturate(1.08);
+  background-image: url("/hero/clouds-crisp.webp");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 1920px 100%;
 }
 
 .cloud-track-primary {
@@ -292,25 +281,22 @@ body {
   animation: cloud-drift 180s linear infinite;
 }
 
+.cloud-track-secondary {
+  z-index: 1;
+  top: -6%;
+  opacity: 0.42;
+  background-position: 640px bottom;
+  animation: cloud-drift 310s linear infinite;
+}
+
 /* The hero keeps animating behind the content long after it is covered.
    Pause the ambient layers once the page has moved on so they do not steal
    frames from the pinned sections below. */
-.hero-paused .cloud-track {
+.hero-paused .cloud-track,
+.hero-paused .hero-k-logo-wrap,
+.hero-paused .flora-item {
   animation-play-state: paused;
-}
-.hero-paused .cloud-img {
   will-change: auto;
-}
-
-.cloud-track-secondary {
-  z-index: 1;
-  top: 0;
-  opacity: 0.45;
-  animation: cloud-drift 300s linear infinite;
-}
-
-.cloud-img-secondary {
-  transform: scaleX(-1);
 }
 
 @keyframes cloud-drift {
@@ -318,7 +304,16 @@ body {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-1920px, 0, 0);
+  }
+}
+
+@keyframes k-breathe {
+  0%, 100% {
+    transform: translate3d(-50%, 0px, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(-50%, -4px, 0) rotate(-3.55deg);
   }
 }
 
@@ -339,37 +334,124 @@ body {
   right: 0;
   left: 0;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   /* Stacking context: grass & logo sit above sky clouds, below nav & copy */
   z-index: 1;
   pointer-events: none;
 }
 
-/* Cut-out meadow plate: transparent above the horizon, so the sky behind the
-   hero shows through. `max-width: none` opts out of Tailwind's preflight
-   `img { max-width: 100% }`, which would otherwise clamp the 108% bleed. */
-.meadow {
+/* Shared responsive meadow coordinate frame (matches 1600x893 meadow aspect ratio) */
+.meadow-stage {
   position: absolute;
-  z-index: 2;
   bottom: -2px;
   left: -4%;
-  display: block;
   width: 108%;
-  max-width: none;
-  height: auto;
-  filter: saturate(1.08) contrast(1.03);
+  aspect-ratio: 1600 / 893;
+  pointer-events: none;
 }
 
-/* 3D Kodevio Logo rooted in the mid-ground meadow, just below Contact Us button */
+.meadow-stage-mid {
+  z-index: 1;
+}
+
+.meadow-stage-front {
+  z-index: 3;
+}
+
+.meadow {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  filter: saturate(1.02) contrast(1.02);
+}
+
+/* Soil-anchored individual wildflower stems & grass clumps */
+.flora-anchor {
+  position: absolute;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.flora-item {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+@keyframes flora-breeze-1 {
+  0%, 100% {
+    transform: rotate(-1.1deg) skewX(0.7deg);
+  }
+  34% {
+    transform: rotate(2.7deg) skewX(-1.8deg);
+  }
+  67% {
+    transform: rotate(0.3deg) skewX(-0.2deg);
+  }
+}
+
+@keyframes flora-breeze-2 {
+  0%, 100% {
+    transform: rotate(-1.4deg) skewX(0.9deg);
+  }
+  42% {
+    transform: rotate(2.2deg) skewX(-1.4deg);
+  }
+  74% {
+    transform: rotate(0.9deg) skewX(-0.6deg);
+  }
+}
+
+@keyframes flora-breeze-3 {
+  0%, 100% {
+    transform: rotate(-0.8deg) skewX(0.5deg);
+  }
+  38% {
+    transform: rotate(3.2deg) skewX(-2.1deg);
+  }
+  70% {
+    transform: rotate(1.1deg) skewX(-0.7deg);
+  }
+}
+
+@keyframes flora-breeze-4 {
+  0%, 100% {
+    transform: rotate(-0.6deg) skewX(0.4deg);
+  }
+  48% {
+    transform: rotate(1.9deg) skewX(-1.2deg);
+  }
+  78% {
+    transform: rotate(0.4deg) skewX(-0.3deg);
+  }
+}
+
+@keyframes flora-breeze-5 {
+  0%, 100% {
+    transform: rotate(-0.5deg) skewX(0.3deg);
+  }
+  52% {
+    transform: rotate(1.5deg) skewX(-0.9deg);
+  }
+}
+
+/* 3D Kodevio Logo rooted in the mid-ground meadow, with gentle ambient poise */
 .hero-k-logo-wrap {
   position: absolute;
   z-index: 2;
   left: 50%;
-  transform: translateX(-50%) rotate(-4deg);
+  transform: translate3d(-50%, 0, 0) rotate(-4deg);
+  animation: k-breathe 9s ease-in-out infinite;
+  will-change: transform;
   width: clamp(275px, 23vw, 360px);
   height: auto;
   pointer-events: none;
-  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.38));
 }
 
 /* Ground contact shadow at the base where the logo roots into the earth */
@@ -386,21 +468,7 @@ body {
   transform: scaleY(0.45);
 }
 
-
-/* Transparent Canvas overlay: blades and daisies swaying gently in the breeze */
-.living-grass {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Rigid, steady 3D posture — solid like steel with zero wobble/curving */
+/* Sculptural 3D posture without CSS drop-shadow bounding-box artifacts */
 .hero-k-logo-img {
   width: 100%;
   height: auto;
@@ -413,7 +481,7 @@ body {
 }
 
 @media (max-width: 650px) {
-  .meadow {
+  .meadow-stage {
     left: -25%;
     width: 150%;
   }
@@ -441,8 +509,18 @@ body {
   will-change: transform;
 }
 
-.is-pin-active .folder-card {
+.is-ceo-active .word-fill {
+  will-change: opacity;
+}
+
+.is-pin-active .folder-card,
+.is-pin-active .what-rail,
+.is-pin-active .review-rail {
   will-change: transform, opacity;
+}
+
+.pricing-photo {
+  backface-visibility: hidden;
 }
 
 /* The pricing ticker writes transforms every frame while the section is in
@@ -484,7 +562,9 @@ body {
     animation: none !important;
   }
   .cloud-track,
-  .hero-k-logo-img {
+  .hero-k-logo-wrap,
+  .hero-k-logo-img,
+  .flora-item {
     animation: none !important;
   }
 }

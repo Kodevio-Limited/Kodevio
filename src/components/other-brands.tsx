@@ -62,15 +62,8 @@ export default function OtherBrandsSection() {
 
     const updateGeometry = () => {
       const sRect = section.getBoundingClientRect();
-      secWidth = sRect.width;
-      secHeight = sRect.height;
-
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(secWidth * dpr);
-      canvas.height = Math.round(secHeight * dpr);
-      canvas.style.width = `${secWidth}px`;
-      canvas.style.height = `${secHeight}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const nextW = Math.round(sRect.width);
+      const nextH = Math.round(sRect.height);
 
       if (mountBoxRef.current) {
         const mRect = mountBoxRef.current.getBoundingClientRect();
@@ -90,6 +83,18 @@ export default function OtherBrandsSection() {
           h: oRect.height,
         };
       }
+
+      if (!nextW || !nextH || (nextW === secWidth && nextH === secHeight)) return;
+      secWidth = nextW;
+      secHeight = nextH;
+
+      const maxDpr = secWidth < 768 ? 1 : 1.5;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      canvas.width = Math.round(secWidth * dpr);
+      canvas.height = Math.round(secHeight * dpr);
+      canvas.style.width = `${secWidth}px`;
+      canvas.style.height = `${secHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     updateGeometry();
@@ -104,7 +109,7 @@ export default function OtherBrandsSection() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Keep the desktop dot field as designed; trim density on small screens
     // where the extra points cost more than they add visually.
-    const density = window.innerWidth < 768 ? 0.55 : 1;
+    const density = window.innerWidth < 768 ? 0.45 : 1;
     // 1. KodeMount logo particles (dot field sampled from the outline)
     const kmCount = Math.round(1500 * density);
     for (let i = 0; i < kmCount; i++) {
@@ -176,23 +181,21 @@ export default function OtherBrandsSection() {
       });
     }
 
+    // Pre-allocated alpha buckets eliminate 3,300+ per-frame ctx.save/restore/fill calls
+    const BUCKET_ALPHAS = [0.22, 0.42, 0.58, 0.78, 0.95] as const;
+    const buckets: number[][] = [[], [], [], [], []];
+    const TWO_PI = Math.PI * 2;
+
     let prevTime = performance.now();
-    let isVisible = true;
-    const io = new IntersectionObserver(([e]) => { isVisible = e.isIntersecting; }, { threshold: 0 });
-    io.observe(section);
+    let isVisible = false;
 
-    const loop = (time: number) => {
-      const dt = reduceMotion ? 0 : Math.min((time - prevTime) / 16.666, 2.5);
-      prevTime = time;
-      if (!isVisible || document.hidden) {
-        animId = requestAnimationFrame(loop);
-        return;
-      }
-
+    const drawFrame = (dt: number) => {
       ctx.clearRect(0, 0, secWidth, secHeight);
 
       const activeHover = hoveredBrandRef.current;
       const mouse = mouseRef.current;
+
+      for (let b = 0; b < 5; b++) buckets[b].length = 0;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -211,9 +214,7 @@ export default function OtherBrandsSection() {
           p.alpha += (0.95 - p.alpha) * 0.1 * dt;
           p.radius += (p.baseRadius - p.radius) * 0.1 * dt;
         } else {
-          // Free-floating drift (ambient + un-hovered logo particles).
-          // Smooth steering instead of a random turn every frame; random
-          // per-frame velocity is what made the drift look jittery.
+          // Smooth steering instead of a random turn every frame
           p.wanderAngle += 0.01 * dt;
           p.vx += Math.cos(p.wanderAngle + p.phase * 0.6) * 0.055 * dt;
           p.vy += Math.sin(p.wanderAngle + p.phase * 0.45) * 0.055 * dt;
@@ -227,9 +228,10 @@ export default function OtherBrandsSection() {
         if (mouse.active && !reduceMotion) {
           const mdx = p.x - mouse.x;
           const mdy = p.y - mouse.y;
-          const dist = Math.hypot(mdx, mdy);
+          const distSq = mdx * mdx + mdy * mdy;
           const repelR = 120;
-          if (dist < repelR && dist > 0) {
+          if (distSq < repelR * repelR && distSq > 0) {
+            const dist = Math.sqrt(distSq);
             const force = (1 - dist / repelR) * 3.6;
             p.x += (mdx / dist) * force * dt;
             p.y += (mdy / dist) * force * dt;
@@ -245,26 +247,70 @@ export default function OtherBrandsSection() {
         if (p.y < -20) p.y = secHeight + 20;
         else if (p.y > secHeight + 20) p.y = -20;
 
-        // Render dot
-        ctx.save();
-        ctx.globalAlpha = Math.max(0.08, Math.min(1, p.alpha));
-        ctx.fillStyle = p.color;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, Math.max(0.5, p.radius), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        const a = Math.max(0.08, Math.min(1, p.alpha));
+        const bIdx = a < 0.32 ? 0 : a < 0.5 ? 1 : a < 0.68 ? 2 : a < 0.87 ? 3 : 4;
+        buckets[bIdx].push(i);
       }
 
-      animId = requestAnimationFrame(loop);
+      ctx.fillStyle = "#2563eb";
+      for (let b = 0; b < 5; b++) {
+        const list = buckets[b];
+        if (!list.length) continue;
+        ctx.globalAlpha = BUCKET_ALPHAS[b];
+        ctx.beginPath();
+        for (let k = 0; k < list.length; k++) {
+          const p = particles[list[k]];
+          const r = Math.max(0.5, p.radius);
+          ctx.moveTo(p.x + r, p.y);
+          ctx.arc(p.x, p.y, r, 0, TWO_PI);
+        }
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
     };
 
-    animId = requestAnimationFrame(loop);
+    const loop = (time: number) => {
+      animId = 0;
+      if (!isVisible || document.hidden) return;
+      const dt = reduceMotion ? 0 : Math.min((time - prevTime) / 16.666, 2.5);
+      prevTime = time;
+      drawFrame(dt);
+      if (!reduceMotion) {
+        animId = requestAnimationFrame(loop);
+      }
+    };
+
+    const syncLoop = () => {
+      const shouldRun = isVisible && !document.hidden;
+      if (reduceMotion) {
+        if (shouldRun) drawFrame(0);
+        return;
+      }
+      if (shouldRun && !animId) {
+        prevTime = performance.now();
+        animId = requestAnimationFrame(loop);
+      } else if (!shouldRun && animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([e]) => {
+        isVisible = e.isIntersecting;
+        syncLoop();
+      },
+      { rootMargin: "200px 0px", threshold: 0 },
+    );
+    io.observe(section);
+    document.addEventListener("visibilitychange", syncLoop);
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
+      animId = 0;
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener("visibilitychange", syncLoop);
     };
   }, []);
 

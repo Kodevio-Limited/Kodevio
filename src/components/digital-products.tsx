@@ -163,7 +163,7 @@ export default function DigitalProductsSection({ enabled = true }: { enabled?: b
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 size-full filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.07)] transition-[filter] duration-200 group-hover:drop-shadow-[0_12px_28px_rgba(104,97,238,0.18)]"
+              className="pointer-events-none absolute inset-0 size-full filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
             >
               <path
                 d="M562.8 2.8C573.846 2.8 582.8 11.7543 582.8 22.8V430.131C582.8 445.126 560.123 455.106 545.429 452.116C541.187 451.253 536.797 450.8 532.3 450.8C496.125 450.8 466.8 480.125 466.8 516.3C466.8 520.797 467.253 525.187 468.116 529.429C471.106 544.123 461.126 566.8 446.131 566.8H23.8C12.7543 566.8 3.8 557.846 3.8 546.8V22.8C3.8 11.7543 12.7543 2.8 23.8 2.8H562.8Z"
@@ -175,33 +175,44 @@ export default function DigitalProductsSection({ enabled = true }: { enabled?: b
             <div
               className={`absolute left-[2.68%] top-[2.66%] w-[94.65%] h-[50.18%] rounded-[10px] overflow-hidden ${proj.bg} flex items-center justify-center shadow-inner`}
             >
-              {proj.hasBaseBanner && (
-                <div className="absolute bottom-0 inset-x-0 h-[22.6%] pointer-events-none">
-                  <Image
-                    src="/digital-products/cc271.png"
-                    alt="Banner base"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              )}
-              <div className="relative w-full h-full p-[3%]">
+              {proj.hasBaseBanner ? (
+                <>
+                  <div className="absolute bottom-0 inset-x-0 h-[22.6%] pointer-events-none">
+                    <Image
+                      src="/digital-products/cc271.png"
+                      alt="Banner base"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={proj.image}
+                      alt={proj.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-contain drop-shadow-md transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    />
+                  </div>
+                </>
+              ) : (
                 <Image
                   src={proj.image}
                   alt={proj.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-contain drop-shadow-md transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  className="object-cover transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
-              </div>
+              )}
             </div>
 
             {/* Title & Description: Figma left 16px (2.76%), top 320px (56.74%), w 514px (88.77%) */}
-            <div className="absolute left-[2.76%] top-[56.74%] w-[88.77%] flex flex-col gap-[8px] sm:gap-[12px]">
-              <h3 className="font-['Satoshi'] text-[17px] sm:text-[20px] lg:text-[24px] font-medium text-black leading-[1.3] truncate">
+            <div className="absolute left-[2.76%] top-[56.74%] w-[88.77%] flex flex-col gap-[8px] sm:gap-[16px]">
+              <h3 className="font-['Satoshi'] text-[17px] sm:text-[20px] lg:text-[25px] font-medium text-black leading-[1.4] truncate">
                 {proj.title}
               </h3>
-              <p className="font-['Satoshi'] text-[13px] sm:text-[15px] lg:text-[18px] font-normal text-[#2d2f33] leading-[1.4] line-clamp-2">
+              <p className="font-['Satoshi'] text-[13px] sm:text-[16px] lg:text-[21px] font-normal text-[#2d2f33] leading-[1.4] line-clamp-2">
                 {proj.description}
               </p>
             </div>

@@ -67,11 +67,11 @@ function QuoteMark({ className = "" }: { className?: string }) {
  * or background-position animation). */
 function Word({ children }: { children: string }) {
   return (
-    <span className="word relative mr-[0.25em] inline-block align-baseline font-medium">
+    <span className="word relative mr-[0.25em] inline-block align-baseline font-medium [text-rendering:auto]">
       <span className="text-[#b9b9b9]">{children}</span>
       <span
         aria-hidden="true"
-        className="word-fill pointer-events-none absolute inset-0 text-[#2d2f33] opacity-0"
+        className="word-fill pointer-events-none absolute inset-0 text-[#2d2f33] opacity-0 [backface-visibility:hidden]"
       >
         {children}
       </span>
@@ -172,14 +172,21 @@ function Stat({
             }`}
           >
             {stat.count === "number" ? (
-              <>
-                <span ref={numberRef} className="tracking-tight">
-                  0
-                </span>
-                <span ref={unitRef} className="stat-unit">
+              <span className="relative inline-flex items-center justify-center">
+                {/* Invisible final-value sizer prevents horizontal jitter while counting */}
+                <span aria-hidden="true" className="invisible select-none">
+                  {stat.to.toFixed(stat.digits)}
                   {stat.suffix}
                 </span>
-              </>
+                <span className="absolute inset-0 flex items-center justify-end">
+                  <span ref={numberRef} className="text-right">
+                    0
+                  </span>
+                  <span ref={unitRef} className="stat-unit">
+                    {stat.suffix}
+                  </span>
+                </span>
+              </span>
             ) : (
               <span className="inline-block overflow-hidden align-top">
                 <span ref={topRatedRef} className="inline-block">
@@ -344,8 +351,10 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
               end: compact ? "+=160%" : "+=180%",
               pin: true,
               scrub: 0.6,
-              anticipatePin: 1,
               invalidateOnRefresh: true,
+              onToggle: (self) => {
+                scope.classList.toggle("is-ceo-active", self.isActive);
+              },
               onLeaveBack: resetStats,
             },
           });
@@ -386,7 +395,7 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
     <section ref={rootRef} id="ceo" aria-label="Leadership & Impact" className="relative w-full bg-white">
       <div
         ref={pinRef}
-        className="flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-4"
+        className="flex h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-4"
       >
         {compact ? (
           /* ---------- Compact layout (<1024px) ---------- */

@@ -32,11 +32,11 @@ const CARD_LAYOUT = [
   { left: 2898, width: 790, dark: false },
 ];
 
-// The pinned timeline is just the rail: it starts moving on the first pixel
-// after the pin engages, so the hand-off from "fixed" to "animating" is hidden.
-const TIMELINE_UNITS = 3.2;
-const RAIL_START_AT = 0;
+// Pinned timeline: 0→0.7 lines pop up while scrolling, 0.9→1.25 intro fades
+// out, 1.15→4.35 the interlocking 5-card rail glides horizontally across.
+const RAIL_START_AT = 1.15;
 const RAIL_DURATION = 3.2;
+const TIMELINE_UNITS = RAIL_START_AT + RAIL_DURATION;
 
 export default function WhatWeDoSection({
   enabled = true,
@@ -47,9 +47,10 @@ export default function WhatWeDoSection({
 }) {
   const rootRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  // The rail is 1080px tall in Figma. Scale it to the viewport height (instead
-  // of subtracting the dock height) so the cards fill the screen edge to edge.
+  // The rail is 1080px tall in Figma. Scale it to the viewport height (and fit
+  // card width on narrow phones) without tearing down ScrollTrigger on resize.
   const [zoom, setZoom] = useState(0.86);
+  const zoomRef = useRef(0.86);
 
   const darkSlideCallbackRef = useRef(onDarkSlideChange);
   useEffect(() => {
@@ -57,9 +58,18 @@ export default function WhatWeDoSection({
   }, [onDarkSlideChange]);
 
   useEffect(() => {
+    let lastW = 0;
     const updateZoom = () => {
+      const vw = window.innerWidth;
       const vh = window.innerHeight;
-      setZoom(Math.max(0.6, Number((vh / 1080).toFixed(4))));
+      // Ignore vertical-only mobile address-bar resizes after initial layout
+      if (lastW === vw && vw < 1024) return;
+      lastW = vw;
+      const fitHeight = vh / 1080;
+      const fitMobileWidth = vw < 1024 ? (vw - 24) / 790 : 1;
+      const next = Math.max(0.42, Number(Math.min(fitHeight, fitMobileWidth).toFixed(4)));
+      zoomRef.current = next;
+      setZoom(next);
     };
     updateZoom();
     window.addEventListener("resize", updateZoom);
@@ -69,19 +79,21 @@ export default function WhatWeDoSection({
   useEffect(() => {
     if (!enabled) return;
 
+    const root = rootRef.current;
     const ctx = gsap.context(() => {
       const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const lines = gsap.utils.toArray<HTMLElement>(".what-line", rootRef.current);
       const rail = rootRef.current!.querySelector<HTMLElement>(".what-rail")!;
       const stage = rootRef.current!.querySelector<HTMLElement>(".what-heading-stage");
 
-      const railStartX = () => window.innerWidth / zoom;
-      const railEndX = () => -(rail.offsetWidth - window.innerWidth / zoom);
+      const railStartX = () => window.innerWidth / zoomRef.current;
+      const railEndX = () => -(rail.offsetWidth - window.innerWidth / zoomRef.current);
       const setDark = (isDark: boolean) => darkSlideCallbackRef.current?.(isDark);
 
       let lastDark: boolean | null = null;
 
       const syncDock = (rawProgress: number) => {
+        const z = zoomRef.current;
         const progress = Math.min(1, Math.max(0, rawProgress));
         const railProgress = Math.min(
           1,
@@ -92,7 +104,7 @@ export default function WhatWeDoSection({
         const railX = railStartX() + (railEndX() - railStartX()) * eased;
         // The screen point the dock sits over, expressed in the rail's design
         // coordinates (the rail is scaled by CSS `zoom`).
-        const center = window.innerWidth / (2 * zoom) - railX;
+        const center = window.innerWidth / (2 * z) - railX;
         const card = CARD_LAYOUT.find(
           (item) => center >= item.left && center <= item.left + item.width,
         );
@@ -115,28 +127,18 @@ export default function WhatWeDoSection({
       gsap.set(lines, { opacity: 0, yPercent: 100 });
       gsap.set(rail, { opacity: 1, x: railStartX() });
 
-      // Reveal the intro copy during the section's entrance — before the pin
-      // catches it. By the time the screen locks, the lines are already in and
-      // the rail starts moving immediately.
-      gsap.to(lines, {
-        yPercent: 0,
-        opacity: 1,
-        ease: "power2.out",
-        stagger: 0.1,
-        duration: 0.7,
-        scrollTrigger: {
-          trigger: pinRef.current,
-          start: "top 92%",
-          end: "top top",
-          scrub: 0.5,
-          onEnter: () => {
-            lastDark = true;
-            setDark(true);
-          },
-          onLeaveBack: () => {
-            lastDark = false;
-            setDark(false);
-          },
+      // Flip the floating dock white as the black section enters from below
+      ScrollTrigger.create({
+        trigger: pinRef.current,
+        start: "top 92%",
+        end: "top top",
+        onEnter: () => {
+          lastDark = true;
+          setDark(true);
+        },
+        onLeaveBack: () => {
+          lastDark = false;
+          setDark(false);
         },
       });
 
@@ -144,12 +146,14 @@ export default function WhatWeDoSection({
         scrollTrigger: {
           trigger: pinRef.current,
           start: "top top",
-          end: "+=420%",
+          end: "+=450%",
           pin: true,
           pinSpacing: true,
           scrub: 0.8,
-          anticipatePin: 1,
           invalidateOnRefresh: true,
+          onToggle: (self) => {
+            root?.classList.toggle("is-pin-active", self.isActive);
+          },
           onEnter: (self) => syncDock(self.progress),
           onEnterBack: (self) => syncDock(self.progress),
           onUpdate: (self) => syncDock(self.progress),
@@ -158,21 +162,23 @@ export default function WhatWeDoSection({
             setDark(false);
           },
           onLeaveBack: () => {
-            lastDark = true;
-            setDark(true);
+            lastDark = false;
+            setDark(false);
           },
         },
       });
 
-      tl.to(stage, { opacity: 0, ease: "power2.inOut", duration: 0.35 }, 0)
+      tl.to(lines, { yPercent: 0, opacity: 1, ease: "power3.out", stagger: 0.1, duration: 0.7 }, 0)
+        .to(stage, { opacity: 0, ease: "power2.in", duration: 0.35 }, 0.9)
         .to(rail, { x: () => railEndX(), ease: "none", duration: RAIL_DURATION, force3D: true }, RAIL_START_AT);
     }, rootRef);
 
     return () => {
+      root?.classList.remove("is-pin-active");
       ctx.revert();
       darkSlideCallbackRef.current?.(false);
     };
-  }, [enabled, zoom]);
+  }, [enabled]);
 
   return (
     <section
@@ -205,7 +211,7 @@ export default function WhatWeDoSection({
         {/* Full service rail — exact 1:1 Figma 694:17772 interlocking card rail */}
         <div className="absolute inset-0 flex items-center overflow-hidden">
           <div
-            className="what-rail relative h-[1080px] w-[3688px] shrink-0 will-change-transform"
+            className="what-rail relative h-[1080px] w-[3688px] shrink-0"
             style={{
               zoom,
               transform: "translate3d(0,0,0)",
@@ -252,7 +258,7 @@ export default function WhatWeDoSection({
                 {/* Desk with keyboard & wireframe sketchbook */}
                 <div
                   className="absolute bottom-[121px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px]"
-                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden" }}
                 >
                   <Image
                     src="/what-we-do/raw_11.jpeg"
@@ -299,11 +305,11 @@ export default function WhatWeDoSection({
                 {/* iPhone mockup on purple gradient */}
                 <div
                   className="absolute top-[484px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px] bg-gradient-to-b from-[#f8f2fe] to-[#ce96ff]"
-                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden" }}
                 >
                   <div
                     className="absolute top-[23px] left-1/2 h-[507px] w-[275px]"
-                    style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                    style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden" }}
                   >
                     <Image
                       src="/what-we-do/raw_0.png"
@@ -356,21 +362,18 @@ export default function WhatWeDoSection({
                   </svg>
                 </a>
 
-                {/* Tablet dashboard mockup on warm coral gradient */}
+                {/* Tablet dashboard mockup on warm coral gradient — Figma 437:1588 */}
                 <div
                   className="absolute bottom-[121px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px] bg-gradient-to-b from-[#ffd9d0] to-[#fe6946]"
-                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden" }}
                 >
-                  <div
-                    className="absolute bottom-0 left-1/2 h-[380px] w-[502px]"
-                    style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
-                  >
+                  <div className="absolute -left-[25%] -top-[2.3%] h-[102.3%] w-[129%]">
                     <Image
                       src="/what-we-do/raw_1.png"
                       alt="Web Development"
                       fill
-                      sizes="502px"
-                      className="object-contain"
+                      sizes="648px"
+                      className="object-cover"
                       style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
                     />
                   </div>
@@ -411,7 +414,7 @@ export default function WhatWeDoSection({
                 {/* Orange phone mockup on concrete steps */}
                 <div
                   className="absolute top-[484px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px] bg-gradient-to-b from-[#ffecd8] to-[#ff8200]"
-                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden" }}
                 >
                   <Image
                     src="/what-we-do/raw_6.png"
@@ -473,7 +476,7 @@ export default function WhatWeDoSection({
                 {/* Tote bag on bush under blue sky */}
                 <div
                   className="absolute bottom-[121px] left-1/2 h-[475px] w-[502px] overflow-hidden rounded-[16px] bg-gradient-to-b from-[#ffecd8] to-[#ff8200]"
-                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden", willChange: "transform" }}
+                  style={{ transform: "translate3d(-50%, 0, 0)", backfaceVisibility: "hidden" }}
                 >
                   <Image
                     src="/what-we-do/raw_2.png"

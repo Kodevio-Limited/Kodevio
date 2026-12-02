@@ -206,9 +206,10 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
         });
       };
 
-      /* ---- Per-frame travel: one ticker callback, transforms only ---- */
+      /* ---- Per-frame travel: ticker runs ONLY while section is visible ---- */
       let visible = false;
       let hidden = document.hidden;
+      let tickerActive = false;
 
       const tick = (_time: number, deltaTime: number) => {
         if (!visible || hidden) return;
@@ -218,7 +219,17 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
           row.items.forEach((item) => place(row, item));
         });
       };
-      gsap.ticker.add(tick);
+
+      const syncTicker = () => {
+        const shouldRun = visible && !hidden;
+        if (shouldRun && !tickerActive) {
+          tickerActive = true;
+          gsap.ticker.add(tick);
+        } else if (!shouldRun && tickerActive) {
+          tickerActive = false;
+          gsap.ticker.remove(tick);
+        }
+      };
 
       /* Start / stop with viewport visibility (and play the entry once). */
       const io = new IntersectionObserver(
@@ -226,13 +237,15 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
           visible = entries[0]?.isIntersecting ?? false;
           root.classList.toggle("pricing-active", visible);
           if (visible) playEntry();
+          syncTicker();
         },
-        { rootMargin: "120px 0px" },
+        { rootMargin: "40px 0px" },
       );
       io.observe(root);
 
       const onVisibility = () => {
         hidden = document.hidden;
+        syncTicker();
       };
       document.addEventListener("visibilitychange", onVisibility);
 

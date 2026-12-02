@@ -81,8 +81,13 @@ export default function Home() {
         setScrolledPastHero(next);
       }
       // Pause the hero ambient loops only once the company section has fully
-      // covered it; pausing at 550px would freeze clouds still in view.
-      const covered = y > 1050;
+      // covered it; pausing early would freeze clouds/grass still in view.
+      const heroHeight = Math.max(
+        window.innerHeight,
+        Math.round((window.innerWidth * 1378) / 1920),
+        850,
+      );
+      const covered = y >= heroHeight;
       if (covered !== lastCovered) {
         lastCovered = covered;
         setHeroCovered(covered);
