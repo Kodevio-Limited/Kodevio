@@ -5,12 +5,12 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { createGlowWave, type GlowWaveController } from "./glow-wave";
+import { createFoldBg, type FoldBgController } from "./fold-bg";
 import SiteNav from "./site-nav";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TITLE_LINES = ["One partner for every", "digital experience"];
+const TITLE_LINES = ["One partner", "for every", "digital", "experience"];
 const BADGE_LABEL = "Product Design & Development Company";
 
 const TITLE_CHAR_TOTAL = TITLE_LINES.join("").replace(/\s/g, "").length;
@@ -130,7 +130,7 @@ export default function MuseHero({
   const sectionRef = useRef<HTMLElement>(null);
   const backgroundRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
-  const waveRef = useRef<GlowWaveController | null>(null);
+  const waveRef = useRef<FoldBgController | null>(null);
   const pausedRef = useRef(paused);
 
   useEffect(() => {
@@ -154,7 +154,11 @@ export default function MuseHero({
 
     const start = () => {
       if (cancelled) return;
-      waveRef.current = createGlowWave(container, { allowSoftwareRenderer });
+      waveRef.current = createFoldBg(container, {
+        allowSoftwareRenderer,
+        creaseY: 0.22,
+        offsetY: 0.1,
+      });
       waveRef.current?.setPaused(pausedRef.current);
     };
 
@@ -228,7 +232,7 @@ export default function MuseHero({
           0,
         )
         .fromTo(
-          [badge, label, cta],
+          [label, cta],
           { y: 0, autoAlpha: 1 },
           { y: -28, autoAlpha: 0, ease: "power2.in", duration: 0.5, immediateRender: false },
           0,
@@ -262,13 +266,19 @@ export default function MuseHero({
       <section
         id="hero"
         ref={sectionRef}
-        className="relative min-h-[100vh] w-full overflow-hidden bg-white md:h-[100vh] md:min-h-0"
+        className="relative isolate min-h-[100svh] w-full overflow-hidden bg-[#fffdfb] md:h-[100svh] md:min-h-[640px]"
       >
-        {/* Poster is the instant paint + the no-WebGL fallback. */}
-        <div ref={backgroundRef} data-muse-bg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
+        {/* Fold backdrop — CSS dye fallback, poster for the first paint, then WebGL. */}
+        <div
+          ref={backgroundRef}
+          data-muse-bg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(38%_30%_at_36%_46%,rgba(255,106,58,0.5),transparent_72%),radial-gradient(34%_26%_at_64%_58%,rgba(122,60,255,0.42),transparent_74%),linear-gradient(180deg,#fffdfb,#fff)]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/hero/glow-poster.webp"
+            src="/hero/fold-poster.webp"
             alt=""
             fetchPriority="high"
             decoding="async"
@@ -276,122 +286,120 @@ export default function MuseHero({
           />
         </div>
 
-        <div className="relative mx-auto flex max-w-[1920px] flex-col px-[16px] pb-[81px] md:absolute md:inset-0 md:px-0 md:pb-0">
-          <div aria-hidden="true" className="h-[50px] shrink-0 md:mt-[min(32px,1.667vw)] md:h-[min(76px,3.96vw)]" />
-
-          <div className="muse-badge mt-[64px] w-fit md:mt-[calc(min(102px,5.3125vw)+28px)] md:ml-[min(100px,5.2083vw)] lg:mt-[min(102px,5.3125vw)]">
-            <div
-              ref={badgeRef}
-              data-muse-badge
-              className="flex h-[36px] items-center gap-[8px] rounded-full px-[20px] md:h-[min(58px,3.0208vw)] md:gap-[min(12px,0.625vw)] md:px-[min(32px,1.6667vw)]"
+        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col px-5 pb-6 pt-[112px] sm:px-8 md:h-full md:min-h-0 md:px-[min(100px,5.2083vw)] md:pb-[min(26px,1.35vw)] md:pt-[min(150px,7.8vw)]">
+          {/* Copy — headline bottom-left, badge + CTAs in the side column. */}
+          <div className="mt-auto grid grid-cols-1 items-end gap-10 md:grid-cols-[minmax(0,1.55fr)_minmax(0,0.95fr)] md:gap-[min(72px,3.75vw)]">
+            <h1
+              data-muse-title
+              className="muse-display text-left text-[clamp(52px,13vw,84px)] font-medium leading-[0.95] tracking-[-0.045em] text-[#0d0b10] sm:text-[clamp(64px,10vw,108px)] md:text-[min(9vw,150px)] md:leading-[0.92] md:tracking-[-0.05em]"
             >
-              <span
-                aria-hidden="true"
-                className="muse-badge-dot h-[10px] w-[10px] shrink-0 rounded-full bg-[#665FEA] md:h-[min(16px,0.8333vw)] md:w-[min(16px,0.8333vw)]"
-              />
-              <p
-                data-muse-label
-                className="muse-display m-0 whitespace-nowrap text-[13px] font-normal leading-[140%] tracking-[-0.01em] text-[#0D0D0D]/70 md:text-[min(20px,1.0417vw)] md:font-medium"
-              >
-                {Array.from(BADGE_LABEL).map((char, index) => {
-                  if (char === " ") return <span key={index}> </span>;
-                  const delay = 0.55 + (badgeCharIndex / BADGE_CHAR_TOTAL) * 0.3;
-                  badgeCharIndex += 1;
-                  return <CharMask key={index} char={char} delay={delay} className="muse-char-label" />;
-                })}
-              </p>
-            </div>
-          </div>
-
-          <h1
-            data-muse-title
-            className="muse-display mt-[24px] w-[343px] max-w-full text-left text-[min(48px,12.8vw)] font-medium leading-[108%] tracking-[-0.03em] text-[#0D0D0D] md:mt-auto md:ml-[min(100px,5.2083vw)] md:w-auto md:max-w-none md:whitespace-nowrap md:text-[min(120px,9.5vw,18vh)] md:leading-[110%] md:tracking-[-0.02em]"
-          >
-            {TITLE_LINES.map((line, lineIndex) => (
-              <span key={line}>
-                {lineIndex > 0 && (
-                  <>
-                    {" "}
-                    <br className="hidden md:block" />
-                  </>
-                )}
-                {line.split(" ").map((word, wordIndex) => (
-                  <span key={`${line}-${word}`}>
-                    {wordIndex > 0 && " "}
-                    <span data-muse-word className="inline-block whitespace-nowrap">
-                      {Array.from(word).map((char, charIndex) => {
-                        const delay = 0.05 + (titleCharIndex / TITLE_CHAR_TOTAL) * 0.54;
-                        titleCharIndex += 1;
-                        return <CharMask key={charIndex} char={char} delay={delay} className="muse-char" />;
-                      })}
+              {TITLE_LINES.map((line) => (
+                <span key={line} className="block">
+                  {line.split(" ").map((word, wordIndex) => (
+                    <span key={`${line}-${word}`}>
+                      {wordIndex > 0 && " "}
+                      <span data-muse-word className="inline-block whitespace-nowrap">
+                        {Array.from(word).map((char, charIndex) => {
+                          const delay = 0.05 + (titleCharIndex / TITLE_CHAR_TOTAL) * 0.54;
+                          titleCharIndex += 1;
+                          return (
+                            <CharMask
+                              key={charIndex}
+                              char={char}
+                              delay={delay}
+                              className={`muse-char ${word === "every" ? "muse-serif" : ""}`}
+                            />
+                          );
+                        })}
+                      </span>
                     </span>
-                  </span>
-                ))}
-              </span>
-            ))}
-          </h1>
-
-          <div
-            data-muse-cta
-            className="mt-[282px] flex w-full flex-col md:ml-[min(100px,5.2083vw)] md:mt-[min(66px,3.4375vw)] md:w-auto"
-          >
-            <div className="muse-rise flex flex-col items-start gap-[24px] sm:flex-row sm:flex-wrap sm:items-center sm:gap-[min(28px,1.45vw)]">
-              <a
-                href="#contact"
-                className="relative z-30 flex h-[52px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[57px] px-[28px] text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-[0.98] motion-reduce:transition-none sm:h-[59px] sm:w-auto sm:px-[34px]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(167.63deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)",
-                  boxShadow: "0 4px 16.3px 11px rgba(0,0,0,0.12)",
-                }}
-              >
-                <span className="muse-display whitespace-nowrap text-[17px] font-bold leading-[1.4] sm:text-[20px]">
-                  Contact Us
-                </span>
-                <ArrowUpRight className="size-5 shrink-0 sm:size-6" />
-              </a>
-
-              {/* Figma social proof: avatar stack, five stars, trusted line */}
-              <div
-                className="flex max-w-full flex-wrap items-center gap-x-[17px] gap-y-3"
-                aria-label="Trusted by 200+ teams"
-              >
-                <div className="flex items-center" aria-label="Customer avatars">
-                  {[
-                    { src: "/hero/avatar-1.png", alt: "Customer" },
-                    { src: "/hero/avatar-2.png", alt: "Customer" },
-                    { src: "/hero/avatar-3.png", alt: "Customer" },
-                  ].map((avatar, index) => (
-                    <Image
-                      key={avatar.src}
-                      src={avatar.src}
-                      alt={avatar.alt}
-                      width={52}
-                      height={52}
-                      className={`size-[40px] rounded-full object-cover sm:size-[46px] ${index > 0 ? "-ml-3" : ""}`}
-                    />
                   ))}
+                </span>
+              ))}
+            </h1>
+
+            <div
+              data-muse-cta
+              className="flex w-full flex-col items-start gap-6 md:gap-[min(26px,1.35vw)] md:pb-[min(10px,0.52vw)]"
+            >
+              <div className="muse-badge w-fit">
+                <div
+                  ref={badgeRef}
+                  data-muse-badge
+                  className="flex h-[36px] items-center gap-[8px] rounded-full px-[18px] md:h-[min(52px,2.71vw)] md:gap-[min(12px,0.625vw)] md:px-[min(26px,1.35vw)]"
+                >
                   <span
-                    className="-ml-3 flex size-[40px] items-center justify-center rounded-full bg-[#F1F1F1] font-[Inter,sans-serif] text-[14px] text-[#757575] sm:size-[46px] sm:text-[16px]"
-                    aria-label="4 more customers"
+                    aria-hidden="true"
+                    className="muse-badge-dot h-[9px] w-[9px] shrink-0 rounded-full bg-[#665FEA] md:h-[min(13px,0.68vw)] md:w-[min(13px,0.68vw)]"
+                  />
+                  <p
+                    data-muse-label
+                    className="muse-display m-0 whitespace-nowrap text-[12px] font-normal leading-[140%] tracking-[-0.01em] text-[#0D0D0D]/70 md:text-[min(17px,0.885vw)] md:font-medium"
                   >
-                    +4
-                  </span>
-                </div>
-                <div className="flex flex-col gap-[7px]">
-                  <div
-                    className="flex items-center gap-[6px] sm:gap-2"
-                    aria-label="5 out of 5 stars"
-                  >
-                    <Star />
-                    <Star />
-                    <Star />
-                    <Star />
-                    <Star />
-                  </div>
-                  <p className="muse-display text-[14px] font-semibold leading-[1.4] whitespace-nowrap text-[#0D0D0D] sm:text-[16px]">
-                    Trusted by 200+ Teams
+                    {Array.from(BADGE_LABEL).map((char, index) => {
+                      if (char === " ") return <span key={index}> </span>;
+                      const delay = 0.55 + (badgeCharIndex / BADGE_CHAR_TOTAL) * 0.3;
+                      badgeCharIndex += 1;
+                      return <CharMask key={index} char={char} delay={delay} className="muse-char-label" />;
+                    })}
                   </p>
+                </div>
+              </div>
+
+              <div className="muse-rise flex w-full flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-7">
+                <a
+                  href="#contact"
+                  className="relative z-30 flex h-[52px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[57px] px-[28px] text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-[0.98] motion-reduce:transition-none sm:h-[59px] sm:w-auto sm:px-[34px]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(167.63deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)",
+                    boxShadow: "0 4px 16.3px 11px rgba(0,0,0,0.12)",
+                  }}
+                >
+                  <span className="muse-display whitespace-nowrap text-[17px] font-bold leading-[1.4] sm:text-[20px]">
+                    Contact Us
+                  </span>
+                  <ArrowUpRight className="size-5 shrink-0 sm:size-6" />
+                </a>
+
+                <div
+                  className="flex max-w-full flex-wrap items-center gap-x-[17px] gap-y-3"
+                  aria-label="Trusted by 200+ teams"
+                >
+                  <div className="flex items-center" aria-label="Customer avatars">
+                    {[
+                      { src: "/hero/avatar-1.png", alt: "Customer" },
+                      { src: "/hero/avatar-2.png", alt: "Customer" },
+                      { src: "/hero/avatar-3.png", alt: "Customer" },
+                    ].map((avatar, index) => (
+                      <Image
+                        key={avatar.src}
+                        src={avatar.src}
+                        alt={avatar.alt}
+                        width={52}
+                        height={52}
+                        className={`size-[40px] rounded-full object-cover sm:size-[46px] ${index > 0 ? "-ml-3" : ""}`}
+                      />
+                    ))}
+                    <span
+                      className="-ml-3 flex size-[40px] items-center justify-center rounded-full bg-white/70 font-[Inter,sans-serif] text-[14px] text-[#757575] backdrop-blur-sm sm:size-[46px] sm:text-[16px]"
+                      aria-label="4 more customers"
+                    >
+                      +4
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-[7px]">
+                    <div className="flex items-center gap-[6px] sm:gap-2" aria-label="5 out of 5 stars">
+                      <Star />
+                      <Star />
+                      <Star />
+                      <Star />
+                      <Star />
+                    </div>
+                    <p className="muse-display text-[14px] font-semibold leading-[1.4] whitespace-nowrap text-[#0D0D0D] sm:text-[16px]">
+                      Trusted by 200+ Teams
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -399,11 +407,11 @@ export default function MuseHero({
 
           <div
             aria-hidden="true"
-            className="muse-rule mt-[min(80px,4.1667vw)] hidden h-px shrink-0 bg-[#0D0D0D]/12 md:ml-[min(100px,5.2083vw)] md:block md:w-[min(1720px,89.5833vw)]"
+            className="muse-rule mt-10 h-px w-full shrink-0 bg-[#0d0b10]/12 md:mt-[min(46px,2.4vw)]"
           />
 
-          <div className="muse-mono hidden items-end uppercase leading-[150%] tracking-[0] text-[#0D0D0D]/70 md:mb-[min(24px,1.25vw)] md:ml-[min(100px,5.2083vw)] md:mt-[min(24px,1.25vw)] md:flex md:w-[min(1720px,89.5833vw)] md:text-[min(14px,0.7292vw)]">
-            <span className="muse-meta shrink-0 md:w-[min(241px,12.5521vw)]" style={{ "--muse-i": 0 } as CSSProperties}>
+          <div className="muse-mono mt-4 flex w-full flex-wrap items-end gap-x-8 gap-y-2 text-[10px] uppercase leading-[150%] tracking-[0.02em] text-[#0d0b10]/60 md:mt-[min(22px,1.15vw)] md:text-[min(14px,0.95vw)]">
+            <span className="muse-meta shrink-0" style={{ "--muse-i": 0 } as CSSProperties}>
               Scroll — down
             </span>
             <span className="muse-meta" style={{ "--muse-i": 1 } as CSSProperties}>

@@ -558,6 +558,14 @@ body {
   font-family: "Albert Sans", var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Instrument Serif italic accent inside the Fold headline. */
+.muse-serif {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
 @property --muse-badge-a {
   syntax: "<angle>";
   inherits: false;
@@ -573,7 +581,7 @@ body {
 /* Inner element owns the gradient border so the outer intro animation and the
    endless border rotation never fight over `animation`. */
 [data-muse-badge] {
-  --muse-badge-fill: #ffffff;
+  --muse-badge-fill: rgba(255, 255, 255, 0.62);
   background:
     linear-gradient(var(--muse-badge-fill), var(--muse-badge-fill)) padding-box,
     conic-gradient(
@@ -587,11 +595,13 @@ body {
     ) border-box;
   border: 1px solid transparent;
   box-shadow: 0 10px 30px rgba(24, 18, 70, 0.07);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
 @media (min-width: 768px) {
   [data-muse-badge] {
-    --muse-badge-fill: #ffffff;
+    --muse-badge-fill: rgba(255, 255, 255, 0.62);
   }
 }
 
