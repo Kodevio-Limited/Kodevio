@@ -8,7 +8,7 @@ import gsap from "gsap";
  * Figma node 324:24031 "Company Logo" (1583 × 446):
  *  - 2 rows × 4 cards, 392 × 192, 5px gaps, white cards, radius 12
  *  - 29px below the grid: caption Satoshi Medium 20px #989898
- *  - section background #F8F8F8
+ *  - section background white (matches every other section)
  *
  * Reveal (measured on orbix.studio): their hero is `position: sticky` and the
  * logo section simply scrolls over it — no pin, no transform, no scroll-jacking.
@@ -161,7 +161,7 @@ export default function CompaniesSection({ enabled = true }: { enabled?: boolean
       ref={rootRef}
       id="companies"
       aria-label="Trusted Companies"
-      className="relative z-10 w-full bg-[#f8f8f8] px-4 pt-16 pb-20 sm:px-8 sm:pt-20 lg:pt-[84px] lg:pb-[140px]"
+      className="relative z-10 w-full bg-white px-4 pt-16 pb-20 sm:px-8 sm:pt-20 lg:pt-[84px] lg:pb-[140px]"
     >
       {/* Figma 324:24031 — 1583 wide: 2×4 grid (5px gaps) + 29px + caption */}
       <div className="mx-auto flex w-full max-w-[1583px] flex-col items-center gap-[29px]">

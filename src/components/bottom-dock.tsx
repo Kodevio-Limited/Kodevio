@@ -21,6 +21,20 @@ export default function BottomDock({
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuEntered, setMenuEntered] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
+
+  // The wordmark at the bottom of the page deserves a clean stage — fade the
+  // dock out as soon as the footer scrolls in.
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setAtFooter(entry.isIntersecting),
+      { threshold: 0.04 },
+    );
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
 
   const openMenu = () => {
     setClosing(false);
@@ -61,7 +75,7 @@ export default function BottomDock({
     <aside
       aria-label="Floating navigation dock"
       className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 transition-[transform,translate,scale,rotate,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-        visible
+        visible && !atFooter
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "translate-y-28 opacity-0 pointer-events-none"
       }`}

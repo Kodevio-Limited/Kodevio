@@ -573,7 +573,7 @@ body {
 /* Inner element owns the gradient border so the outer intro animation and the
    endless border rotation never fight over `animation`. */
 [data-muse-badge] {
-  --muse-badge-fill: #0d0d0d;
+  --muse-badge-fill: #ffffff;
   background:
     linear-gradient(var(--muse-badge-fill), var(--muse-badge-fill)) padding-box,
     conic-gradient(
@@ -586,11 +586,12 @@ body {
       #19206d
     ) border-box;
   border: 1px solid transparent;
+  box-shadow: 0 10px 30px rgba(24, 18, 70, 0.07);
 }
 
 @media (min-width: 768px) {
   [data-muse-badge] {
-    --muse-badge-fill: #101010;
+    --muse-badge-fill: #ffffff;
   }
 }
 

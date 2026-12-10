@@ -11,6 +11,8 @@ import OtherBrandsSection from "@/components/other-brands";
 import WhyBrandsTrustSection from "@/components/why-brands-trust";
 import PricingSection from "@/components/pricing-section";
 import SmoothScroll from "@/components/smooth-scroll";
+import SiteFooter from "@/components/site-footer";
+import ContactSection from "@/components/contact-section";
 import TextReveal from "@/components/text-reveal";
 import CompanyReveal from "@/components/company-reveal";
 import WhatWeDoSection from "@/components/what-we-do";
@@ -147,6 +149,10 @@ export default function Home() {
 
         {/* Section 10: Why Brands Trust Us (Figma 678:17744) */}
         <WhyBrandsTrustSection enabled={true} />
+
+        {/* Footer — Figma 1267:41863 / 1267:57151 / 1267:57187 */}
+        <ContactSection />
+        <SiteFooter />
       </div>
 
         {/* Floating Bottom Navigation Dock */}

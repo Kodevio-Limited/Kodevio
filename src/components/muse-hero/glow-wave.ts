@@ -28,7 +28,8 @@ export const GLOW_WAVE_DEFAULTS: GlowWaveOptions = {
   maxDpr: 3,
   maxDprMobile: 2,
   maxPixels: 8_294_400,
-  colors: ["#0a2a9a", "#3d8bff", "#e6f6ff"],
+  // Brand purples: pale lavender fringe -> logo violet -> deep indigo ink.
+  colors: ["#dcd7ff", "#665fea", "#3c30c4"],
 };
 
 const FRAGMENT_SHADER = `
@@ -159,11 +160,14 @@ void main(){
   float valley = exp(-pow((x - 0.56)/0.32, 2.));
   I += glass * exp(-dy*9.) * 0.035 * valley * fade;
 
-  // tone-map -> blue -> white ramp
+  // tone-map -> a purple ribbon printed on paper. The ribbon behaves like ink:
+  // the fringes wash out to pale lavender and the core keeps the logo violet,
+  // while everything outside the wave stays pure white.
   float t = 1. - exp(-I * u_intensity * 1.45);
-  vec3 col = mix(u_c1, u_c2, smoothstep(0.0, 0.50, t));
-  col      = mix(col,  u_c3, smoothstep(0.45, 1.0, t));
-  col *= pow(t, 0.8);                             // keep darks truly dark
+  vec3 ink = mix(u_c1, u_c2, smoothstep(0.0, 0.50, t));
+  ink      = mix(ink,  u_c3, smoothstep(0.45, 1.0, t));
+  float a  = smoothstep(0.02, 0.82, t);
+  vec3 col = mix(vec3(1.0), ink, a);
   col += (hash(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) - 0.5) / 255.; // de-band
 
   gl_FragColor = vec4(col, 1.);

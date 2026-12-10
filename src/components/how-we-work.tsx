@@ -218,7 +218,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
     const el = blockRef.current;
     if (!el) return;
     const apply = () => {
-      const scale = Math.min(1, (window.innerWidth - 48) / 1765, (window.innerHeight - 64) / 624);
+      const scale = Math.min(1, (window.innerWidth - 48) / 1765, (window.innerHeight - 64) / 723);
       el.style.setProperty("zoom", String(Math.max(0.5, scale)));
     };
     apply();
@@ -245,18 +245,21 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
             return;
           }
 
-          // Card states are set by GSAP only; hidden cards sit below the clip.
-          const hiddenYPercent = compact ? 0 : 115;
+          // Cards sit in one left-aligned stack: each finished card keeps a
+          // 33px tab exposed above the next one, exactly like the Figma deck
+          // (1267:41034). Hidden cards wait below the clip.
+          const tab = 33;
+          const hiddenYPercent = compact ? 0 : 125;
           const hiddenY = compact ? 800 : 0;
 
           cards.forEach((card, i) => {
             gsap.set(card, {
               yPercent: i === 0 ? 0 : hiddenYPercent,
               y: i === 0 ? 0 : hiddenY,
-              scale: i === 0 ? 1 : 0.92,
-              opacity: i === 0 ? 1 : 0.6,
-              rotateX: i === 0 ? 0 : 4,
-              transformOrigin: "50% 80%",
+              scale: 1,
+              opacity: 1,
+              rotateX: 0,
+              transformOrigin: "50% 100%",
               force3D: true,
             });
           });
@@ -277,7 +280,9 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
             },
           });
 
-          // Smooth cushioned pop-up with natural physical easing
+          // Each new card rises from the bottom and locks into the deck. Its
+          // top edge lands 33px lower than the previous one, so the stack
+          // shows four perfectly aligned tabs instead of overlapping faces.
           cards.forEach((card, i) => {
             if (i === 0) return;
             // Fade out previous card's inner content so title/body never leaks into the tab strip
@@ -288,25 +293,15 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
             );
             tl.fromTo(
               card,
-              { yPercent: hiddenYPercent, y: hiddenY, scale: 0.92, opacity: 0.6, rotateX: 4 },
+              { yPercent: hiddenYPercent, y: hiddenY },
               {
                 yPercent: 0,
-                y: i * (compact ? 12 : 22),
-                scale: 1,
-                opacity: 1,
-                rotateX: 0,
+                y: i * (compact ? 12 : tab),
                 ease: "power3.out",
                 duration: 1.25,
               },
               (i - 1) * 1.0,
             );
-            if (i > 1) {
-              tl.to(
-                cards[i - 1],
-                { scale: 0.98, opacity: 0.88, ease: "power2.out", duration: 0.9 },
-                (i - 1) * 1.0 + 0.1,
-              );
-            }
           });
 
           // Release the pin as soon as the last card settles — no static hold.
@@ -396,10 +391,10 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
               </a>
             </div>
 
-            {/* Right folder stack — phase 4 ends on top */}
-            <div className="relative h-[700px] w-[910px] overflow-hidden" style={{ perspective: "1400px" }}>
+            {/* Right folder stack — phase 4 ends on top, 4 tabs exposed */}
+            <div className="relative h-[723px] w-[910px] overflow-hidden" style={{ perspective: "1400px" }}>
               {CARD_ORDER.map((phase) => (
-                <div key={phase.id} className="absolute inset-0">
+                <div key={phase.id} className="absolute inset-x-0 top-0">
                   <FolderCard phase={phase} compact={false} />
                 </div>
               ))}

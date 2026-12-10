@@ -9,7 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /*
- * Figma node 324:24260 "Ceo Talking" — 1749 × 926 on a #F8F8F8 background:
+ * Figma node 1267:29033 "Ceo Talking" — 1749 × 926 on white:
  *
  *   Quote row (0 → 565)
  *     • quote icon   50×50  at (0, 0)      (rotated 180°)
@@ -19,19 +19,14 @@ gsap.registerPlugin(ScrollTrigger);
  *                                          gap 8, role Poppins 16 #686868
  *     • quote icon   50×50  at (1699, 310) (flipped vertically)
  *
- *   Stats row (635 → 926, gap 70, group 1697.5 wide at x≈25.75)
- *     • 1px #d9d9d9 rules: horizontal full width; verticals at 425/850 (235 tall)
- *       and 1275 (291 tall)
- *     • 4 cards 260 wide at x = 82 / 507.5 / 932.5 / 1357.5, y = 44:
- *       icon row (brackets 20.7×56.2 + 64.8 icon, gap 8.878) → 24px →
- *       number Poppins Medium 45 black → 2px → label Satoshi Medium 19 #989898
+ *   Accreditation row (635 → 926, group 1697.5 wide at x≈25.75)
+ *     • 1px #d9d9d9 rules: horizontal full width; verticals at 425/850/1275
+ *     • Hostinger Partner · Reviewed on Clutch ★★★★★ · Reviewed on Google
+ *       ★★★★★ · Amazon Partner, with 19px labels under each badge
  *
- * Sequence while pinned:
- *   1. words dim → bold (unchanged, scroll-scrubbed)
- *   2. ONLY after the text finishes: stats reveal + count-up, time-based
- *      (1.8s power2.out, 0.15s stagger) and played exactly once — no scroll
- *      coupling, no card flips
- *   3. short hold, then the pin releases and the page scrolls on
+ * Sequence while pinned: words dim → bold, scrubbed by scroll. The partner
+ * row is static (Figma 1267:57517) and the pin releases as soon as the quote
+ * finishes revealing.
  *
  * The whole 1749×926 block is uniformly scaled with `zoom` so it always fits
  * one screen — the layout keeps Figma's exact proportions and text stays crisp.
@@ -44,14 +39,49 @@ const QUOTE_WORDS = [
   "You", "bring", "the", "vision;", "we’ll", "engineer", "the", "reality."
 ];
 
-const STATS = [
-  { id: "upwork", icon: "/ceo/stat_upwork.svg", label: "Job Success Score on Upwork", count: "number", to: 100, digits: 0, suffix: "%" },
-  { id: "fiverr", icon: "/ceo/stat_fiverr.svg", label: "5-Star Reviews on Fiverr", count: "number", to: 450, digits: 0, suffix: "+" },
-  { id: "rated", icon: "/ceo/stat_crown.svg", label: "Seller Status Across Platforms", count: "text" },
-  { id: "rating", icon: "/ceo/stat_star.svg", label: "Average Client Rating", count: "number", to: 5, digits: 1, suffix: "" },
-] as const;
+type Partner = {
+  id: string;
+  logo: string;
+  width: number;
+  height: number;
+  label: string;
+  review?: boolean;
+};
 
-const STAT_LEFT = [82, 507.5, 932.5, 1357.5]; // Figma card x positions inside the stats group
+const PARTNERS: Partner[] = [
+  {
+    id: "hostinger",
+    logo: "/ceo/partner_hostinger.webp",
+    width: 176,
+    height: 66,
+    label: "Hostinger Partner",
+  },
+  {
+    id: "clutch",
+    logo: "/ceo/partner_clutch.webp",
+    width: 169,
+    height: 48,
+    label: "Reviewed on",
+    review: true,
+  },
+  {
+    id: "google",
+    logo: "/ceo/partner_google.webp",
+    width: 195,
+    height: 55,
+    label: "Reviewed on",
+    review: true,
+  },
+  {
+    id: "amazon",
+    logo: "/ceo/partner_amazon.svg",
+    width: 178,
+    height: 54,
+    label: "Amazon Partner",
+  },
+];
+
+const PARTNER_LEFT = [82, 507.5, 932.5, 1357.5]; // Figma column x inside the stats group
 
 /* Each glyph is 50 wide × 36.9164 tall inside a 50×50 Figma box. */
 function QuoteMark({ className = "" }: { className?: string }) {
@@ -139,70 +169,61 @@ function Profile({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function Stat({
-  stat,
+function ReviewStars({ size = 18 }: { size?: number }) {
+  return (
+    <span className="flex items-center gap-[3px]" aria-label="5 out of 5 stars">
+      {Array.from({ length: 5 }, (_, i) => (
+        <svg
+          key={i}
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className="shrink-0"
+        >
+          <path
+            d="M22.533 10.8825L18.3045 15.0045L19.3035 20.8245C19.3402 21.028 19.3317 21.2371 19.2785 21.437C19.2254 21.6369 19.1289 21.8226 18.996 21.981C18.8602 22.1416 18.6914 22.2711 18.5013 22.3609C18.3111 22.4507 18.1038 22.4987 17.8935 22.5015C17.6613 22.5005 17.4328 22.4434 17.2275 22.335L12.0015 19.5855L6.7755 22.3335C6.48425 22.4793 6.15283 22.5242 5.83328 22.4612C5.51373 22.3982 5.22415 22.2309 5.01 21.9855C4.87586 21.8271 4.77834 21.6411 4.7244 21.4406C4.67047 21.2402 4.66146 21.0303 4.698 20.826L5.697 15.006L1.4685 10.884C1.27558 10.6994 1.13905 10.4638 1.07478 10.2046C1.01052 9.94545 1.02117 9.67336 1.1055 9.42C1.18515 9.16406 1.3361 8.93612 1.54066 8.7629C1.74523 8.58969 1.99493 8.47837 2.2605 8.442L8.1045 7.593L10.7175 2.298C11.2095 1.299 12.792 1.299 13.284 2.298L15.897 7.593L21.741 8.442C22.0058 8.47789 22.255 8.58832 22.4595 8.76041C22.664 8.93251 22.8154 9.15918 22.896 9.414C22.9812 9.66797 22.9924 9.94098 22.9281 10.2011C22.8638 10.4611 22.7268 10.6975 22.533 10.8825Z"
+            fill="#FFD43B"
+          />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
+function PartnerBadge({
+  partner,
   compact = false,
-  numberRef,
-  unitRef,
-  topRatedRef,
 }: {
-  stat: (typeof STATS)[number];
+  partner: Partner;
   compact?: boolean;
-  numberRef: (el: HTMLSpanElement | null) => void;
-  unitRef: (el: HTMLSpanElement | null) => void;
-  topRatedRef: (el: HTMLSpanElement | null) => void;
 }) {
-  const bracketW = compact ? 12 : 20.716;
-  const bracketH = compact ? 32 : 56.229;
-  const iconSize = compact ? 38 : 64.811;
+  const logoHeight = compact ? Math.round(partner.height * 0.62) : partner.height;
 
   return (
-    <div className={`stat-card flex items-center justify-center ${compact ? "px-1" : ""}`}>
-      <div className={`flex flex-col items-center gap-[24px] ${compact ? "w-full" : "w-[260px]"}`}>
-        <div className="stat-bracket flex h-[64.811px] items-center justify-center gap-[8.878px]">
-          <Image src="/ceo/bracket_left.svg" alt="" width={21} height={56} style={{ width: bracketW, height: bracketH }} />
-          <Image src={stat.icon} alt="" width={65} height={65} style={{ width: iconSize, height: iconSize }} />
-          <Image src="/ceo/bracket_right.svg" alt="" width={21} height={56} style={{ width: bracketW, height: bracketH }} />
-        </div>
+    <div className={`partner-card flex flex-col items-center ${compact ? "gap-3" : "gap-[24px]"}`}>
+      <div className={`flex items-center justify-center ${compact ? "h-[44px]" : "h-[70px]"}`}>
+        <Image
+          src={partner.logo}
+          alt={partner.label}
+          width={partner.width}
+          height={partner.height}
+          style={{ height: logoHeight, width: "auto" }}
+          className="object-contain"
+          unoptimized={partner.logo.endsWith(".svg")}
+        />
+      </div>
 
-        <div className="flex w-full flex-col items-center gap-[2px] leading-[1.4]">
-          <h4
-            className={`stat-number font-['Poppins',sans-serif] text-[45px] font-medium text-black [font-variant-numeric:tabular-nums] ${
-              compact ? "text-[30px]" : ""
-            }`}
-          >
-            {stat.count === "number" ? (
-              <span className="relative inline-flex items-center justify-center">
-                {/* Invisible final-value sizer prevents horizontal jitter while counting */}
-                <span aria-hidden="true" className="invisible select-none">
-                  {stat.to.toFixed(stat.digits)}
-                  {stat.suffix}
-                </span>
-                <span className="absolute inset-0 flex items-center justify-end">
-                  <span ref={numberRef} className="text-right">
-                    0
-                  </span>
-                  <span ref={unitRef} className="stat-unit">
-                    {stat.suffix}
-                  </span>
-                </span>
-              </span>
-            ) : (
-              <span className="inline-block overflow-hidden align-top">
-                <span ref={topRatedRef} className="inline-block">
-                  Top Rated
-                </span>
-              </span>
-            )}
-          </h4>
-          <p
-            className={`w-full text-center font-['Satoshi'] font-medium text-[#989898] ${
-              compact ? "text-[13px]" : "whitespace-nowrap text-[19px]"
-            }`}
-          >
-            {stat.label}
-          </p>
-        </div>
+      <div className={`flex items-center ${compact ? "gap-1.5" : "gap-[10px]"}`}>
+        <p
+          className={`whitespace-nowrap font-['Poppins',sans-serif] font-normal text-[#444] ${
+            compact ? "text-[11px]" : "text-[14px]"
+          } leading-[1.4]`}
+        >
+          {partner.label}
+        </p>
+        {partner.review && <ReviewStars size={compact ? 12 : 17} />}
       </div>
     </div>
   );
@@ -212,9 +233,6 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
   const rootRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const blockRef = useRef<HTMLDivElement>(null);
-  const numberRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  const unitRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  const topRatedRef = useRef<HTMLSpanElement | null>(null);
 
   // Compact layout below 1024px (state changes only on breakpoint crossing).
   const [compact, setCompact] = useState(false);
@@ -262,104 +280,42 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
         },
         (media) => {
           const scope = pinRef.current!;
-          const numEls = numberRefs.current;
 
           const dividers = gsap.utils.toArray<HTMLElement>(".stat-divider", scope);
           const verticals = gsap.utils.toArray<HTMLElement>(".stat-vertical", scope);
-          const cards = gsap.utils.toArray<HTMLElement>(".stat-card", scope);
-          const brackets = gsap.utils.toArray<HTMLElement>(".stat-bracket", scope);
-          const units = gsap.utils.toArray<HTMLElement>(".stat-unit", scope);
+          const cards = gsap.utils.toArray<HTMLElement>(".partner-card", scope);
 
           if (media.conditions?.isReduced) {
-            // Final state, no pin, no animation.
             gsap.set(scope.querySelectorAll(".word-fill"), { opacity: 1 });
             gsap.set(dividers, { scaleX: 1, transformOrigin: "left center" });
             gsap.set(verticals, { scaleY: 1, transformOrigin: "top center" });
-            gsap.set([...cards, ...brackets, ...units], { opacity: 1, y: 0 });
-            if (topRatedRef.current) gsap.set(topRatedRef.current, { yPercent: 0 });
-            STATS.forEach((s, i) => {
-              if (s.count !== "number") return;
-              const el = numEls[i];
-              if (el) el.textContent = s.to.toFixed(s.digits);
-            });
+            gsap.set(cards, { opacity: 1, y: 0 });
             return;
           }
 
           const wordEls = gsap.utils.toArray<HTMLElement>(".word-fill", scope);
 
-          // Stats components are visible from the start; count-up starts concurrently with text reveal
           gsap.set(dividers, { scaleX: 1, transformOrigin: "left center" });
           gsap.set(verticals, { scaleY: 1, transformOrigin: "top center" });
           gsap.set(cards, { opacity: 1, y: 0 });
-          gsap.set(brackets, { opacity: 1, y: 0 });
-          gsap.set(units, { opacity: 1 });
-          if (topRatedRef.current) gsap.set(topRatedRef.current, { yPercent: 0 });
-
-          // Start words in the dim/unrevealed state
           gsap.set(wordEls, { opacity: 0 });
-
-          /* ---- Stats count-up — runs concurrently when text reveal starts ---- */
-          let statsPlayed = false;
-          let statsTl: gsap.core.Timeline | null = null;
-
-          const resetStats = () => {
-            statsPlayed = false;
-            statsTl?.kill();
-            STATS.forEach((s, i) => {
-              if (s.count !== "number") return;
-              const el = numEls[i];
-              if (el) el.textContent = (0).toFixed(s.digits);
-            });
-          };
-
-          const playStats = () => {
-            if (statsPlayed) return;
-            statsPlayed = true;
-
-            statsTl = gsap.timeline({ defaults: { ease: "power2.out" } });
-
-            // Count-ups: 1.6s, power2.out, 0.1s stagger
-            STATS.forEach((s, i) => {
-              if (s.count !== "number") return;
-              const start = 0.05 + i * 0.1;
-              const el = numEls[i];
-              if (el) {
-                const proxy = { v: 0 };
-                statsTl!.to(
-                  proxy,
-                  {
-                    v: s.to,
-                    duration: 1.6,
-                    ease: "power2.out",
-                    onUpdate: () => {
-                      el.textContent = proxy.v.toFixed(s.digits);
-                    },
-                  },
-                  start,
-                );
-              }
-            });
-          };
 
           const tl = gsap.timeline({
             defaults: { ease: "power1.out" },
             scrollTrigger: {
               trigger: scope,
               start: "top top",
-              // Keep the pin just long enough for the quote + count-up. A long
-              // tail after the numbers finish reads as a frozen screen.
-              end: compact ? "+=160%" : "+=180%",
+              // Just long enough for the quote to finish revealing.
+              end: compact ? "+=120%" : "+=135%",
               pin: true,
               scrub: 0.6,
               invalidateOnRefresh: true,
               onToggle: (self) => {
                 scope.classList.toggle("is-ceo-active", self.isActive);
               },
-              onLeaveBack: resetStats,
             },
           });
 
-          /* ---- 1. Word reveal — starts on the first pin pixel ---- */
           tl.to(
             wordEls,
             {
@@ -371,13 +327,7 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
             0
           );
 
-          /* ---- 2. Count-up starts with the quote, so the pin is never idle ---- */
-          tl.call(playStats, [], 0);
-
-          /* No trailing hold: the pin releases as the count-up settles. */
-
           return () => {
-            statsTl?.kill();
             tl.scrollTrigger?.kill();
             tl.kill();
           };
@@ -410,16 +360,9 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
 
             <div className="relative">
               <div className="stat-divider h-px w-full bg-[#d9d9d9]" />
-              <div className="grid grid-cols-2 gap-x-2 gap-y-7 pt-7">
-                {STATS.map((stat, i) => (
-                  <Stat
-                    key={stat.id}
-                    stat={stat}
-                    compact
-                    numberRef={(el) => { numberRefs.current[i] = el; }}
-                    unitRef={(el) => { unitRefs.current[i] = el; }}
-                    topRatedRef={(el) => { topRatedRef.current = el; }}
-                  />
+              <div className="grid grid-cols-2 gap-x-2 gap-y-8 pt-8">
+                {PARTNERS.map((partner) => (
+                  <PartnerBadge key={partner.id} partner={partner} compact />
                 ))}
               </div>
             </div>
@@ -440,25 +383,20 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
 
             <QuoteMark className="absolute left-[1699px] top-[310px] rotate-180" />
 
-            {/* ---- Stats row (top 635 = row 565 + 70 gap) ---- */}
+            {/* ---- Accreditation row (top 635 = row 565 + 70 gap) ---- */}
             <div className="absolute left-[25.75px] top-[635px] h-[291px] w-[1697.5px]">
               <div className="stat-divider absolute left-0 top-0 h-px w-full origin-left bg-[#d9d9d9]" />
               <div className="stat-vertical absolute left-[425px] top-0 h-[235px] w-px origin-top bg-[#d9d9d9]" />
               <div className="stat-vertical absolute left-[850px] top-0 h-[235px] w-px origin-top bg-[#d9d9d9]" />
-              <div className="stat-vertical absolute left-[1275px] top-0 h-[291px] w-px origin-top bg-[#d9d9d9]" />
+              <div className="stat-vertical absolute left-[1275px] top-0 h-[235px] w-px origin-top bg-[#d9d9d9]" />
 
-              {STATS.map((stat, i) => (
+              {PARTNERS.map((partner, i) => (
                 <div
-                  key={stat.id}
+                  key={partner.id}
                   className="absolute top-[44px] w-[260px]"
-                  style={{ left: STAT_LEFT[i] }}
+                  style={{ left: PARTNER_LEFT[i] }}
                 >
-                  <Stat
-                    stat={stat}
-                    numberRef={(el) => { numberRefs.current[i] = el; }}
-                    unitRef={(el) => { unitRefs.current[i] = el; }}
-                    topRatedRef={(el) => { topRatedRef.current = el; }}
-                  />
+                  <PartnerBadge partner={partner} />
                 </div>
               ))}
             </div>
