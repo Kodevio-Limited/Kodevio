@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,11 +10,11 @@ import SiteNav from "./site-nav";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TITLE_LINES = ["One partner", "for every", "digital", "experience"];
-const BADGE_LABEL = "Product Design & Development Company";
+const TITLE_LINES = ["We Build Software", "That Moves", "Businesses Forward"];
+const SUBTEXT =
+  "Kodevio is a software development partner helping ambitious businesses design, build and scale high-performance digital products.";
 
 const TITLE_CHAR_TOTAL = TITLE_LINES.join("").replace(/\s/g, "").length;
-const BADGE_CHAR_TOTAL = BADGE_LABEL.replace(/\s/g, "").length;
 
 function ArrowUpRight({ className = "size-6" }: { className?: string }) {
   return (
@@ -62,62 +62,6 @@ function CharMask({
   );
 }
 
-function RollingDigit({ value }: { value: number | null }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="inline-block h-[1.5em] w-[1ch] overflow-hidden align-bottom"
-    >
-      <span
-        className="block transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none"
-        style={{ transform: `translateY(-${value === null ? 0 : 1.5 * value}em)` }}
-      >
-        {value === null ? (
-          <span className="block h-[1.5em] leading-[1.5em]">-</span>
-        ) : (
-          Array.from({ length: 10 }, (_, digit) => (
-            <span key={digit} className="block h-[1.5em] leading-[1.5em]">
-              {digit}
-            </span>
-          ))
-        )}
-      </span>
-    </span>
-  );
-}
-
-function LiveClock() {
-  const [digits, setDigits] = useState<number[] | null>(null);
-
-  useEffect(() => {
-    const tick = () => {
-      const now = new Date();
-      const text = [now.getHours(), now.getMinutes(), now.getSeconds()]
-        .map((n) => String(n).padStart(2, "0"))
-        .join("");
-      setDigits(text.split("").map(Number));
-    };
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return (
-    <span className="whitespace-pre">
-      <span aria-hidden="true">[&nbsp;</span>
-      <RollingDigit value={digits?.[0] ?? null} />
-      <RollingDigit value={digits?.[1] ?? null} />
-      <span aria-hidden="true">&nbsp;:&nbsp;</span>
-      <RollingDigit value={digits?.[2] ?? null} />
-      <RollingDigit value={digits?.[3] ?? null} />
-      <span aria-hidden="true">&nbsp;:&nbsp;</span>
-      <RollingDigit value={digits?.[4] ?? null} />
-      <RollingDigit value={digits?.[5] ?? null} />
-      <span aria-hidden="true">&nbsp;]</span>
-    </span>
-  );
-}
-
 export default function MuseHero({
   isNavVisible = true,
   paused = false,
@@ -129,7 +73,6 @@ export default function MuseHero({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const backgroundRef = useRef<HTMLDivElement>(null);
-  const badgeRef = useRef<HTMLDivElement>(null);
   const waveRef = useRef<FoldBgController | null>(null);
   const pausedRef = useRef(paused);
 
@@ -183,14 +126,6 @@ export default function MuseHero({
     waveRef.current?.setPaused(paused);
   }, [paused]);
 
-  /* The gradient border only starts travelling once the visitor interacts. */
-  useEffect(() => {
-    const events = ["pointermove", "pointerdown", "keydown", "scroll", "touchstart"] as const;
-    const spin = () => badgeRef.current?.setAttribute("data-spin", "");
-    events.forEach((event) => window.addEventListener(event, spin, { passive: true, once: true }));
-    return () => events.forEach((event) => window.removeEventListener(event, spin));
-  }, []);
-
   /* Scroll-linked exit: the white company panel slides up over the pinned
      hero as soon as the page moves, so the hero chrome dissolves quickly
      instead of being sliced in half by the incoming panel. */
@@ -202,11 +137,9 @@ export default function MuseHero({
 
     const build = (scrub: boolean | number, ratio: number) => {
       const words = section.querySelectorAll("[data-muse-word]");
-      const label = section.querySelector("[data-muse-label]");
-      const badge = section.querySelector("[data-muse-badge]");
       const cta = section.querySelector("[data-muse-cta]");
       const background = section.querySelector("[data-muse-bg]");
-      if (!words.length || !label || !badge || !cta || !background) return () => undefined;
+      if (!words.length || !cta || !background) return () => undefined;
 
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -232,7 +165,7 @@ export default function MuseHero({
           0,
         )
         .fromTo(
-          [label, cta],
+          cta,
           { y: 0, autoAlpha: 1 },
           { y: -28, autoAlpha: 0, ease: "power2.in", duration: 0.5, immediateRender: false },
           0,
@@ -257,7 +190,6 @@ export default function MuseHero({
   }, []);
 
   let titleCharIndex = 0;
-  let badgeCharIndex = 0;
 
   return (
     <>
@@ -286,12 +218,12 @@ export default function MuseHero({
           />
         </div>
 
-        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col px-5 pb-6 pt-[112px] sm:px-8 md:h-full md:min-h-0 md:px-[min(100px,5.2083vw)] md:pb-[min(26px,1.35vw)] md:pt-[min(150px,7.8vw)]">
-          {/* Copy — headline bottom-left, badge + CTAs in the side column. */}
-          <div className="mt-auto grid grid-cols-1 items-end gap-10 md:grid-cols-[minmax(0,1.55fr)_minmax(0,0.95fr)] md:gap-[min(72px,3.75vw)]">
+        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col px-5 pb-8 pt-[124px] sm:px-8 md:h-full md:min-h-0 md:px-[min(100px,5.2083vw)] md:pb-[min(44px,2.3vw)] md:pt-[min(168px,8.75vw)]">
+          {/* Copy — headline bottom-left, sub-copy + CTAs in the side column. */}
+          <div className="mt-auto grid grid-cols-1 items-end gap-10 md:grid-cols-[minmax(0,1.8fr)_minmax(0,0.9fr)] md:gap-[min(64px,3.33vw)]">
             <h1
               data-muse-title
-              className="muse-display text-left text-[clamp(52px,13vw,84px)] font-medium leading-[0.95] tracking-[-0.045em] text-[#0d0b10] sm:text-[clamp(64px,10vw,108px)] md:text-[min(9vw,150px)] md:leading-[0.92] md:tracking-[-0.05em]"
+              className="muse-display text-left text-[clamp(40px,11.5vw,64px)] font-medium leading-[0.96] tracking-[-0.045em] text-[#0d0b10] sm:text-[clamp(52px,8.6vw,90px)] md:text-[min(6.4vw,112px)] md:leading-[0.94]"
             >
               {TITLE_LINES.map((line) => (
                 <span key={line} className="block">
@@ -302,14 +234,7 @@ export default function MuseHero({
                         {Array.from(word).map((char, charIndex) => {
                           const delay = 0.05 + (titleCharIndex / TITLE_CHAR_TOTAL) * 0.54;
                           titleCharIndex += 1;
-                          return (
-                            <CharMask
-                              key={charIndex}
-                              char={char}
-                              delay={delay}
-                              className={`muse-char ${word === "every" ? "muse-serif" : ""}`}
-                            />
-                          );
+                          return <CharMask key={charIndex} char={char} delay={delay} className="muse-char" />;
                         })}
                       </span>
                     </span>
@@ -320,33 +245,13 @@ export default function MuseHero({
 
             <div
               data-muse-cta
-              className="flex w-full flex-col items-start gap-6 md:gap-[min(26px,1.35vw)] md:pb-[min(10px,0.52vw)]"
+              className="flex w-full flex-col items-start gap-7 md:gap-[min(30px,1.56vw)] md:pb-[min(6px,0.3vw)]"
             >
-              <div className="muse-badge w-fit">
-                <div
-                  ref={badgeRef}
-                  data-muse-badge
-                  className="flex h-[36px] items-center gap-[8px] rounded-full px-[18px] md:h-[min(52px,2.71vw)] md:gap-[min(12px,0.625vw)] md:px-[min(26px,1.35vw)]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="muse-badge-dot h-[9px] w-[9px] shrink-0 rounded-full bg-[#665FEA] md:h-[min(13px,0.68vw)] md:w-[min(13px,0.68vw)]"
-                  />
-                  <p
-                    data-muse-label
-                    className="muse-display m-0 whitespace-nowrap text-[12px] font-normal leading-[140%] tracking-[-0.01em] text-[#0D0D0D]/70 md:text-[min(17px,0.885vw)] md:font-medium"
-                  >
-                    {Array.from(BADGE_LABEL).map((char, index) => {
-                      if (char === " ") return <span key={index}> </span>;
-                      const delay = 0.55 + (badgeCharIndex / BADGE_CHAR_TOTAL) * 0.3;
-                      badgeCharIndex += 1;
-                      return <CharMask key={index} char={char} delay={delay} className="muse-char-label" />;
-                    })}
-                  </p>
-                </div>
-              </div>
+              <p className="muse-display m-0 max-w-[430px] text-[15px] font-medium leading-[1.55] text-[#2a292d] [text-shadow:0_1px_0_rgba(255,255,255,0.6)] sm:text-[17px] md:text-[min(18px,0.94vw)]">
+                {SUBTEXT}
+              </p>
 
-              <div className="muse-rise flex w-full flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-7">
+              <div className="muse-rise flex w-full flex-wrap items-center gap-x-6 gap-y-4">
                 <a
                   href="#contact"
                   className="relative z-30 flex h-[52px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[57px] px-[28px] text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-[0.98] motion-reduce:transition-none sm:h-[59px] sm:w-auto sm:px-[34px]"
@@ -403,23 +308,6 @@ export default function MuseHero({
                 </div>
               </div>
             </div>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="muse-rule mt-10 h-px w-full shrink-0 bg-[#0d0b10]/12 md:mt-[min(46px,2.4vw)]"
-          />
-
-          <div className="muse-mono mt-4 flex w-full flex-wrap items-end gap-x-8 gap-y-2 text-[10px] uppercase leading-[150%] tracking-[0.02em] text-[#0d0b10]/60 md:mt-[min(22px,1.15vw)] md:text-[min(14px,0.95vw)]">
-            <span className="muse-meta shrink-0" style={{ "--muse-i": 0 } as CSSProperties}>
-              Scroll — down
-            </span>
-            <span className="muse-meta" style={{ "--muse-i": 1 } as CSSProperties}>
-              Globally based
-            </span>
-            <span className="muse-meta ml-auto" style={{ "--muse-i": 2 } as CSSProperties}>
-              <LiveClock />
-            </span>
           </div>
         </div>
       </section>
