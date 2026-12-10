@@ -5,14 +5,13 @@ import CeoSection from "@/components/ceo-section";
 import ClientReviewSection from "@/components/client-review";
 import CompaniesSection from "@/components/companies-section";
 import DigitalProductsSection from "@/components/digital-products";
-import HeroSection from "@/components/hero-section";
+import HeroSection from "@/components/muse-hero/muse-hero";
 import HowWeWorkSection from "@/components/how-we-work";
 import OtherBrandsSection from "@/components/other-brands";
 import WhyBrandsTrustSection from "@/components/why-brands-trust";
 import PricingSection from "@/components/pricing-section";
 import SmoothScroll from "@/components/smooth-scroll";
 import TextReveal from "@/components/text-reveal";
-import TransitionSection from "@/components/transition-section";
 import CompanyReveal from "@/components/company-reveal";
 import WhatWeDoSection from "@/components/what-we-do";
 import { useEffect, useState } from "react";
@@ -80,13 +79,9 @@ export default function Home() {
         last = next;
         setScrolledPastHero(next);
       }
-      // Pause the hero ambient loops only once the company section has fully
-      // covered it; pausing early would freeze clouds/grass still in view.
-      const heroHeight = Math.max(
-        window.innerHeight,
-        Math.round((window.innerWidth * 1378) / 1920),
-        850,
-      );
+      // Pause the hero ambient loops once the company section has fully
+      // covered it; pausing early would freeze the wave still in view.
+      const heroHeight = Math.max(window.innerHeight, 1);
       const covered = y >= heroHeight;
       if (covered !== lastCovered) {
         lastCovered = covered;
@@ -116,7 +111,6 @@ export default function Home() {
         {/* Section 1: Hero Section — stays completely still; content slides over it */}
         <div className="sticky top-0 z-0">
           <HeroSection
-            isEntered={true}
             isNavVisible={!scrolledPastHero}
             paused={heroCovered}
           />
@@ -127,7 +121,6 @@ export default function Home() {
           never shows through at the sides of max-width sections. */}
       <div className="relative z-10 bg-white">
       <CompanyReveal enabled={true}>
-          <TransitionSection />
           <CompaniesSection enabled={true} />
         </CompanyReveal>
 

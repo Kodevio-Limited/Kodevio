@@ -546,6 +546,222 @@ body {
   animation: flip-card-360-fast 0.32s cubic-bezier(0.33, 0.9, 0.22, 1) forwards;
 }
 
+/* ============================================================
+   Muse hero — shader backdrop, rotating badge border, split-text
+   intro and the rolling-label buttons.
+   ============================================================ */
+.muse-display {
+  font-family: var(--font-satoshi), "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.muse-mono {
+  font-family: "Albert Sans", var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+}
+
+@property --muse-badge-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes muse-badge-spin {
+  to {
+    --muse-badge-a: 360deg;
+  }
+}
+
+/* Inner element owns the gradient border so the outer intro animation and the
+   endless border rotation never fight over `animation`. */
+[data-muse-badge] {
+  --muse-badge-fill: #0d0d0d;
+  background:
+    linear-gradient(var(--muse-badge-fill), var(--muse-badge-fill)) padding-box,
+    conic-gradient(
+      from var(--muse-badge-a),
+      #19206d,
+      #3057a5,
+      #dc93af,
+      #fcb15d,
+      #46bfa0,
+      #19206d
+    ) border-box;
+  border: 1px solid transparent;
+}
+
+@media (min-width: 768px) {
+  [data-muse-badge] {
+    --muse-badge-fill: #101010;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (background: conic-gradient(from 1deg, red, blue)) {
+    [data-muse-badge][data-spin] {
+      animation: muse-badge-spin 6s linear infinite;
+    }
+  }
+}
+
+@keyframes muse-badge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.muse-badge {
+  opacity: 0;
+  animation: muse-badge-in 0.6s ease-out 0.15s both;
+}
+
+@keyframes muse-dot-in {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.muse-badge-dot {
+  transform: scale(0);
+  animation: muse-dot-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+}
+
+@keyframes muse-char-rise {
+  from {
+    transform: translateY(130%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.muse-char {
+  display: inline-block;
+  transform: translateY(130%);
+  animation: muse-char-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--muse-d, 0s);
+  will-change: transform;
+}
+
+.muse-char-label {
+  display: inline-block;
+  transform: translateY(115%);
+  animation: muse-char-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--muse-d, 0s);
+  will-change: transform;
+}
+
+@keyframes muse-rise {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.muse-rise {
+  opacity: 0;
+  animation: muse-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+}
+
+@keyframes muse-meta-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.muse-meta {
+  opacity: 0;
+  animation: muse-meta-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.95s + var(--muse-i, 0) * 0.12s);
+}
+
+@keyframes muse-rule-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.muse-rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: muse-rule-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.8s both;
+}
+
+@keyframes muse-clock-roll {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Duplicate label that rolls out / in on hover — no JS involved. */
+.muse-roll-label {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.muse-roll-label > span {
+  display: block;
+  transform-origin: 0;
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.muse-roll-label > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(105%) rotate(4deg);
+}
+
+.muse-roll-trigger:hover .muse-roll-label > span:first-child {
+  transform: translateY(-105%) rotate(-4deg);
+}
+
+.muse-roll-trigger:hover .muse-roll-label > span + span {
+  transform: translateY(0) rotate(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muse-badge,
+  .muse-badge-dot,
+  .muse-char,
+  .muse-char-label,
+  .muse-rise,
+  .muse-meta,
+  .muse-rule,
+  [data-muse-badge][data-spin] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .muse-roll-label > span {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-enter,
   .hero-enter-fade,
