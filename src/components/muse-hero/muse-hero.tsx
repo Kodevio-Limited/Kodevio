@@ -218,12 +218,12 @@ export default function MuseHero({
           />
         </div>
 
-        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col px-5 pb-8 pt-[124px] sm:px-8 md:h-full md:min-h-0 md:px-[min(100px,5.2083vw)] md:pb-[min(44px,2.3vw)] md:pt-[min(168px,8.75vw)]">
+        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col px-5 pb-8 pt-[124px] sm:px-8 md:h-full md:min-h-0 md:px-[min(100px,5.2083vw)] md:pb-[min(40px,2.1vw)] md:pt-[min(150px,7.8vw)]">
           {/* Copy — headline bottom-left, sub-copy + CTAs in the side column. */}
-          <div className="mt-auto grid grid-cols-1 items-end gap-10 md:grid-cols-[minmax(0,1.8fr)_minmax(0,0.9fr)] md:gap-[min(64px,3.33vw)]">
+          <div className="mt-auto grid grid-cols-1 items-end gap-10 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,0.9fr)] lg:gap-[min(56px,2.9vw)]">
             <h1
               data-muse-title
-              className="muse-display text-left text-[clamp(40px,11.5vw,64px)] font-medium leading-[0.96] tracking-[-0.045em] text-[#0d0b10] sm:text-[clamp(52px,8.6vw,90px)] md:text-[min(6.4vw,112px)] md:leading-[0.94]"
+              className="muse-display text-left text-[clamp(38px,10.6vw,58px)] font-medium leading-[0.94] tracking-[-0.04em] text-[#0d0b10] sm:text-[clamp(48px,7.8vw,82px)] md:text-[min(5.8vw,100px)] md:leading-[0.92]"
             >
               {TITLE_LINES.map((line) => (
                 <span key={line} className="block">
@@ -245,9 +245,9 @@ export default function MuseHero({
 
             <div
               data-muse-cta
-              className="flex w-full flex-col items-start gap-7 md:gap-[min(30px,1.56vw)] md:pb-[min(6px,0.3vw)]"
+              className="flex w-full flex-col items-start gap-6 lg:gap-[min(24px,1.25vw)] md:pb-[min(6px,0.3vw)]"
             >
-              <p className="muse-display m-0 max-w-[430px] text-[15px] font-medium leading-[1.55] text-[#2a292d] [text-shadow:0_1px_0_rgba(255,255,255,0.6)] sm:text-[17px] md:text-[min(18px,0.94vw)]">
+              <p className="muse-display m-0 max-w-[400px] text-[14px] font-medium leading-[1.5] text-[#2a292d] [text-shadow:0_1px_0_rgba(255,255,255,0.6)] sm:text-[16px] md:text-[17px]">
                 {SUBTEXT}
               </p>
 

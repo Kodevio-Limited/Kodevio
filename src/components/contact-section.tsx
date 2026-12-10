@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 
 /*
@@ -40,7 +41,7 @@ export default function ContactSection() {
       aria-label="Contact Kodevio"
       className="relative w-full bg-[#0b0b0b] text-white"
     >
-      <div className="mx-auto grid w-full max-w-[1757px] gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.08fr] lg:gap-[120px] lg:py-[110px]">
+      <div className="mx-auto grid w-full max-w-[1757px] gap-14 px-5 py-20 sm:px-8 xl:grid-cols-[1fr_1.08fr] xl:gap-[120px] xl:py-[110px]">
         {/* ---------- Left ---------- */}
         <div className="flex flex-col">
           <h2 className="font-['Satoshi'] text-[40px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[56px] lg:text-[64px]">
@@ -53,35 +54,37 @@ export default function ContactSection() {
             Share your idea with us, and let&apos;s turn it into something real.
           </p>
 
-          <div className="mt-auto flex flex-wrap items-center gap-x-10 gap-y-5 pt-14">
-            <div className="flex items-center gap-3">
-              <span className="flex size-[44px] items-center justify-center rounded-full bg-[linear-gradient(135deg,#9a96ff,#6861ee)] font-['Satoshi'] text-[15px] font-bold text-white">
-                PR
-              </span>
-              <span className="flex flex-col">
-                <span className="font-['Satoshi'] text-[15px] font-semibold">Pratik Roy</span>
-                <span className="font-['Satoshi'] text-[12px] text-[#8f8f8f]">
-                  Co-Founder, Kodevio Limited
-                </span>
-              </span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="flex size-[44px] items-center justify-center rounded-full bg-[linear-gradient(135deg,#19206d,#4077e3)] font-['Satoshi'] text-[15px] font-bold text-white">
-                OF
-              </span>
-              <span className="flex flex-col">
-                <span className="font-['Satoshi'] text-[15px] font-semibold">Omar Faruk</span>
-                <span className="font-['Satoshi'] text-[12px] text-[#8f8f8f]">
-                  Co-Founder, Kodevio Limited
-                </span>
-              </span>
-            </div>
+          <div className="mt-auto flex flex-wrap items-start gap-x-8 gap-y-8 pt-12 lg:pt-14">
+            {[
+              { name: "Pratik Roy", image: "/contact/founder-pratik.webp" },
+              { name: "Omar Faruk", image: "/contact/founder-omar.webp" },
+            ].map((founder) => (
+              <div key={founder.name} className="flex w-[150px] flex-col gap-4 sm:w-[180px] xl:w-[210px]">
+                <div className="relative aspect-[231/217] w-full overflow-hidden rounded-[16px] bg-[#1a1a1a]">
+                  <Image
+                    src={founder.image}
+                    alt={founder.name}
+                    fill
+                    sizes="(max-width: 640px) 150px, 210px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="font-['Satoshi'] text-[17px] font-semibold leading-[1.3] text-white lg:text-[20px]">
+                    {founder.name}
+                  </span>
+                  <span className="font-['Satoshi'] text-[12px] leading-[1.4] text-[#8f8f8f] lg:text-[14px]">
+                    Co-Founder, Kodevio Limited
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* ---------- Form ---------- */}
         <form onSubmit={onSubmit} className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
-          <label className="flex flex-col gap-3">
+          <label className="flex flex-col gap-3 sm:col-span-2">
             <span className="font-['Satoshi'] text-[13px] font-semibold uppercase tracking-[0.02em] text-white">
               Your name
             </span>
@@ -93,31 +96,29 @@ export default function ContactSection() {
             />
           </label>
 
-          <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
-            <label className="flex flex-col gap-3">
-              <span className="font-['Satoshi'] text-[13px] font-semibold uppercase tracking-[0.02em] text-white">
-                Your email
-              </span>
-              <input
-                name="email"
-                type="email"
-                required
-                placeholder="Enter your email *"
-                className="h-[42px] w-full border-b border-white/35 bg-transparent font-['Satoshi'] text-[15px] text-white placeholder:text-[#7d7d7d] focus:border-white focus:outline-none"
-              />
-            </label>
-            <label className="flex flex-col gap-3">
-              <span className="font-['Satoshi'] text-[13px] font-semibold uppercase tracking-[0.02em] text-white">
-                Phone number
-              </span>
-              <input
-                name="phone"
-                type="tel"
-                placeholder="Enter your number *"
-                className="h-[42px] w-full border-b border-white/35 bg-transparent font-['Satoshi'] text-[15px] text-white placeholder:text-[#7d7d7d] focus:border-white focus:outline-none"
-              />
-            </label>
-          </div>
+          <label className="flex flex-col gap-3">
+            <span className="font-['Satoshi'] text-[13px] font-semibold uppercase tracking-[0.02em] text-white">
+              Your email
+            </span>
+            <input
+              name="email"
+              type="email"
+              required
+              placeholder="Enter your email *"
+              className="h-[42px] w-full border-b border-white/35 bg-transparent font-['Satoshi'] text-[15px] text-white placeholder:text-[#7d7d7d] focus:border-white focus:outline-none"
+            />
+          </label>
+          <label className="flex flex-col gap-3">
+            <span className="font-['Satoshi'] text-[13px] font-semibold uppercase tracking-[0.02em] text-white">
+              Phone number
+            </span>
+            <input
+              name="phone"
+              type="tel"
+              placeholder="Enter your number *"
+              className="h-[42px] w-full border-b border-white/35 bg-transparent font-['Satoshi'] text-[15px] text-white placeholder:text-[#7d7d7d] focus:border-white focus:outline-none"
+            />
+          </label>
 
           <label className="flex flex-col gap-3 sm:col-span-2">
             <span className="font-['Satoshi'] text-[13px] font-semibold uppercase tracking-[0.02em] text-white">

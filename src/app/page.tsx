@@ -1,5 +1,6 @@
 "use client";
 
+import BlogSection from "@/components/blog-section";
 import BottomDock from "@/components/bottom-dock";
 import CeoSection from "@/components/ceo-section";
 import ClientReviewSection from "@/components/client-review";
@@ -8,6 +9,7 @@ import DigitalProductsSection from "@/components/digital-products";
 import HeroSection from "@/components/muse-hero/muse-hero";
 import HowWeWorkSection from "@/components/how-we-work";
 import OtherBrandsSection from "@/components/other-brands";
+import FaqSection from "@/components/faq-section";
 import WhyBrandsTrustSection from "@/components/why-brands-trust";
 import PricingSection from "@/components/pricing-section";
 import SmoothScroll from "@/components/smooth-scroll";
@@ -150,7 +152,13 @@ export default function Home() {
         {/* Section 10: Why Brands Trust Us (Figma 678:17744) */}
         <WhyBrandsTrustSection enabled={true} />
 
-        {/* Footer — Figma 1267:41863 / 1267:57151 / 1267:57187 */}
+        {/* Ideas & Insights — Figma 1267:41649 */}
+        <BlogSection />
+
+        {/* FAQ — Figma 1267:41699 */}
+        <FaqSection />
+
+        {/* Contact + footer — Figma 1267:41752 / 41863 / 57151 / 57187 */}
         <ContactSection />
         <SiteFooter />
       </div>

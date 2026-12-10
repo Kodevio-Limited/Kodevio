@@ -26,13 +26,13 @@ export default function BottomDock({
   // The wordmark at the bottom of the page deserves a clean stage — fade the
   // dock out as soon as the footer scrolls in.
   useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
+    const targets = document.querySelectorAll("#contact, footer");
+    if (!targets.length) return;
     const io = new IntersectionObserver(
-      ([entry]) => setAtFooter(entry.isIntersecting),
-      { threshold: 0.04 },
+      (entries) => setAtFooter(entries.some((entry) => entry.isIntersecting)),
+      { threshold: 0.3 },
     );
-    io.observe(footer);
+    targets.forEach((target) => io.observe(target));
     return () => io.disconnect();
   }, []);
 
