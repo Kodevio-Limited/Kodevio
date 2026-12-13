@@ -252,7 +252,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
       <nav
         ref={navRef}
         aria-label="Primary"
-        className="relative flex h-[75px] items-center justify-between overflow-visible rounded-[154px] bg-[rgba(197,197,197,0.31)] pr-2 pl-[38px] shadow-[0_4px_16.3px_11px_rgba(0,0,0,0.03)] backdrop-blur-[26px] backdrop-saturate-150"
+        className="relative flex h-[75px] items-center justify-between overflow-visible rounded-[154px] border border-white/55 bg-[rgba(246,246,248,0.56)] pr-2 pl-[38px] shadow-[0_8px_32px_rgba(16,16,40,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-[30px] backdrop-saturate-150"
       >
         <a href="#hero" aria-label="Kodevio home" className="shrink-0">
           <Image
@@ -278,7 +278,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                       e.preventDefault();
                       scrollToSection(link.href);
                     }}
-                    className="flex items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-[#686868] transition-colors duration-200 hover:text-[#1a1a1a]"
+                    className="flex items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-[#3a3a40] transition-colors duration-200 hover:text-[#111114]"
                   >
                     <span>{link.label}</span>
                   </a>
@@ -297,11 +297,11 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                   aria-expanded={isOpen}
                   aria-haspopup="menu"
                   onClick={() => toggleMenuPin(link.label)}
-                  className="flex cursor-pointer items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-[#686868] transition-colors duration-200 hover:text-[#1a1a1a]"
+                  className="flex cursor-pointer items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-[#3a3a40] transition-colors duration-200 hover:text-[#111114]"
                 >
                   <span>{link.label}</span>
                   <ChevronDown
-                    className={`h-5 w-[19px] text-[#686868] transition-transform duration-200 ${
+                    className={`h-5 w-[19px] text-[#3a3a40] transition-transform duration-200 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />

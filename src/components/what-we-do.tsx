@@ -67,7 +67,12 @@ export default function WhatWeDoSection({
       lastW = vw;
       const fitHeight = vh / 1080;
       const fitMobileWidth = vw < 1024 ? (vw - 24) / 790 : 1;
-      const next = Math.max(0.42, Number(Math.min(fitHeight, fitMobileWidth).toFixed(4)));
+      // Desktop: always match the viewport height (even on screens taller than
+      // 1080). Mobile: fit the card width, but never below a readable floor.
+      const next =
+        vw < 1024
+          ? Math.max(0.42, Number(Math.min(fitHeight, fitMobileWidth).toFixed(4)))
+          : Math.max(0.42, Number(fitHeight.toFixed(4)));
       zoomRef.current = next;
       setZoom(next);
     };
@@ -80,6 +85,8 @@ export default function WhatWeDoSection({
     if (!enabled) return;
 
     const root = rootRef.current;
+    let sectionTrigger: ScrollTrigger | undefined;
+
     const ctx = gsap.context(() => {
       const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const lines = gsap.utils.toArray<HTMLElement>(".what-line", rootRef.current);
@@ -167,13 +174,29 @@ export default function WhatWeDoSection({
           },
         },
       });
+      sectionTrigger = tl.scrollTrigger;
 
       tl.to(lines, { yPercent: 0, opacity: 1, ease: "power3.out", stagger: 0.1, duration: 0.7 }, 0)
         .to(stage, { opacity: 0, ease: "power2.in", duration: 0.35 }, 0.9)
         .to(rail, { x: () => railEndX(), ease: "none", duration: RAIL_DURATION, force3D: true }, RAIL_START_AT);
     }, rootRef);
 
+    const settleTimer = window.setTimeout(() => sectionTrigger?.refresh(), 2500);
+
+    const approachObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        window.clearTimeout(settleTimer);
+        sectionTrigger?.refresh();
+        approachObserver.disconnect();
+      },
+      { rootMargin: "150% 0px 150% 0px" },
+    );
+    if (pinRef.current) approachObserver.observe(pinRef.current);
+
     return () => {
+      window.clearTimeout(settleTimer);
+      approachObserver.disconnect();
       root?.classList.remove("is-pin-active");
       ctx.revert();
       darkSlideCallbackRef.current?.(false);
@@ -220,6 +243,7 @@ export default function WhatWeDoSection({
           >
             {/* ---------------- CARD 1: UI/UX Design (Light) ---------------- */}
             <article
+              data-dock-theme="light"
               className="absolute left-0 top-0 z-20 h-[1080px] w-[790px]"
               aria-label="UI/UX Design"
             >
@@ -275,6 +299,7 @@ export default function WhatWeDoSection({
 
             {/* ---------------- CARD 2: App Development (Dark) ---------------- */}
             <article
+              data-dock-theme="dark"
               className="absolute left-[757px] top-0 z-10 h-[1080px] w-[725px] overflow-hidden rounded-[32px] bg-[#0d0d0d]"
               aria-label="App Development"
             >
@@ -327,6 +352,7 @@ export default function WhatWeDoSection({
 
             {/* ---------------- CARD 3: Web Development (Light) ---------------- */}
             <article
+              data-dock-theme="light"
               className="absolute left-[1449px] top-0 z-20 h-[1080px] w-[790px]"
               aria-label="Web Development"
             >
@@ -384,6 +410,7 @@ export default function WhatWeDoSection({
 
             {/* ---------------- CARD 4: AI Integration (Dark) ---------------- */}
             <article
+              data-dock-theme="dark"
               className="absolute left-[2206px] top-0 z-10 h-[1080px] w-[725px] overflow-hidden rounded-[32px] bg-[#0d0d0d]"
               aria-label="AI Integration"
             >
@@ -430,6 +457,7 @@ export default function WhatWeDoSection({
 
             {/* ---------------- CARD 5: Logo & Branding (Light) ---------------- */}
             <article
+              data-dock-theme="light"
               className="absolute left-[2898px] top-0 z-20 h-[1080px] w-[790px]"
               aria-label="Logo & Branding"
             >

@@ -29,7 +29,6 @@ export default function Home() {
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [heroCovered, setHeroCovered] = useState(false);
   // The floating dock flips to a white pill while a dark service card is on screen.
-  const [dockInverted, setDockInverted] = useState(false);
 
   // On any load/refresh: land on the hero, never on a restored mid-page scroll.
   useEffect(() => {
@@ -141,7 +140,7 @@ export default function Home() {
         <ClientReviewSection enabled={true} />
 
         {/* Section 7: What We Do (Signature Contrast Dark Showcase) */}
-        <WhatWeDoSection enabled={true} onDarkSlideChange={setDockInverted} />
+        <WhatWeDoSection enabled={true} />
 
         {/* Section 8: Specialist Brands (KodeMount & KodeOrbit) */}
         <OtherBrandsSection />
@@ -164,7 +163,7 @@ export default function Home() {
       </div>
 
         {/* Floating Bottom Navigation Dock */}
-        <BottomDock visible={scrolledPastHero} inverted={dockInverted} />
+        <BottomDock visible={scrolledPastHero} />
       </main>
     </>
   );

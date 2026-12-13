@@ -268,11 +268,11 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
             scrollTrigger: {
               trigger: pinRef.current,
               start: "top top",
-              end: "+=280%",
+              end: "+=170%",
               pin: true,
               pinSpacing: true,
               // Smooth gliding scrub without sluggish overshoot
-              scrub: 0.8,
+              scrub: 0.4,
               invalidateOnRefresh: true,
               onToggle: (self) => {
                 rootRef.current?.classList.toggle("is-pin-active", self.isActive);
@@ -296,9 +296,9 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
               { yPercent: hiddenYPercent, y: hiddenY },
               {
                 yPercent: 0,
-                y: i * (compact ? 12 : tab),
+                y: i * (compact ? 16 : tab),
                 ease: "power3.out",
-                duration: 1.25,
+                duration: 1,
               },
               (i - 1) * 1.0,
             );
