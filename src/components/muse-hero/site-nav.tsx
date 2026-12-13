@@ -74,6 +74,8 @@ type NavItem = {
   items?: NavSubItem[];
 };
 
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
 const NAV_LINKS: NavItem[] = [
   {
     label: "Brands",
@@ -86,8 +88,8 @@ const NAV_LINKS: NavItem[] = [
       },
       {
         label: "KodeOrbit",
-        description: "Connected apps, plugins & ecosystems",
-        href: "#brands",
+        description: "AI-powered products & ventures",
+        href: "https://kodeorbit.com",
       },
       {
         label: "Partnered Companies",
@@ -98,27 +100,32 @@ const NAV_LINKS: NavItem[] = [
   },
   {
     label: "Products",
-    href: "#products",
+    href: "https://kodeorbit.com/products/",
     items: [
       {
-        label: "Calorie Tracker App",
-        description: "Consumer mobile health & wellness experience",
-        href: "#products",
+        label: "Kodeorbit CRM",
+        description: "Agency management CRM & SaaS platform",
+        href: "https://kodeorbit.com/product/kodeorbit-crm/",
       },
       {
-        label: "Sales Analytics SaaS",
-        description: "Real-time revenue & pipeline intelligence",
-        href: "#products",
+        label: "Kodevio Membership",
+        description: "WordPress membership & access control",
+        href: "https://kodeorbit.com/product/kodevio-membership/",
       },
       {
-        label: "Fintech Mobile Wallet",
-        description: "Modern digital finance & payments platform",
-        href: "#products",
+        label: "Ex-Kode Portfolio",
+        description: "Creative agency WordPress theme",
+        href: "https://kodeorbit.com/product/ex-kode-portfolio-wordpress-theme/",
       },
       {
-        label: "All Case Studies",
-        description: "Explore shipped digital products",
-        href: "#products",
+        label: "Karabach Buy",
+        description: "B2B procurement mobile app",
+        href: "https://kodeorbit.com/product/karabach-buy/",
+      },
+      {
+        label: "All Products",
+        description: "Browse every KodeOrbit product",
+        href: "https://kodeorbit.com/products/",
       },
     ],
   },
@@ -319,7 +326,14 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                           key={sub.label}
                           role="menuitem"
                           href={sub.href}
+                          target={isExternal(sub.href) ? "_blank" : undefined}
+                          rel={isExternal(sub.href) ? "noopener noreferrer" : undefined}
                           onClick={(e) => {
+                            if (isExternal(sub.href)) {
+                              setHoveredDropdown(null);
+                              setPinnedDropdown(null);
+                              return;
+                            }
                             e.preventDefault();
                             scrollToSection(sub.href);
                           }}
@@ -414,7 +428,14 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                         <a
                           key={sub.label}
                           href={sub.href}
+                          target={isExternal(sub.href) ? "_blank" : undefined}
+                          rel={isExternal(sub.href) ? "noopener noreferrer" : undefined}
                           onClick={(e) => {
+                            if (isExternal(sub.href)) {
+                              setHoveredDropdown(null);
+                              setPinnedDropdown(null);
+                              return;
+                            }
                             e.preventDefault();
                             scrollToSection(sub.href);
                           }}
