@@ -519,14 +519,54 @@ body {
   will-change: transform, opacity;
 }
 
-.pricing-photo {
-  backface-visibility: hidden;
+.pricing-row {
+  perspective: 1200px;
 }
 
-/* The pricing ticker writes transforms every frame while the section is in
-   view; keep the promote hint scoped to that window. */
-.pricing-active .pricing-photo {
-  will-change: transform, opacity;
+.pricing-photo {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  scale: 1;
+  rotate: y 0deg;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 10px 26px rgba(18, 20, 38, 0.14),
+    0 2px 6px rgba(18, 20, 38, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition:
+    scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pricing-photo img {
+  filter: saturate(1.14) contrast(1.12);
+  transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pricing-photo:hover {
+  scale: 1.07;
+  rotate: y 9deg;
+  z-index: 40;
+  box-shadow:
+    0 26px 52px rgba(18, 20, 38, 0.26),
+    0 6px 14px rgba(18, 20, 38, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.pricing-photo:hover img {
+  filter: saturate(1.24) contrast(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-photo,
+  .pricing-photo img {
+    transition: none;
+  }
+  .pricing-photo:hover {
+    scale: 1;
+    rotate: y 0deg;
+  }
 }
 
 /* Accelerated flip — used while the user scrolls during the locked sequence. */

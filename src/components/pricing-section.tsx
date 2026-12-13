@@ -49,26 +49,26 @@ function waveAngle(x: number, g: Geometry, phase: number) {
 
 /* Phase is anchored to the crest card of the original Figma artwork so the
  * first painted frame matches the static layout. */
+function mod(value: number, m: number) {
+  return ((value % m) + m) % m;
+}
+
 function wavePhase(direction: "top" | "bottom", g: Geometry) {
   const anchor = direction === "top" ? 2 : 5;
   return Math.PI / 2 - (2 * Math.PI * (anchor * g.step)) / g.wavelength;
 }
 
-function mod(value: number, m: number) {
-  return ((value % m) + m) % m;
-}
-
 const ROW = [
-  { src: "/pricing/iphone16-hand.png", alt: "iPhone 16 Mockup in Hand" },
-  { src: "/pricing/keyboard-tablet.png", alt: "Tablet with Keyboard Mockup" },
-  { src: "/pricing/iphone13-kit.png", alt: "iPhone 13 App Screen" },
-  { src: "/pricing/fca0b16c65191b5b817637fc81ca78475bdcffe2.png", alt: "Purple Mobile Mockup" },
-  { src: "/pricing/28c62c9970af4400edf9e0926f3050fc3e9c41f4.png", alt: "Dark Hand Phone Mockup" },
-  { src: "/pricing/c7fb6603c95cba7362e60c2b519807465a614c79.png", alt: "Laptop on Couch Mockup" },
-  { src: "/pricing/fa5f552aca29692de15305d3273d75b95b59919b.png", alt: "Clean App Screen" },
-  { src: "/pricing/billboard-mockup.png", alt: "Outdoor Billboard Mockup" },
-  { src: "/pricing/68b6eab3e496359b7f81e247d1c9db46b565414e.jpg", alt: "Wireframe Sketches on Desk" },
-  { src: "/pricing/c4fbf36d4385ab83d355f183807b2506e1d24115.png", alt: "App UI Showcase" },
+  { src: "/pricing/hd/01.webp", alt: "iPhone 16 Pro in hand mockup" },
+  { src: "/pricing/hd/02.webp", alt: "Tablet with keyboard mockup" },
+  { src: "/pricing/hd/03.webp", alt: "iPhone 13 Instagram mockup kit" },
+  { src: "/pricing/hd/04.webp", alt: "Purple mobile mockup" },
+  { src: "/pricing/hd/05.webp", alt: "iPhone 16 Pro held in hand" },
+  { src: "/pricing/hd/06.webp", alt: "Multi-device mockup" },
+  { src: "/pricing/hd/07.webp", alt: "Dark, light and colour app screens" },
+  { src: "/pricing/hd/08.webp", alt: "Outdoor billboard mockup" },
+  { src: "/pricing/hd/09.webp", alt: "Wireframe sketches on desk" },
+  { src: "/pricing/hd/10.webp", alt: "App UI showcase" },
 ];
 
 const BUTTON_GRADIENT =
@@ -161,8 +161,8 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
         items: MovingItem[];
         dir: 1 | -1;
         phase: number;
-        speed: { value: number };
         offset: number;
+        paused: boolean;
       };
 
       const runtime: RowRuntime[] = rows.map((rowEl) => {
@@ -178,7 +178,7 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
           gsap.set(item.el, { opacity: 0 });
         });
 
-        return { items, dir, phase, speed: { value: 1 }, offset: 0 };
+        return { items, dir, phase, offset: 0, paused: false };
       });
 
       const place = (row: RowRuntime, item: MovingItem) => {
@@ -206,7 +206,7 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
         });
       };
 
-      /* ---- Per-frame travel: ticker runs ONLY while section is visible ---- */
+      /* ---- Per-frame travel: the wave keeps flowing, even while hovering ---- */
       let visible = false;
       let hidden = document.hidden;
       let tickerActive = false;
@@ -215,7 +215,8 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
         if (!visible || hidden) return;
         const dt = Math.min(deltaTime, 50) / 1000;
         runtime.forEach((row) => {
-          row.offset = mod(row.offset + loopSpeed * row.speed.value * dt, total);
+          if (row.paused) return;
+          row.offset = mod(row.offset + loopSpeed * dt, total);
           row.items.forEach((item) => place(row, item));
         });
       };
@@ -231,7 +232,22 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
         }
       };
 
-      /* Start / stop with viewport visibility (and play the entry once). */
+      // Hovering a row holds it still so the card under the cursor doesn't
+      // drift sideways; the wave resumes on pointer leave.
+      const offs: Array<() => void> = [];
+      rows.forEach((rowEl, i) => {
+        const row = runtime[i];
+        if (!row) return;
+        const enter = () => { row.paused = true; };
+        const leave = () => { row.paused = false; };
+        rowEl.addEventListener("pointerenter", enter);
+        rowEl.addEventListener("pointerleave", leave);
+        offs.push(() => {
+          rowEl.removeEventListener("pointerenter", enter);
+          rowEl.removeEventListener("pointerleave", leave);
+        });
+      });
+
       const io = new IntersectionObserver(
         (entries) => {
           visible = entries[0]?.isIntersecting ?? false;
@@ -248,23 +264,6 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
         syncTicker();
       };
       document.addEventListener("visibilitychange", onVisibility);
-
-      /* ---- Hover: ease down to 30% speed instead of stopping ---- */
-      const offs: Array<() => void> = [];
-      rows.forEach((rowEl, i) => {
-        const row = runtime[i];
-        if (!row) return;
-        const enter = () =>
-          gsap.to(row.speed, { value: 0.3, duration: 0.22, ease: "power2.out", overwrite: true });
-        const leave = () =>
-          gsap.to(row.speed, { value: 1, duration: 0.22, ease: "power2.out", overwrite: true });
-        rowEl.addEventListener("pointerenter", enter);
-        rowEl.addEventListener("pointerleave", leave);
-        offs.push(() => {
-          rowEl.removeEventListener("pointerenter", enter);
-          rowEl.removeEventListener("pointerleave", leave);
-        });
-      });
 
       return () => {
         gsap.ticker.remove(tick);
@@ -304,7 +303,19 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
         to design, build, and launch faster.
       </p>
       <a
-        href="#pricing-plans"
+        href="#contact"
+        onClick={(event) => {
+          event.preventDefault();
+          const target = document.getElementById("contact");
+          if (!target) return;
+          const lenis = (
+            window as unknown as {
+              lenis?: { scrollTo: (el: HTMLElement) => void };
+            }
+          ).lenis;
+          if (lenis) lenis.scrollTo(target);
+          else target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
         className={`inline-flex items-center justify-center gap-2 rounded-[57px] font-['Satoshi'] text-[20px] font-bold text-white ${
           compact ? "mt-7 h-[49px] px-6 text-[16px]" : "mt-[36px] h-[59px] w-[295px]"
         }`}
