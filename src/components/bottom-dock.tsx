@@ -1,13 +1,52 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type TransitionEvent } from "react";
+import { useEffect, useRef, useState, type TransitionEvent } from "react";
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 const NAV_ITEMS = [
-  { label: "Brands", href: "#brands", hasSubmenu: true },
-  { label: "Products", href: "#products", hasSubmenu: true },
-  { label: "Services", href: "#services", hasSubmenu: false },
-  { label: "Company", href: "#ceo", hasSubmenu: true },
+  {
+    label: "Brands",
+    href: "#brands",
+    items: [
+      { label: "KodeMount", description: "Systems, platforms & core engineering", href: "#brands" },
+      { label: "KodeOrbit", description: "AI-powered products & ventures", href: "https://kodeorbit.com", external: true },
+    ],
+  },
+  {
+    label: "Products",
+    href: "https://kodeorbit.com/products/",
+    items: [
+      { label: "Kodeorbit CRM", description: "Agency management CRM & SaaS", href: "https://kodeorbit.com/product/kodeorbit-crm/", external: true },
+      { label: "Kodevio Membership", description: "WordPress membership plugin", href: "https://kodeorbit.com/product/kodevio-membership/", external: true },
+      { label: "Ex-Kode Portfolio", description: "Creative agency theme", href: "https://kodeorbit.com/product/ex-kode-portfolio-wordpress-theme/", external: true },
+      { label: "Karabach Buy", description: "B2B procurement app", href: "https://kodeorbit.com/product/karabach-buy/", external: true },
+      { label: "All Products", description: "Browse every KodeOrbit product", href: "https://kodeorbit.com/products/", external: true },
+    ],
+  },
+  {
+    label: "Services",
+    href: "#services",
+    items: [
+      { label: "UI/UX Design", description: "Interfaces, dashboards & prototypes", href: "#services" },
+      { label: "App Development", description: "iOS, Android & cross-platform", href: "#services" },
+      { label: "Web Development", description: "Frontend, backend & full stack", href: "#services" },
+      { label: "AI Integration", description: "Agents, automation & smart tools", href: "#services" },
+      { label: "Logo & Branding", description: "Identity, systems & guidelines", href: "#services" },
+    ],
+  },
+  {
+    label: "Company",
+    href: "#ceo",
+    items: [
+      { label: "Leadership & Vision", description: "Our impact & on-time delivery", href: "#ceo" },
+      { label: "Pricing & Availability", description: "Flexible plans built to scale", href: "#pricing" },
+      { label: "How We Work", description: "From strategy to launch", href: "#how-we-work" },
+      { label: "Client Reviews", description: "Stories from 200+ teams", href: "#reviews" },
+      { label: "Why Brands Trust Us", description: "Engineering that scales", href: "#why-trust" },
+    ],
+  },
 ];
 
 export default function BottomDock({ visible = true }: { visible?: boolean }) {
@@ -16,6 +55,8 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
   const [closing, setClosing] = useState(false);
   const [atFooter, setAtFooter] = useState(false);
   const [darkBackdrop, setDarkBackdrop] = useState(false);
+  const [activeItem, setActiveItem] = useState<string | null>(null);
+  const dockRef = useRef<HTMLElement>(null);
 
   /* Sample the page behind the dock and flip the pill: black dock on light
      sections, white dock on dark ones. This replaces the one-off What We Do
@@ -120,17 +161,34 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
     setMenuEntered(false);
   };
 
+  const goTo = (href: string) => {
+    if (!href.startsWith("#")) return;
+    const target = document.querySelector<HTMLElement>(href);
+    if (!target) return;
+    const lenis = (window as unknown as { lenis?: { scrollTo: (el: HTMLElement) => void } }).lenis;
+    if (lenis) lenis.scrollTo(target);
+    else target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeMenu();
     };
+    const onPointerDown = (e: PointerEvent) => {
+      if (dockRef.current && !dockRef.current.contains(e.target as Node)) closeMenu();
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [menuOpen]);
 
   return (
     <aside
+      ref={dockRef}
       aria-label="Floating navigation dock"
       className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 transition-[transform,translate,scale,rotate,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         visible && !atFooter
@@ -138,87 +196,174 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
           : "translate-y-28 opacity-0 pointer-events-none"
       }`}
     >
-      {/* Expanded Popup Menu (Figma node 369:1461, 512px x 660px, radius 55px) */}
+      {/* Glass popup menu with hover flyouts */}
       {menuOpen && (
         <div
-          role="dialog"
-          aria-modal="true"
           onTransitionEnd={handleMenuTransitionEnd}
-          className={`absolute bottom-full mb-4 left-1/2 w-[min(512px,calc(100vw-32px))] -translate-x-1/2 rounded-[55px] border p-10 transition-[transform,translate,scale,rotate,opacity,background-color,border-color] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-            darkBackdrop
-              ? "border-[#eeeeee] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.18)]"
-              : "border-white/10 bg-[#0d0d0d] shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
-          } ${
+          className={`absolute bottom-full left-1/2 z-50 mb-3 -translate-x-1/2 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             menuEntered && !closing
-              ? "opacity-100 translate-y-0 scale-100"
-              : "opacity-0 translate-y-2 scale-[0.98]"
+              ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+              : "pointer-events-none translate-y-2 scale-[0.97] opacity-0"
           }`}
+          onPointerLeave={() => setActiveItem(null)}
         >
-          {/* Header */}
-          <div className={`flex items-center justify-between border-b pb-4 ${darkBackdrop ? "border-[#f0f0f0]" : "border-white/10"}`}>
-            <span className={`font-['Satoshi'] text-[20px] font-medium ${darkBackdrop ? "text-[#989898]" : "text-white/45"}`}>
-              Menu
-            </span>
-            <button
-              type="button"
-              onClick={closeMenu}
-              aria-label="Close menu"
-              className={`flex size-10 items-center justify-center rounded-full transition-colors duration-200 cursor-pointer ${
-                darkBackdrop
-                  ? "bg-[#f4f4f4] text-[#666] hover:bg-[#e8e8e8]"
-                  : "bg-white/10 text-white hover:bg-white/15"
-              }`}
-            >
-              <svg viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="2">
-                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className={`relative w-[min(420px,calc(100vw-24px))] rounded-[32px] border p-2 backdrop-blur-[34px] backdrop-saturate-[1.6] transition-colors duration-300 ${
+              darkBackdrop
+                ? "border-white/55 bg-white/55 text-[#111] shadow-[0_24px_70px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.85)]"
+                : "border-white/12 bg-[#0d0d12]/55 text-white shadow-[0_24px_70px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)]"
+            }`}
+          >
+            <nav aria-label="Menu" className="flex flex-col gap-0.5">
+              {NAV_ITEMS.map((item) => {
+                const active = activeItem === item.label;
+                return (
+                  <div key={item.label} className="flex flex-col">
+                    <a
+                      href={item.href}
+                      target={isExternal(item.href) ? "_blank" : undefined}
+                      rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
+                      onPointerEnter={() => {
+                        if (window.innerWidth >= 1280) setActiveItem(item.label);
+                      }}
+                      onFocus={() => {
+                        if (window.innerWidth >= 1280) setActiveItem(item.label);
+                      }}
+                      onClick={(e) => {
+                        if (window.innerWidth < 1280 && item.items?.length) {
+                          e.preventDefault();
+                          setActiveItem(active ? null : item.label);
+                          return;
+                        }
+                        closeMenu();
+                        if (item.href.startsWith("#")) {
+                          e.preventDefault();
+                          goTo(item.href);
+                        }
+                      }}
+                      className={`group flex items-center justify-between rounded-[22px] px-3.5 py-2.5 font-['Satoshi'] text-[18px] font-medium leading-[1.3] transition-colors duration-200 sm:text-[19px] ${
+                        active
+                          ? darkBackdrop
+                            ? "bg-black/[0.06] text-[#5851ea]"
+                            : "bg-white/[0.09] text-white"
+                          : darkBackdrop
+                            ? "hover:bg-black/[0.05]"
+                            : "hover:bg-white/[0.07]"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className={`size-4 transition-transform duration-200 ${active ? "translate-x-0.5" : ""}`}
+                        aria-hidden="true"
+                      >
+                        <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
 
-          {/* Links */}
-          <div className="mt-8 flex flex-col gap-6">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={closeMenu}
-                className={`flex items-center justify-between font-['Satoshi'] text-[28px] sm:text-[31px] font-medium transition-colors duration-200 hover:text-[#6861ee] ${
-                  darkBackdrop ? "text-black" : "text-white"
-                }`}
-              >
-                <span>{item.label}</span>
-                {item.hasSubmenu && (
-                  <svg viewBox="0 0 24 24" fill="none" className="size-6 -rotate-90">
-                    <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-              </a>
-            ))}
-          </div>
+                    {/* Inline submenu for touch / narrow screens */}
+                    {active && item.items?.length ? (
+                      <div className="ml-3 mt-1 flex flex-col gap-0.5 border-l border-current/10 pl-2 xl:hidden">
+                        {item.items.map((sub) => (
+                          <a
+                            key={sub.label}
+                            href={sub.href}
+                            target={sub.external ? "_blank" : undefined}
+                            rel={sub.external ? "noopener noreferrer" : undefined}
+                            onClick={(e) => {
+                              closeMenu();
+                              if (sub.href.startsWith("#")) {
+                                e.preventDefault();
+                                goTo(sub.href);
+                              }
+                            }}
+                            className={`flex flex-col rounded-[14px] px-3 py-2 transition-colors duration-150 ${
+                              darkBackdrop ? "hover:bg-black/[0.05]" : "hover:bg-white/[0.08]"
+                            }`}
+                          >
+                            <span className="font-['Satoshi'] text-[14px] font-medium leading-[1.3]">{sub.label}</span>
+                            <span className={`font-['Satoshi'] text-[11px] leading-[1.3] ${darkBackdrop ? "text-black/50" : "text-white/50"}`}>
+                              {sub.description}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </nav>
 
-          {/* Get Started Button */}
-          <div className="mt-12">
             <a
               href="#contact"
-              onClick={closeMenu}
-              className="flex h-[59px] w-full items-center justify-center gap-2 rounded-[57px] font-['Satoshi'] text-[20px] font-bold text-white shadow-[0px_4px_16px_rgba(104,97,238,0.25)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
+              onClick={(e) => {
+                closeMenu();
+                e.preventDefault();
+                goTo("#contact");
+              }}
+              className="mt-1 flex h-[46px] w-full items-center justify-center gap-1.5 rounded-[23px] font-['Satoshi'] text-[15px] font-bold text-white shadow-[0px_4px_14px_rgba(104,97,238,0.25)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.015]"
               style={{
                 backgroundImage:
                   "linear-gradient(167.63deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
               }}
             >
               <span>Get Started</span>
-              <svg viewBox="0 0 24 24" fill="none" className="size-5" stroke="currentColor" strokeWidth="2">
+              <svg viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
+
+            {/* Desktop hover flyout */}
+            {NAV_ITEMS.map((item) => {
+              const active = activeItem === item.label && Boolean(item.items?.length);
+              return (
+                <div
+                  key={item.label}
+                  aria-hidden={!active}
+                  className={`absolute left-full top-0 ml-2 hidden w-[min(300px,calc(100vw-28px))] origin-left rounded-[24px] border p-1.5 backdrop-blur-[34px] backdrop-saturate-[1.6] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:absolute before:inset-y-0 before:-left-2 before:w-2 before:content-[''] xl:block ${
+                    darkBackdrop
+                      ? "border-white/55 bg-white/55 text-[#111] shadow-[0_24px_70px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.85)]"
+                      : "border-white/12 bg-[#0d0d12]/55 text-white shadow-[0_24px_70px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)]"
+                  } ${active ? "pointer-events-auto translate-x-0 scale-100 opacity-100" : "pointer-events-none -translate-x-1 scale-[0.97] opacity-0"}`}
+                >
+                  {item.items?.map((sub) => (
+                    <a
+                      key={sub.label}
+                      href={sub.href}
+                      target={sub.external ? "_blank" : undefined}
+                      rel={sub.external ? "noopener noreferrer" : undefined}
+                      tabIndex={active ? 0 : -1}
+                      onClick={(e) => {
+                        closeMenu();
+                        if (sub.href.startsWith("#")) {
+                          e.preventDefault();
+                          goTo(sub.href);
+                        }
+                      }}
+                      className={`flex flex-col rounded-[16px] px-3 py-2 transition-colors duration-150 ${
+                        darkBackdrop ? "hover:bg-black/[0.05]" : "hover:bg-white/[0.08]"
+                      }`}
+                    >
+                      <span className="font-['Satoshi'] text-[14.5px] font-semibold leading-[1.3]">{sub.label}</span>
+                      <span className={`font-['Satoshi'] text-[11px] leading-[1.32] ${darkBackdrop ? "text-black/50" : "text-white/50"}`}>
+                        {sub.description}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
 
       {/* Floating Pill Dock (Figma node 369:1446, 464px x 75px, radius 154px, bg #0d0d0d) */}
       <div
-        className={`flex h-[68px] sm:h-[75px] w-[min(464px,calc(100vw-24px))] items-center justify-between rounded-[154px] px-4 transition-colors duration-300 sm:px-6 ${
+        className={`flex h-[60px] sm:h-[68px] w-[min(420px,calc(100vw-24px))] items-center justify-between rounded-[154px] px-3.5 transition-colors duration-300 sm:px-5 ${
           darkBackdrop
             ? "bg-white shadow-[0_8px_32px_rgba(0,0,0,0.18)]"
             : "bg-black shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
@@ -231,7 +376,7 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
             alt="Kodevio Logo"
             width={34}
             height={42}
-            className="h-[34px] w-auto object-contain"
+            className="h-[26px] w-auto object-contain"
           />
         </a>
 
@@ -239,24 +384,24 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className={`flex items-center gap-2.5 rounded-[43px] px-5 py-2.5 transition-[transform,translate,scale,rotate,background-color,color] duration-200 active:scale-95 cursor-pointer ${
+          className={`flex items-center gap-1.5 rounded-[43px] px-3.5 py-1.5 transition-[transform,translate,scale,rotate,background-color,color] duration-200 active:scale-95 cursor-pointer ${
             darkBackdrop
               ? "bg-[#f2f2f2] text-black hover:bg-[#e8e8e8]"
               : "bg-[#1e1e1e] text-white hover:bg-[#282828]"
           }`}
         >
-          <svg viewBox="0 0 24 24" fill="none" className="size-5" stroke="currentColor" strokeWidth="2">
+          <svg viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="2">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
             <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
-          <span className="font-['Satoshi'] text-[19px] font-medium leading-[1.4]">
+          <span className="font-['Satoshi'] text-[16px] font-medium leading-[1.4]">
             Home
           </span>
         </button>
 
         {/* Right: Divider & Menu/Close Button */}
-        <div className="flex items-center gap-4">
-          <div className={`h-7 w-[1px] transition-colors duration-200 ${darkBackdrop ? "bg-black/12" : "bg-white/20"}`} />
+        <div className="flex items-center gap-3">
+          <div className={`h-5 w-[1px] transition-colors duration-200 ${darkBackdrop ? "bg-black/12" : "bg-white/20"}`} />
           <button
             type="button"
             onClick={() => (menuOpen ? closeMenu() : openMenu())}
@@ -265,18 +410,18 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
             }`}
           >
             {menuOpen ? (
-              <svg viewBox="0 0 24 24" fill="none" className="size-5" stroke="currentColor" strokeWidth="2">
+              <svg viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="2">
                 <line x1="18" y1="6" x2="6" y2="18" strokeLinecap="round" />
                 <line x1="6" y1="6" x2="18" y2="18" strokeLinecap="round" />
               </svg>
             ) : (
-              <svg viewBox="0 0 24 24" fill="none" className="size-5" stroke="currentColor" strokeWidth="2">
+              <svg viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="2">
                 <line x1="3" y1="6" x2="21" y2="6" strokeLinecap="round" />
                 <line x1="3" y1="12" x2="21" y2="12" strokeLinecap="round" />
                 <line x1="3" y1="18" x2="21" y2="18" strokeLinecap="round" />
               </svg>
             )}
-            <span className="font-['Satoshi'] text-[19px] font-medium leading-[1.4]">
+            <span className="font-['Satoshi'] text-[16px] font-medium leading-[1.4]">
               {menuOpen ? "Close" : "Menu"}
             </span>
           </button>

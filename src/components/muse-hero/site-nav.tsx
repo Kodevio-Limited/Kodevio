@@ -285,7 +285,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                       e.preventDefault();
                       scrollToSection(link.href);
                     }}
-                    className="flex items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-[#3a3a40] transition-colors duration-200 hover:text-[#111114]"
+                    className="flex items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium group text-[#3a3a40] transition-colors duration-200 hover:text-[#665FEA]"
                   >
                     <span>{link.label}</span>
                   </a>
@@ -304,11 +304,11 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                   aria-expanded={isOpen}
                   aria-haspopup="menu"
                   onClick={() => toggleMenuPin(link.label)}
-                  className="flex cursor-pointer items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium text-[#3a3a40] transition-colors duration-200 hover:text-[#111114]"
+                  className="flex cursor-pointer items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium group text-[#3a3a40] transition-colors duration-200 hover:text-[#665FEA]"
                 >
                   <span>{link.label}</span>
                   <ChevronDown
-                    className={`h-5 w-[19px] text-[#3a3a40] transition-transform duration-200 ${
+                    className={`h-5 w-[19px] text-[#3a3a40] transition-[color,transform] duration-200 group-hover:text-[#665FEA] ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -339,7 +339,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                           }}
                           className="group flex flex-col gap-0.5 rounded-[16px] px-4 py-3 transition-colors duration-150 hover:bg-[#5851ea]/10"
                         >
-                          <span className="font-[Satoshi] text-[16px] font-semibold leading-snug text-[#141820] group-hover:text-[#5851ea]">
+                          <span className="font-[Satoshi] text-[16px] font-semibold leading-snug text-[#141820] group-hover:text-[#665FEA]">
                             {sub.label}
                           </span>
                           <span className="font-[Satoshi] text-[13px] leading-snug text-[#545d6b]">

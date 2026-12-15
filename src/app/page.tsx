@@ -12,6 +12,7 @@ import OtherBrandsSection from "@/components/other-brands";
 import FaqSection from "@/components/faq-section";
 import WhyBrandsTrustSection from "@/components/why-brands-trust";
 import PricingSection from "@/components/pricing-section";
+import ShowreelSection from "@/components/showreel-section";
 import SmoothScroll from "@/components/smooth-scroll";
 import SiteFooter from "@/components/site-footer";
 import ContactSection from "@/components/contact-section";
@@ -123,6 +124,9 @@ export default function Home() {
         {/* All content after the hero sits on an opaque layer so the sticky hero
           never shows through at the sides of max-width sections. */}
       <div className="relative z-10 bg-white">
+      {/* Showreel — a small film that opens to full screen on scroll */}
+      <ShowreelSection />
+
       <CompanyReveal enabled={true}>
           <CompaniesSection enabled={true} />
         </CompanyReveal>

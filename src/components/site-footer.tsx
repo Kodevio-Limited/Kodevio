@@ -97,7 +97,7 @@ export default function SiteFooter() {
                   <li key={link}>
                     <a
                       href="#"
-                      className="font-['Satoshi'] text-[14px] leading-[1.4] text-[#4b4b4b] transition-colors duration-200 hover:text-[#5851ea] sm:text-[16px]"
+                      className="footer-link font-['Satoshi'] text-[14px] leading-[1.4] text-[#4b4b4b] transition-colors duration-200 hover:text-[#5851ea] sm:text-[16px]"
                     >
                       {link}
                     </a>
@@ -162,7 +162,7 @@ export default function SiteFooter() {
               <a
                 key={item}
                 href="#"
-                className="font-['Satoshi'] text-[14px] leading-[1.4] text-[#5c5c5c] transition-colors duration-200 hover:text-[#111] sm:text-[16px]"
+                className="footer-link font-['Satoshi'] text-[14px] leading-[1.4] text-[#5c5c5c] transition-colors duration-200 hover:text-[#111] sm:text-[16px]"
               >
                 {item}
               </a>
