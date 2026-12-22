@@ -203,7 +203,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1023px)");
+    const mq = window.matchMedia("(max-width: 1199px)");
     const sync = () => setCompact(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -219,7 +219,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
     if (!el) return;
     const apply = () => {
       const scale = Math.min(1, (window.innerWidth - 48) / 1765, (window.innerHeight - 64) / 723);
-      el.style.setProperty("zoom", String(Math.max(0.5, scale)));
+      el.style.setProperty("zoom", String(Math.max(0.45, scale * 0.8)));
     };
     apply();
     window.addEventListener("resize", apply);
@@ -351,7 +351,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
                 strategy call to post-launch scaling.
               </p>
             </div>
-            <div className="relative h-[640px] overflow-hidden" style={{ perspective: "1200px" }}>
+            <div className="relative h-[520px] overflow-hidden sm:h-[560px]" style={{ perspective: "1200px" }}>
               {CARD_ORDER.map((phase) => (
                 <div key={phase.id} className="absolute inset-x-0 top-0">
                   <FolderCard phase={phase} compact />
@@ -360,7 +360,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
             </div>
           </div>
         ) : (
-          <div ref={blockRef} className="relative flex h-[624px] w-[1765px] shrink-0 items-start justify-between">
+          <div key="desktop" ref={blockRef} className="relative flex h-[624px] w-[1765px] shrink-0 items-start justify-between">
             {/* Left column */}
             <div className="w-[723px] pt-0">
               <div className="flex size-[50px] items-center justify-center rounded-[8px] border-2 border-[#989898]">

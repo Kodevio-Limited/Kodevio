@@ -42,7 +42,7 @@ export default function WhyBrandsTrustSection({ enabled = true }: { enabled?: bo
       ref={rootRef}
       id="why-trust"
       aria-label="Why Brands Trust Us"
-      className="relative mx-auto w-full max-w-[1765px] bg-white px-6 py-20 sm:px-12 lg:py-28"
+      className="compact-80 relative mx-auto w-full max-w-[1765px] bg-white px-6 py-20 sm:px-12 lg:py-28"
     >
       <div className="flex flex-col gap-6 lg:gap-[23px]">
         {/* Top Row: Heading Block (657) + 2 Cards (525 + 525) matching Figma 678:17745 */}

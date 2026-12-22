@@ -22,6 +22,49 @@ gsap.registerPlugin(ScrollTrigger);
  */
 const LINES = ["Everything You Need", "to Design, Build, and", "Scale Digital Products"];
 
+const COMPACT_SERVICES = [
+  {
+    title: "UI/UX Design",
+    description:
+      "UI/UX Design, App Design, Website Design, Dashboard Design, Wireframing & Prototyping, Interaction Design, and Product Design.",
+    image: "/what-we-do/raw_11.jpeg",
+    imageBg: "bg-[#f1ede6]",
+    dark: false,
+  },
+  {
+    title: "App Development",
+    description:
+      "We design user-friendly experiences for iPhone, Android, Flutter, and React Native apps, so your product feels polished, easy to use, and built for growth.",
+    image: "/what-we-do/raw_0.png",
+    imageBg: "bg-gradient-to-b from-[#f8f2fe] to-[#ce96ff]",
+    dark: true,
+  },
+  {
+    title: "Web Development",
+    description:
+      "Frontend Development, Backend Development, Full Stack Solutions, Mobile App Development, Custom Web Applications, API Integration.",
+    image: "/what-we-do/raw_1.png",
+    imageBg: "bg-gradient-to-b from-[#ffd9d0] to-[#fe6946]",
+    dark: false,
+  },
+  {
+    title: "AI Integration",
+    description:
+      "Our team integrates AI into product experiences where it creates real value — simplifying workflows, improving decisions, and making products smarter, faster, and easier to use.",
+    image: "/what-we-do/raw_6.png",
+    imageBg: "bg-gradient-to-b from-[#ffecd8] to-[#ff8200]",
+    dark: true,
+  },
+  {
+    title: "Logo & Branding",
+    description:
+      "Logo Design, Full Branding, Business Branding, 3D Logo, Custom Logo, Visual Identity, Brand Strategy, Social Media Branding, and Brand Guidelines.",
+    image: "/what-we-do/raw_2.png",
+    imageBg: "bg-gradient-to-b from-[#eaf3ff] to-[#8fb8ff]",
+    dark: false,
+  },
+];
+
 // Rail geometry in the unzoomed 1080px design space. Used only to decide which
 // card sits under the floating dock, so its light/dark variant always matches.
 const CARD_LAYOUT = [
@@ -51,6 +94,15 @@ export default function WhatWeDoSection({
   // card width on narrow phones) without tearing down ScrollTrigger on resize.
   const [zoom, setZoom] = useState(0.86);
   const zoomRef = useRef(0.86);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1279px)");
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const darkSlideCallbackRef = useRef(onDarkSlideChange);
   useEffect(() => {
@@ -58,19 +110,20 @@ export default function WhatWeDoSection({
   }, [onDarkSlideChange]);
 
   useEffect(() => {
+    if (compact) return;
     let lastW = 0;
     const updateZoom = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       // Ignore vertical-only mobile address-bar resizes after initial layout
-      if (lastW === vw && vw < 1024) return;
+      if (lastW === vw && vw < 1280) return;
       lastW = vw;
       const fitHeight = vh / 1080;
-      const fitMobileWidth = vw < 1024 ? (vw - 24) / 790 : 1;
+      const fitMobileWidth = vw < 1280 ? (vw - 24) / 790 : 1;
       // Desktop: always match the viewport height (even on screens taller than
       // 1080). Mobile: fit the card width, but never below a readable floor.
       const next =
-        vw < 1024
+        vw < 1280
           ? Math.max(0.42, Number(Math.min(fitHeight, fitMobileWidth).toFixed(4)))
           : Math.max(0.42, Number(fitHeight.toFixed(4)));
       zoomRef.current = next;
@@ -79,10 +132,10 @@ export default function WhatWeDoSection({
     updateZoom();
     window.addEventListener("resize", updateZoom);
     return () => window.removeEventListener("resize", updateZoom);
-  }, []);
+  }, [compact]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || compact) return;
 
     const root = rootRef.current;
     let sectionTrigger: ScrollTrigger | undefined;
@@ -201,7 +254,72 @@ export default function WhatWeDoSection({
       ctx.revert();
       darkSlideCallbackRef.current?.(false);
     };
-  }, [enabled]);
+  }, [enabled, compact]);
+
+  if (compact) {
+    return (
+      <section
+        id="services"
+        aria-label="What We Do"
+        className="relative w-full bg-white px-5 py-16 sm:px-8 sm:py-20"
+      >
+        <div className="mx-auto flex w-full max-w-[640px] flex-col">
+          <header className="flex flex-col items-center text-center">
+            <div className="flex size-[46px] shrink-0 items-center justify-center rounded-[8px] border-2 border-[#7974ee]">
+              <svg viewBox="0 0 24 24" fill="none" className="size-[26px] text-[#7974ee]" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+              </svg>
+            </div>
+            <h2 className="mt-5 font-['Poppins',sans-serif] text-[27px] font-medium leading-[1.35] text-[#2d2f33] sm:text-[36px]">
+              Everything You Need to Design, Build, and Scale Digital Products
+            </h2>
+          </header>
+
+          <div className="mt-9 flex flex-col gap-6 sm:mt-12">
+            {COMPACT_SERVICES.map((service) => (
+              <article
+                key={service.title}
+                data-dock-theme={service.dark ? "dark" : "light"}
+                aria-label={service.title}
+                className={`flex flex-col items-center overflow-hidden rounded-[28px] px-5 py-8 text-center sm:px-8 sm:py-10 ${
+                  service.dark ? "bg-[#0d0d0d]" : "border border-[#e9e9e9] bg-white"
+                }`}
+              >
+                <h3 className={`font-['Poppins',sans-serif] text-[26px] font-medium leading-[1.25] sm:text-[34px] ${service.dark ? "text-white" : "text-[#2d2f33]"}`}>
+                  {service.title}
+                </h3>
+                <p className={`mt-3 max-w-[480px] font-['Satoshi'] text-[14px] leading-[1.5] sm:text-[16px] ${service.dark ? "text-[#e6e6e6]" : "text-[#686868]"}`}>
+                  {service.description}
+                </p>
+                <a
+                  href="#contact"
+                  className="mt-5 inline-flex h-[46px] items-center justify-center gap-[6px] rounded-[57px] px-[26px] font-['Satoshi'] text-[15px] font-bold text-white shadow-[0_4px_8px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:scale-105"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(166.67deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
+                  }}
+                >
+                  See More
+                  <svg viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
+                <div className={`relative mt-7 aspect-[16/10] w-full max-w-[480px] overflow-hidden rounded-[18px] ${service.imageBg}`}>
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="(max-width: 1024px) 90vw, 480px"
+                    className="object-cover"
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section

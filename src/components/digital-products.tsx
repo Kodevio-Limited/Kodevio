@@ -94,7 +94,7 @@ export default function DigitalProductsSection({ enabled = true }: { enabled?: b
       ref={rootRef}
       id="products"
       aria-label="Digital Products"
-      className="relative mx-auto w-full max-w-[1763px] bg-white px-6 sm:px-12 lg:px-0 lg:py-28"
+      className="compact-80 relative mx-auto w-full max-w-[1763px] bg-white px-6 sm:px-12 lg:px-0 lg:py-28"
     >
       {/* Header matching Figma node 565:577 */}
       <div className="mx-auto flex max-w-[930px] flex-col items-center text-center">

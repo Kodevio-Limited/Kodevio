@@ -84,7 +84,7 @@ const AI_LINKS = [
 export default function SiteFooter() {
   return (
     <footer aria-label="Site footer" className="relative w-full bg-white text-[#1a1a1a]">
-      <div className="mx-auto w-full max-w-[1757px] px-5 pb-10 pt-16 sm:px-8 lg:pt-24">
+      <div className="compact-80 mx-auto w-full max-w-[1757px] px-5 pb-10 pt-16 sm:px-8 lg:pt-24">
         {/* ---------- Navigation columns ---------- */}
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:grid-cols-[1.15fr_0.85fr_0.85fr_0.85fr_1.3fr] lg:gap-x-10">
           {COLUMNS.map((column) => (

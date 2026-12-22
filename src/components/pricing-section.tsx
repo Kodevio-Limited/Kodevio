@@ -118,7 +118,7 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1023px)");
+    const mq = window.matchMedia("(max-width: 1199px)");
     const sync = () => setCompact(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -135,7 +135,7 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
     if (!el) return;
     const apply = () => {
       const scale = Math.min(1, (window.innerWidth - 16) / 2052, (window.innerHeight - 24) / 1091);
-      el.style.setProperty("zoom", String(Math.max(0.55, scale)));
+      el.style.setProperty("zoom", String(Math.max(0.5, scale * 0.8)));
     };
     apply();
     window.addEventListener("resize", apply);

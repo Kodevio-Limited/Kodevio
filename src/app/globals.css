@@ -689,3 +689,10 @@ body {
     transition: none;
   }
 }
+
+/* Desktop 80% compact scale for the flowing (non-pinned-canvas) sections. */
+@media (min-width: 1200px) {
+  .compact-80 {
+    zoom: 0.8;
+  }
+}

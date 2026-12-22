@@ -336,7 +336,7 @@ export default function OtherBrandsSection() {
       aria-label="Specialist Brands"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative mx-auto w-full max-w-[1765px] px-6 py-20 sm:px-12 lg:py-28 bg-white overflow-hidden"
+      className="compact-80 relative mx-auto w-full max-w-[1765px] px-6 py-20 sm:px-12 lg:py-28 bg-white overflow-hidden"
     >
       {/* Full-section interactive particle canvas */}
       <canvas

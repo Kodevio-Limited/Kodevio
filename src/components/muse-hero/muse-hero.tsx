@@ -32,7 +32,7 @@ function ArrowUpRight({ className = "size-6" }: { className?: string }) {
 
 function Star() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-[18px] shrink-0 sm:size-6">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-[14px] shrink-0 sm:size-[18px]">
       <path
         d="M22.533 10.8825L18.3045 15.0045L19.3035 20.8245C19.3402 21.028 19.3317 21.2371 19.2785 21.437C19.2254 21.6369 19.1289 21.8226 18.996 21.981C18.8602 22.1416 18.6914 22.2711 18.5013 22.3609C18.3111 22.4507 18.1038 22.4987 17.8935 22.5015C17.6613 22.5005 17.4328 22.4434 17.2275 22.335L12.0015 19.5855L6.7755 22.3335C6.48425 22.4793 6.15283 22.5242 5.83328 22.4612C5.51373 22.3982 5.22415 22.2309 5.01 21.9855C4.87586 21.8271 4.77834 21.6411 4.7244 21.4406C4.67047 21.2402 4.66146 21.0303 4.698 20.826L5.697 15.006L1.4685 10.884C1.27558 10.6994 1.13905 10.4638 1.07478 10.2046C1.01052 9.94545 1.02117 9.67336 1.1055 9.42C1.18515 9.16406 1.3361 8.93612 1.54066 8.7629C1.74523 8.58969 1.99493 8.47837 2.2605 8.442L8.1045 7.593L10.7175 2.298C11.2095 1.299 12.792 1.299 13.284 2.298L15.897 7.593L21.741 8.442C22.0058 8.47789 22.255 8.58832 22.4595 8.76041C22.664 8.93251 22.8154 9.15918 22.896 9.414C22.9812 9.66797 22.9924 9.94098 22.9281 10.2011C22.8638 10.4611 22.7268 10.6975 22.533 10.8825Z"
         fill="#FFE23F"
@@ -220,10 +220,10 @@ export default function MuseHero({
 
         <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col px-5 pb-8 pt-[124px] sm:px-8 md:h-full md:min-h-0 md:px-[min(100px,5.2083vw)] md:pb-[12vh] md:pt-[min(150px,7.8vw)]">
           {/* Copy — headline bottom-left, sub-copy + CTAs in the side column. */}
-          <div className="mt-auto grid grid-cols-1 items-end gap-10 md:items-center xl:grid-cols-[minmax(0,1.8fr)_minmax(0,0.9fr)] lg:gap-[min(56px,2.9vw)]">
+          <div className="mt-auto grid grid-cols-1 items-end gap-8 md:items-center xl:grid-cols-[minmax(0,1.8fr)_minmax(0,0.9fr)] xl:gap-[min(70px,3.7vw)]">
             <h1
               data-muse-title
-              className="muse-display text-left text-[clamp(38px,10.6vw,58px)] font-medium leading-[0.94] tracking-[-0.04em] text-[#0d0b10] sm:text-[clamp(48px,7.8vw,82px)] md:text-[min(5.8vw,100px)] md:leading-[0.92] xl:-translate-y-[7vh]"
+              className="muse-display text-left text-[clamp(32px,8.6vw,48px)] font-medium leading-[0.94] tracking-[-0.04em] text-[#0d0b10] sm:text-[clamp(38px,6.2vw,66px)] md:text-[min(4.7vw,80px)] md:leading-[0.92] xl:-translate-y-[5vh]"
             >
               {TITLE_LINES.map((line) => (
                 <span key={line} className="block">
@@ -245,30 +245,30 @@ export default function MuseHero({
 
             <div
               data-muse-cta
-              className="flex w-full flex-col items-start gap-6 lg:gap-[min(30px,1.56vw)] md:pb-[min(6px,0.3vw)] xl:translate-y-[4vh]"
+              className="flex w-full flex-col items-start gap-5 xl:gap-[min(24px,1.25vw)] md:pb-[min(6px,0.3vw)] xl:translate-y-[3vh]"
             >
-              <p className="muse-display m-0 max-w-[400px] text-[14px] font-medium leading-[1.5] text-[#2a292d] [text-shadow:0_1px_0_rgba(255,255,255,0.6)] sm:text-[16px] md:text-[17px]">
+              <p className="muse-display m-0 max-w-[360px] text-[12.5px] font-medium leading-[1.5] text-[#2a292d] [text-shadow:0_1px_0_rgba(255,255,255,0.6)] sm:text-[14px] md:text-[15px]">
                 {SUBTEXT}
               </p>
 
-              <div className="muse-rise flex w-full flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="muse-rise flex w-full flex-wrap items-center gap-x-4 gap-y-3">
                 <a
                   href="#contact"
-                  className="relative z-30 flex h-[52px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[57px] px-[28px] text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-[0.98] motion-reduce:transition-none sm:h-[59px] sm:w-auto sm:px-[34px]"
+                  className="relative z-30 flex h-[46px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[57px] px-[24px] text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-[0.98] motion-reduce:transition-none sm:h-[50px] sm:w-auto sm:px-[28px]"
                   style={{
                     backgroundImage:
                       "linear-gradient(167.63deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)",
                     boxShadow: "0 4px 16.3px 11px rgba(0,0,0,0.12)",
                   }}
                 >
-                  <span className="muse-display whitespace-nowrap text-[17px] font-bold leading-[1.4] sm:text-[20px]">
+                  <span className="muse-display whitespace-nowrap text-[15px] font-bold leading-[1.4] sm:text-[17px]">
                     Contact Us
                   </span>
-                  <ArrowUpRight className="size-5 shrink-0 sm:size-6" />
+                  <ArrowUpRight className="size-4 shrink-0 sm:size-5" />
                 </a>
 
                 <div
-                  className="flex max-w-full flex-wrap items-center gap-x-[17px] gap-y-3"
+                  className="flex max-w-full flex-wrap items-center gap-x-[13px] gap-y-3"
                   aria-label="Trusted by 200+ teams"
                 >
                   <div className="flex items-center" aria-label="Customer avatars">
@@ -283,25 +283,25 @@ export default function MuseHero({
                         alt={avatar.alt}
                         width={52}
                         height={52}
-                        className={`size-[40px] rounded-full object-cover sm:size-[46px] ${index > 0 ? "-ml-3" : ""}`}
+                        className={`size-[34px] rounded-full object-cover sm:size-[38px] ${index > 0 ? "-ml-2.5" : ""}`}
                       />
                     ))}
                     <span
-                      className="-ml-3 flex size-[40px] items-center justify-center rounded-full bg-white/70 font-[Inter,sans-serif] text-[14px] text-[#757575] backdrop-blur-sm sm:size-[46px] sm:text-[16px]"
+                      className="-ml-2.5 flex size-[34px] items-center justify-center rounded-full bg-white/70 font-[Inter,sans-serif] text-[12px] text-[#757575] backdrop-blur-sm sm:size-[38px] sm:text-[14px]"
                       aria-label="4 more customers"
                     >
                       +4
                     </span>
                   </div>
-                  <div className="flex flex-col gap-[7px]">
-                    <div className="flex items-center gap-[6px] sm:gap-2" aria-label="5 out of 5 stars">
+                  <div className="flex flex-col gap-[5px]">
+                    <div className="flex items-center gap-[5px] sm:gap-[6px]" aria-label="5 out of 5 stars">
                       <Star />
                       <Star />
                       <Star />
                       <Star />
                       <Star />
                     </div>
-                    <p className="muse-display text-[14px] font-semibold leading-[1.4] whitespace-nowrap text-[#0D0D0D] sm:text-[16px]">
+                    <p className="muse-display text-[12px] font-semibold leading-[1.4] whitespace-nowrap text-[#0D0D0D] sm:text-[14px]">
                       Trusted by 200+ Teams
                     </p>
                   </div>

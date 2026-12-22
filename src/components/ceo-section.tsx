@@ -238,7 +238,7 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1023px)");
+    const mq = window.matchMedia("(max-width: 1199px)");
     const sync = () => setCompact(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -260,7 +260,7 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
         (window.innerWidth - 48) / 1749,
         (window.innerHeight - 56) / 926,
       );
-      el.style.setProperty("zoom", String(Math.max(0.55, scale)));
+      el.style.setProperty("zoom", String(Math.max(0.5, scale * 0.8)));
     };
     apply();
     window.addEventListener("resize", apply);
@@ -349,7 +349,7 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
       >
         {compact ? (
           /* ---------- Compact layout (<1024px) ---------- */
-          <div className="flex w-full max-w-[560px] flex-col gap-8">
+          <div key="ceo-compact" className="flex w-full max-w-[560px] flex-col gap-8">
             <div className="flex flex-col gap-5">
               <div className="flex items-start gap-3">
                 <QuoteMark className="rotate-180 scale-[0.6]" />
@@ -369,7 +369,7 @@ export default function CeoSection({ enabled = true }: { enabled?: boolean }) {
           </div>
         ) : (
           /* ---------- Figma-exact desktop block (1749 × 926) ---------- */
-          <div ref={blockRef} className="relative h-[926px] w-[1749px] shrink-0">
+          <div key="ceo-desktop" ref={blockRef} className="relative h-[926px] w-[1749px] shrink-0">
             {/* ---- Quote row ---- */}
             <QuoteMark className="absolute left-0 top-0" />
 

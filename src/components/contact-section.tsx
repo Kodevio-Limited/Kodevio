@@ -41,7 +41,7 @@ export default function ContactSection() {
       aria-label="Contact Kodevio"
       className="relative w-full bg-[#0b0b0b] text-white"
     >
-      <div className="mx-auto grid w-full max-w-[1757px] gap-14 px-5 py-20 sm:px-8 xl:grid-cols-[1fr_1.08fr] xl:gap-[120px] xl:py-[110px]">
+      <div className="compact-80 mx-auto grid w-full max-w-[1757px] gap-14 px-5 py-20 sm:px-8 xl:grid-cols-[1fr_1.08fr] xl:gap-[120px] xl:py-[110px]">
         {/* ---------- Left ---------- */}
         <div className="flex flex-col">
           <h2 className="font-['Satoshi'] text-[40px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[56px] lg:text-[64px]">

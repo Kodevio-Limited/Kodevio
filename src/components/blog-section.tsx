@@ -92,7 +92,7 @@ function BlogCard({ post }: { post: (typeof POSTS)[number] }) {
 export default function BlogSection() {
   return (
     <section id="blog" aria-label="Ideas and insights from our blog" className="w-full bg-white">
-      <div className="mx-auto w-full max-w-[1662px] px-5 pb-20 pt-20 sm:px-8 lg:pb-[100px] lg:pt-[96px]">
+      <div className="compact-80 mx-auto w-full max-w-[1662px] px-5 pb-20 pt-20 sm:px-8 lg:pb-[100px] lg:pt-[96px]">
         <header className="flex flex-col items-center text-center">
           <BlogIcon />
           <h2 className="mt-6 font-['Poppins',sans-serif] text-[34px] font-medium leading-[1.3] text-[#2d2f33] sm:text-[46px] lg:text-[60px] lg:leading-[1.4]">

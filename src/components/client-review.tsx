@@ -82,7 +82,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
   }, []);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1023px)");
+    const mq = window.matchMedia("(max-width: 1199px)");
     const sync = () => setCompact(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -98,7 +98,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
     if (!el) return;
     const apply = () => {
       const scale = Math.min(1, (window.innerWidth - 24) / 1918, (window.innerHeight - 40) / 1088);
-      el.style.setProperty("zoom", String(Math.max(0.55, scale)));
+      el.style.setProperty("zoom", String(Math.max(0.5, scale * 0.8)));
     };
     apply();
     window.addEventListener("resize", apply);
@@ -286,7 +286,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
             </div>
           </div>
         ) : (
-          <div ref={blockRef} className="relative h-[1088px] w-[1918px] shrink-0">
+          <div key="desktop" ref={blockRef} className="relative h-[1088px] w-[1918px] shrink-0">
             {/* Header */}
             <div className="absolute left-[78px] top-0 w-[676px]">
               <div className="flex size-[50px] items-center justify-center rounded-[8px] border-2 border-[#9a96ff]">

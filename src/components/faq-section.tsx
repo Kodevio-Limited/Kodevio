@@ -60,7 +60,7 @@ export default function FaqSection() {
 
   return (
     <section id="faq" aria-label="Frequently asked questions" className="w-full bg-white">
-      <div className="mx-auto grid w-full max-w-[1765px] grid-cols-1 gap-12 px-5 py-20 sm:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] xl:gap-[min(80px,4.2vw)] xl:py-[100px]">
+      <div className="compact-80 mx-auto grid w-full max-w-[1765px] grid-cols-1 gap-12 px-5 py-20 sm:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] xl:gap-[min(80px,4.2vw)] xl:py-[100px]">
         {/* Left */}
         <div className="flex flex-col items-start">
           <FaqIcon />
