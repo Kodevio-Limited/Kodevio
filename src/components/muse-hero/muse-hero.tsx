@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -183,66 +183,69 @@ export default function MuseHero({
   paused?: boolean;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [videosRevealed, setVideosRevealed] = useState(false);
 
-  /* Scroll-linked exit: copy lifts away while the next section slides over. */
+  /* Scroll-linked reveal: over the first ~36% of a viewport of scroll the
+     copy lifts away and the taller video strip rises from below the fold,
+     pops to full size, then holds fully visible (and starts playing) before
+     the next section slides over. */
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
-    const media = gsap.matchMedia();
+    const copy = section.querySelector<HTMLElement>("[data-muse-copy]");
+    const cards = section.querySelector<HTMLElement>(".hero-video-row");
+    const background = section.querySelector<HTMLElement>("[data-muse-bg]");
+    if (!copy || !cards || !background) return;
 
-    const build = (scrub: boolean | number, ratio: number) => {
-      const words = section.querySelectorAll("[data-muse-word]");
-      const cta = section.querySelector("[data-muse-cta]");
-      const background = section.querySelector("[data-muse-bg]");
-      if (!words.length || !cta || !background) return () => undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(cards, { clearProps: "transform" });
+      return;
+    }
 
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * ratio)}`,
-          scrub,
-        },
-      });
-
-      timeline
-        .fromTo(
-          words,
-          { yPercent: 0, autoAlpha: 1 },
-          {
-            yPercent: -42,
-            autoAlpha: 0,
-            ease: "power2.in",
-            duration: 0.62,
-            stagger: { amount: 0.18 },
-            immediateRender: false,
-          },
-          0,
-        )
-        .fromTo(
-          cta,
-          { y: 0, autoAlpha: 1 },
-          { y: -28, autoAlpha: 0, ease: "power2.in", duration: 0.5, immediateRender: false },
-          0,
-        )
-        .fromTo(
-          background,
-          { scale: 1 },
-          { scale: 1.08, ease: "none", immediateRender: false },
-          0,
-        );
-
-      return () => {
-        timeline.scrollTrigger?.kill();
-        timeline.kill();
-      };
+    let revealed = false;
+    const setRevealed = (value: boolean) => {
+      if (value === revealed) return;
+      revealed = value;
+      setVideosRevealed(value);
     };
 
-    media.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => build(true, 0.24));
-    media.add("(prefers-reduced-motion: no-preference) and (max-width: 767px)", () => build(0.5, 0.42));
+    const startOffset = () =>
+      window.innerWidth < 768 ? 110 : Math.min(window.innerHeight * 0.16, 170);
 
-    return () => media.revert();
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: "top top",
+        end: () => `+=${Math.round(window.innerHeight * 0.36)}`,
+        scrub: 0.5,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => setRevealed(self.progress >= 0.82),
+        onRefresh: (self) => setRevealed(self.progress >= 0.82),
+      },
+    });
+
+    timeline
+      .fromTo(
+        copy,
+        { y: 0, autoAlpha: 1 },
+        { y: -70, autoAlpha: 0, ease: "power2.in", duration: 0.85 },
+        0,
+      )
+      .fromTo(
+        cards,
+        { y: startOffset, scale: 0.94, transformOrigin: "50% 100%" },
+        { y: 0, scale: 1, ease: "power2.out", duration: 1 },
+        0,
+      )
+      .fromTo(background, { scale: 1 }, { scale: 1.06, ease: "none", duration: 1 }, 0);
+
+    setRevealed((timeline.scrollTrigger?.progress ?? 0) >= 0.82);
+
+    return () => {
+      timeline.scrollTrigger?.kill();
+      timeline.kill();
+    };
   }, []);
 
   const scrollToContact = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -361,7 +364,10 @@ export default function MuseHero({
 
         {/* Hero content */}
         <div className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col">
-          <div className="flex flex-col items-center px-5 pt-[clamp(104px,17.9vh,215px)] text-center sm:px-8">
+          <div
+            data-muse-copy
+            className="flex flex-col items-center px-5 pt-[clamp(96px,16vh,140px)] text-center sm:px-8 md:pt-[clamp(120px,17.9vh,215px)]"
+          >
             <h1
               data-muse-title
               className="muse-display pointer-events-auto mx-auto max-w-[851px] text-[32px] leading-[1.24] font-medium tracking-[-0.02em] text-white [text-shadow:0_2px_24px_rgba(8,5,18,0.35)] sm:text-[42px] sm:leading-[1.3] md:text-[clamp(34px,3.125vw,60px)] md:leading-[1.39]"
@@ -466,7 +472,7 @@ export default function MuseHero({
 
           {/* Three video containers — expand + play on hover */}
           <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-8 pb-4 sm:px-6 md:pb-[clamp(16px,2.67vh,32px)] md:pt-12">
-            <HeroVideos paused={paused} />
+            <HeroVideos paused={paused} playAll={videosRevealed} />
           </div>
         </div>
       </section>

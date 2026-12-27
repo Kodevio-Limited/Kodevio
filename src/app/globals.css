@@ -852,23 +852,26 @@ body {
   animation-play-state: paused;
 }
 
-/* Three hero video containers */
+/* Three hero video containers — taller and wider, rising into view on scroll */
 .hero-video-row {
-  width: min(1240px, calc(100vw - 32px), 103.33vh);
+  width: min(1380px, calc(100vw - 40px), 112vh);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   align-items: stretch;
+  transform: translateY(110px) scale(0.94);
+  transform-origin: 50% 100%;
+  will-change: transform;
 }
 
 .hero-video-card {
-  height: 146px;
+  height: 152px;
 }
 
 .hero-video-card--center {
   grid-column: 1 / -1;
   order: -1;
-  height: 196px;
+  height: 206px;
 }
 
 .hero-video-card[data-active="true"] {
@@ -887,8 +890,9 @@ body {
 @media (min-width: 768px) {
   .hero-video-row {
     display: flex;
-    aspect-ratio: 1240 / 371;
-    gap: clamp(12px, 1.667vw, 32px);
+    aspect-ratio: 1380 / 470;
+    gap: clamp(14px, 2vw, 38px);
+    transform: translateY(min(16vh, 170px)) scale(0.94);
   }
   .hero-video-card {
     flex: 1 1 0%;
@@ -908,6 +912,12 @@ body {
   }
 }
 
+@media (min-width: 1280px) {
+  .hero-video-row {
+    width: min(1380px, 76vw, 112vh, calc(100vw - 48px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-snow {
     display: none;
@@ -918,6 +928,9 @@ body {
   }
   .hero-logo__art {
     transition: none;
+  }
+  .hero-video-row {
+    transform: none !important;
   }
   .hero-video-card,
   .hero-video-card[data-active="true"] {

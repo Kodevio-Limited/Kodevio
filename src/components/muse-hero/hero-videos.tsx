@@ -69,20 +69,29 @@ function PlayIcon({ playing }: { playing: boolean }) {
   );
 }
 
-export default function HeroVideos({ paused = false }: { paused?: boolean }) {
+export default function HeroVideos({
+  paused = false,
+  playAll = false,
+}: {
+  paused?: boolean;
+  playAll?: boolean;
+}) {
   const [active, setActive] = useState<number | null>(null);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
 
+  /* Once the whole video strip is in view every clip plays; before that,
+     hovering / tapping a card plays just that card. */
   useEffect(() => {
     videoRefs.current.forEach((video, index) => {
       if (!video) return;
-      if (index === active && !paused) {
+      const shouldPlay = !paused && (playAll || index === active);
+      if (shouldPlay) {
         video.play().catch(() => undefined);
       } else {
         video.pause();
       }
     });
-  }, [active, paused]);
+  }, [active, paused, playAll]);
 
   const grow = active === null ? BASE_GROW : ACTIVE_GROW[active];
 
@@ -146,7 +155,7 @@ export default function HeroVideos({ paused = false }: { paused?: boolean }) {
               <span className="rounded-full border border-white/20 bg-black/25 px-2.5 py-1 font-[Satoshi] text-[10px] font-medium uppercase tracking-[0.16em] text-white/85 backdrop-blur-md">
                 0{index + 1}
               </span>
-              <PlayIcon playing={isActive} />
+              <PlayIcon playing={playAll || isActive} />
             </div>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
               <p className="font-[Satoshi] text-[13px] font-bold leading-[1.25] text-white sm:text-[16px]">
