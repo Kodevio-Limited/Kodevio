@@ -186,6 +186,10 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
     };
   }, [menuOpen]);
 
+  const panelTheme = darkBackdrop
+    ? "border-white/70 bg-white/90 text-[#141414] shadow-[0_30px_90px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.9)]"
+    : "border-white/12 bg-black/85 text-white shadow-[0_30px_90px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)]";
+
   return (
     <aside
       ref={dockRef}
@@ -211,13 +215,13 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="relative w-[min(512px,calc(100vw-24px))] rounded-[40px] border border-white/12 bg-black/70 p-6 text-white shadow-[0_30px_90px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-[40px] backdrop-saturate-[1.5] sm:rounded-[55px] sm:p-10 sm:pb-9"
+            className={`relative w-[min(480px,calc(100vw-24px))] rounded-[32px] border p-5 backdrop-blur-[40px] backdrop-saturate-[1.5] sm:rounded-[38px] sm:p-6 ${panelTheme}`}
           >
-            <p className="font-['Satoshi'] text-[17px] font-medium leading-[1.4] text-white/70 sm:text-[20px]">
+            <p className={`font-['Satoshi'] text-[12px] font-medium uppercase tracking-[0.14em] leading-[1.4] sm:text-[13px] ${darkBackdrop ? "text-black/50" : "text-white/60"}`}>
               Menu
             </p>
 
-            <nav aria-label="Menu" className="mt-5 flex flex-col gap-4 sm:mt-7 sm:gap-7">
+            <nav aria-label="Menu" className="mt-2.5 flex flex-col gap-1.5 sm:mt-3 sm:gap-2">
               {NAV_ITEMS.map((item) => {
                 const active = activeItem === item.label;
                 return (
@@ -244,13 +248,17 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
                           goTo(item.href);
                         }
                       }}
-                      className="group flex items-center justify-between font-['Satoshi'] text-[24px] font-medium leading-[1.4] text-white transition-colors duration-200 hover:text-[#9a93ff] sm:text-[31px]"
+                      className={`group flex items-center justify-between rounded-[14px] px-2 py-1.5 font-['Satoshi'] text-[16px] font-medium leading-[1.4] transition-colors duration-200 sm:text-[17px] ${
+                        darkBackdrop ? "text-[#141414] hover:text-[#665FEA]" : "text-white hover:text-[#9a93ff]"
+                      }`}
                     >
                       <span>{item.label}</span>
                       <svg
                         viewBox="0 0 24 24"
                         fill="none"
-                        className="size-[22px] text-white/75 transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-[#9a93ff] sm:size-[26px]"
+                        className={`size-[15px] transition-[color,transform] duration-200 group-hover:translate-x-0.5 sm:size-[17px] ${
+                          darkBackdrop ? "text-black/50 group-hover:text-[#665FEA]" : "text-white/70 group-hover:text-[#9a93ff]"
+                        }`}
                         aria-hidden="true"
                       >
                         <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -259,7 +267,7 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
 
                     {/* Inline submenu for touch / narrow screens */}
                     {active && item.items?.length ? (
-                      <div className="ml-3 mt-2 flex flex-col gap-0.5 border-l border-white/15 pl-3 xl:hidden">
+                      <div className={`ml-3 mt-1 flex flex-col gap-0.5 border-l pl-3 xl:hidden ${darkBackdrop ? "border-black/10" : "border-white/15"}`}>
                         {item.items.map((sub) => (
                           <a
                             key={sub.label}
@@ -273,10 +281,10 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
                                 goTo(sub.href);
                               }
                             }}
-                            className="flex flex-col rounded-[14px] px-3 py-2 transition-colors duration-150 hover:bg-white/[0.08]"
+                            className={`flex flex-col rounded-[14px] px-3 py-2 transition-colors duration-150 ${darkBackdrop ? "hover:bg-black/[0.05]" : "hover:bg-white/[0.08]"}`}
                           >
-                            <span className="font-['Satoshi'] text-[15px] font-medium leading-[1.3] text-white">{sub.label}</span>
-                            <span className="font-['Satoshi'] text-[11.5px] leading-[1.3] text-white/50">{sub.description}</span>
+                            <span className={`font-['Satoshi'] text-[14px] font-medium leading-[1.3] ${darkBackdrop ? "text-[#141414]" : "text-white"}`}>{sub.label}</span>
+                            <span className={`font-['Satoshi'] text-[11px] leading-[1.3] ${darkBackdrop ? "text-black/55" : "text-white/60"}`}>{sub.description}</span>
                           </a>
                         ))}
                       </div>
@@ -286,7 +294,7 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
               })}
             </nav>
 
-            <div className="my-7 h-px w-full bg-white/15 sm:my-9" />
+            <div className={`my-4 h-px w-full sm:my-5 ${darkBackdrop ? "bg-black/10" : "bg-white/15"}`} />
 
             <a
               href="#contact"
@@ -295,7 +303,7 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
                 e.preventDefault();
                 goTo("#contact");
               }}
-              className="flex h-[52px] w-[202px] max-w-full items-center justify-center gap-[7px] rounded-[57px] font-['Satoshi'] text-[18px] font-bold text-white shadow-[0_4px_16.3px_11px_rgba(0,0,0,0.12)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] sm:-ml-4 sm:h-[59px] sm:text-[20px]"
+              className="flex h-[42px] w-[172px] max-w-full items-center justify-center gap-[6px] rounded-[57px] font-['Satoshi'] text-[14px] font-bold text-white shadow-[0_4px_16.3px_11px_rgba(0,0,0,0.12)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] sm:h-[46px] sm:w-[184px] sm:text-[15px]"
               style={{
                 backgroundImage:
                   "linear-gradient(167.63deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
@@ -314,7 +322,7 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
                 <div
                   key={item.label}
                   aria-hidden={!active}
-                  className={`absolute left-full top-0 ml-2 hidden w-[min(330px,calc(100vw-28px))] origin-left rounded-[30px] border border-white/12 bg-black/70 p-2 text-white shadow-[0_30px_90px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-[40px] backdrop-saturate-[1.5] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:absolute before:inset-y-0 before:-left-2 before:w-2 before:content-[''] xl:block ${
+                  className={`absolute left-full top-0 ml-2 hidden w-[min(300px,calc(100vw-28px))] origin-left rounded-[24px] border p-1.5 backdrop-blur-[40px] backdrop-saturate-[1.5] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:absolute before:inset-y-0 before:-left-2 before:w-2 before:content-[''] xl:block ${panelTheme} ${
                     active ? "pointer-events-auto translate-x-0 scale-100 opacity-100" : "pointer-events-none -translate-x-1 scale-[0.97] opacity-0"
                   }`}
                 >
@@ -332,12 +340,12 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
                           goTo(sub.href);
                         }
                       }}
-                      className="group flex flex-col rounded-[20px] px-3.5 py-2.5 transition-colors duration-150 hover:bg-white/[0.08]"
+                      className={`group flex flex-col rounded-[16px] px-3 py-2 transition-colors duration-150 ${darkBackdrop ? "hover:bg-black/[0.05]" : "hover:bg-white/[0.08]"}`}
                     >
-                      <span className="font-['Satoshi'] text-[16px] font-semibold leading-[1.3] text-white transition-colors duration-150 group-hover:text-[#9a93ff]">
+                      <span className={`font-['Satoshi'] text-[14px] font-semibold leading-[1.3] transition-colors duration-150 ${darkBackdrop ? "text-[#141414] group-hover:text-[#665FEA]" : "text-white group-hover:text-[#9a93ff]"}`}>
                         {sub.label}
                       </span>
-                      <span className="font-['Satoshi'] text-[12px] leading-[1.35] text-white/60">
+                      <span className={`font-['Satoshi'] text-[11px] leading-[1.35] ${darkBackdrop ? "text-black/55" : "text-white/60"}`}>
                         {sub.description}
                       </span>
                     </a>
@@ -393,7 +401,7 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
           <button
             type="button"
             onClick={() => (menuOpen ? closeMenu() : openMenu())}
-            className={`flex items-center gap-2.5 transition-[transform,translate,scale,rotate,color] duration-200 active:scale-95 cursor-pointer ${
+            className={`flex items-center gap-2.5 rounded-full transition-[transform,translate,scale,rotate,color] duration-200 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#665FEA]/70 ${
               darkBackdrop ? "text-black hover:text-black/70" : "text-white hover:text-white/80"
             }`}
           >

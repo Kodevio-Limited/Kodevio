@@ -134,8 +134,10 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
     const el = blockRef.current;
     if (!el) return;
     const apply = () => {
-      const scale = Math.min(1, (window.innerWidth - 16) / 2052, (window.innerHeight - 24) / 1091);
-      el.style.setProperty("zoom", String(Math.max(0.5, scale * 0.8)));
+      // Rows are full-bleed: fit the canvas to the viewport width exactly so
+      // the wave strips run edge to edge. The copy block is scaled separately.
+      const scale = Math.min(1, window.innerWidth / 2052, (window.innerHeight - 24) / 1091);
+      el.style.setProperty("zoom", String(Math.max(0.5, scale)));
     };
     apply();
     window.addEventListener("resize", apply);
@@ -282,7 +284,7 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
       className={
         compact
           ? "flex w-full flex-col items-center px-5 text-center"
-          : "absolute left-[510px] top-[357px] flex w-[1055px] flex-col items-center text-center"
+          : "absolute left-[499px] top-[357px] flex w-[1055px] origin-center flex-col items-center text-center [transform:scale(0.8)]"
       }
     >
       <h2

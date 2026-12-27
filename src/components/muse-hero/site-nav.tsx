@@ -10,15 +10,12 @@ import { useEffect, useRef, useState } from "react";
  * scrolls past the hero (the parent passes `isNavVisible`).
  * ------------------------------------------------------------------------- */
 
-const BTN_GRADIENT =
-  "linear-gradient(167.63deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)";
-
 function ArrowUpRight({ className = "size-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
       <path
         d="M5.96249 17.2485L18.0378 6.75153M9.57323 6.15962L18.0378 6.75153L17.4459 15.2161"
-        stroke="white"
+        stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -48,16 +45,12 @@ function CtaButton({
   return (
     <a
       href="#contact"
-      className={`relative z-30 flex h-[59px] cursor-pointer items-center justify-center gap-[3px] rounded-[57px] px-[34px] py-4 text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-[0.98] motion-reduce:transition-none ${className}`}
-      style={{
-        backgroundImage: BTN_GRADIENT,
-        boxShadow: "0 4px 16.3px 11px rgba(0,0,0,0.12)",
-      }}
+      className={`relative z-30 flex h-[48px] cursor-pointer items-center justify-center gap-[3px] rounded-[57px] bg-white px-[22px] text-[#0c0b0f] shadow-[0_4px_16.3px_11px_rgba(0,0,0,0.12)] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] hover:bg-white/90 active:scale-[0.98] sm:h-[52px] sm:px-[26px] lg:h-[59px] lg:w-[202px] lg:px-[34px] motion-reduce:transition-none ${className}`}
     >
-      <span className="font-[Satoshi] text-[20px] font-bold leading-[1.4] whitespace-nowrap">
+      <span className="font-[Satoshi] text-[16px] font-bold leading-[1.4] whitespace-nowrap sm:text-[18px] lg:text-[20px]">
         {children}
       </span>
-      <ArrowUpRight />
+      <ArrowUpRight className="size-5 shrink-0 lg:size-6" />
     </a>
   );
 }
@@ -250,7 +243,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
 
   return (
     <header
-      className={`fixed top-[27px] left-1/2 z-40 w-[min(1159px,calc(100%-32px))] md:top-[clamp(27px,2.45vw,47px)] -translate-x-1/2 transition-[transform,translate,scale,rotate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+      className={`fixed top-[16px] left-1/2 z-40 w-[min(1159px,calc(100%-24px))] sm:top-[24px] md:top-[clamp(22px,2.08vw,40px)] -translate-x-1/2 transition-[transform,translate,scale,rotate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         isNavVisible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none -translate-y-12 opacity-0"
@@ -259,16 +252,15 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
       <nav
         ref={navRef}
         aria-label="Primary"
-        className="relative flex h-[75px] items-center justify-between overflow-visible rounded-[154px] border border-white/55 bg-[rgba(246,246,248,0.56)] pr-2 pl-[38px] shadow-[0_8px_32px_rgba(16,16,40,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-[30px] backdrop-saturate-150"
-      >
+        className="relative flex h-[62px] items-center justify-between overflow-visible rounded-[154px] border border-white/20 bg-[rgba(255,255,255,0.3)] pr-1.5 pl-5 shadow-[0_10px_40px_rgba(6,3,20,0.28),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-[28px] backdrop-saturate-[1.4] sm:h-[70px] sm:pl-7 lg:h-[75px] lg:pl-[38px]">
         <a href="#hero" aria-label="Kodevio home" className="shrink-0">
           <Image
-            src="/brand/logo_nav_dark.webp"
+            src="/hero/figma-assets/nav-logo.webp"
             alt="Kodevio"
             width={141}
             height={33}
             priority
-            className="h-[33px] w-[141px] object-contain"
+            className="h-[25px] w-auto object-contain object-left sm:h-[29px] md:h-[clamp(27px,1.72vw,33px)]"
           />
         </a>
 
@@ -285,7 +277,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                       e.preventDefault();
                       scrollToSection(link.href);
                     }}
-                    className="flex items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium group text-[#3a3a40] transition-colors duration-200 hover:text-[#665FEA]"
+                    className="flex items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium group text-[#e9e9e9] transition-colors duration-200 hover:text-white"
                   >
                     <span>{link.label}</span>
                   </a>
@@ -304,11 +296,11 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                   aria-expanded={isOpen}
                   aria-haspopup="menu"
                   onClick={() => toggleMenuPin(link.label)}
-                  className="flex cursor-pointer items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium group text-[#3a3a40] transition-colors duration-200 hover:text-[#665FEA]"
+                  className="flex cursor-pointer items-center gap-[4px] font-[Satoshi] text-[20px] leading-[1.4] font-medium group text-[#e9e9e9] transition-colors duration-200 hover:text-white"
                 >
                   <span>{link.label}</span>
                   <ChevronDown
-                    className={`h-5 w-[19px] text-[#3a3a40] transition-[color,transform] duration-200 group-hover:text-[#665FEA] ${
+                    className={`h-5 w-[19px] text-[#e9e9e9] transition-[color,transform] duration-200 group-hover:text-white ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -320,7 +312,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                     aria-label={`${link.label} submenu`}
                     className="menu-drop absolute top-full left-1/2 z-50 w-[320px] -translate-x-1/2 pt-4"
                   >
-                    <div className="rounded-[24px] border border-black/10 bg-white p-2.5 text-[#141820] shadow-[0_20px_50px_rgba(10,20,35,0.22)]">
+                    <div className="rounded-[24px] border border-white/12 bg-[#120f1d] p-2.5 text-white shadow-[0_24px_60px_rgba(3,1,12,0.6),inset_0_1px_0_rgba(255,255,255,0.12)]">
                       {link.items.map((sub) => (
                         <a
                           key={sub.label}
@@ -337,12 +329,12 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                             e.preventDefault();
                             scrollToSection(sub.href);
                           }}
-                          className="group flex flex-col gap-0.5 rounded-[16px] px-4 py-3 transition-colors duration-150 hover:bg-[#5851ea]/10"
+                          className="group flex flex-col gap-0.5 rounded-[16px] px-4 py-3 transition-colors duration-150 hover:bg-white/[0.08]"
                         >
-                          <span className="font-[Satoshi] text-[16px] font-semibold leading-snug text-[#141820] group-hover:text-[#665FEA]">
+                          <span className="font-[Satoshi] text-[16px] font-semibold leading-snug text-white group-hover:text-[#b2adff]">
                             {sub.label}
                           </span>
-                          <span className="font-[Satoshi] text-[13px] leading-snug text-[#545d6b]">
+                          <span className="font-[Satoshi] text-[13px] leading-snug text-white/55">
                             {sub.description}
                           </span>
                         </a>
@@ -356,21 +348,20 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
         </ul>
 
         <div className="flex items-center gap-2">
-          <CtaButton className="hidden !h-[59px] !w-[202px] !px-[34px] sm:flex">Get Started</CtaButton>
+          <CtaButton className="hidden sm:flex">Get Started</CtaButton>
           {/* Mobile menu toggle */}
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="flex size-[59px] items-center justify-center rounded-full text-[#686868] transition-colors duration-200 hover:bg-black/5 lg:hidden"
-            style={{ backgroundImage: BTN_GRADIENT }}
+            className="flex size-[46px] items-center justify-center rounded-full bg-white text-[#0c0b0f] shadow-[0_4px_16.3px_11px_rgba(0,0,0,0.12)] transition-transform duration-200 active:scale-95 sm:size-[52px] lg:hidden"
           >
             <svg
               viewBox="0 0 24 24"
               className="size-6"
               fill="none"
-              stroke="white"
+              stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
               aria-hidden="true"
@@ -386,7 +377,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
 
         {/* Mobile dropdown */}
         {menuOpen && (
-          <ul className="menu-drop absolute top-[83px] right-0 left-0 flex flex-col gap-1 rounded-[24px] border border-white/15 bg-[#0d1520] p-3 text-white shadow-2xl lg:hidden">
+          <ul className="menu-drop absolute top-[70px] right-0 left-0 flex flex-col gap-1 rounded-[24px] border border-white/12 bg-[#120f1d] p-3 text-white shadow-[0_24px_60px_rgba(3,1,12,0.6)] sm:top-[78px] lg:hidden">
             {NAV_LINKS.map((link) => {
               const isExpanded = mobileAccordion === link.label;
               if (!link.items) {

@@ -519,35 +519,29 @@ body {
   will-change: transform, opacity;
 }
 
-.pricing-row {
-  perspective: 1200px;
-}
-
 .pricing-photo {
   backface-visibility: hidden;
-  transform-style: preserve-3d;
-  scale: 1;
-  rotate: y 0deg;
   border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
     0 10px 26px rgba(18, 20, 38, 0.14),
     0 2px 6px rgba(18, 20, 38, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
   transition:
-    scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    rotate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pricing-photo img {
   filter: saturate(1.14) contrast(1.12);
-  transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Hover only zooms the picture inside its card — the card itself stays on the
+   wave (no translate/rotate/scale), so the pointer never loses it. */
 .pricing-photo:hover {
-  scale: 1.07;
-  rotate: y 9deg;
-  z-index: 40;
+  border-color: rgba(255, 255, 255, 0.85);
   box-shadow:
     0 26px 52px rgba(18, 20, 38, 0.26),
     0 6px 14px rgba(18, 20, 38, 0.12),
@@ -555,6 +549,7 @@ body {
 }
 
 .pricing-photo:hover img {
+  scale: 1.08;
   filter: saturate(1.24) contrast(1.2);
 }
 
@@ -563,9 +558,8 @@ body {
   .pricing-photo img {
     transition: none;
   }
-  .pricing-photo:hover {
+  .pricing-photo:hover img {
     scale: 1;
-    rotate: y 0deg;
   }
 }
 
@@ -694,5 +688,230 @@ body {
 @media (min-width: 1200px) {
   .compact-80 {
     zoom: 0.8;
+  }
+}
+
+/* ============================================================
+   Hero cosmic redesign — Figma 1493:199 + Hostinger snowfall
+   ============================================================ */
+.hero-cosmic {
+  --hero-mx: 0;
+  --hero-my: 0;
+}
+
+.hero-logos {
+  perspective: 1400px;
+}
+
+.hero-logos-stage {
+  transform: translate3d(calc(var(--hero-mx, 0) * 12px), calc(var(--hero-my, 0) * 9px), 0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.hero-logo {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(var(--logo-rot, 0deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 22px rgba(124, 77, 255, 0.12));
+  animation: hero-logo-float var(--logo-duration, 9s) ease-in-out var(--logo-delay, 0s) infinite;
+}
+
+@keyframes hero-logo-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--logo-rot, 0deg)) rotateX(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translate3d(var(--logo-drift, 6px), -12px, 18px) rotate(calc(var(--logo-rot, 0deg) + 3deg))
+      rotateX(7deg) rotateY(-8deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--logo-drift, 6px) * -0.65), -24px, 30px)
+      rotate(calc(var(--logo-rot, 0deg) - 2.5deg)) rotateX(-4deg) rotateY(9deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--logo-drift, 6px) * -1), -10px, 14px)
+      rotate(calc(var(--logo-rot, 0deg) + 2deg)) rotateX(5deg) rotateY(5deg);
+  }
+}
+
+@keyframes hero-rays-breathe {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.025);
+  }
+}
+
+.hero-rays {
+  animation: hero-rays-breathe 13s ease-in-out infinite;
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+}
+
+/* Snowfall — ported from Hostinger's HwIdleSnow flake system. */
+.hero-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout style paint;
+  --snow-fall-distance: calc(100svh + 48px);
+}
+
+.hero-snow__flake {
+  position: absolute;
+  top: -24px;
+  left: var(--flake-x);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  opacity: var(--flake-alpha, 0.8);
+  background: radial-gradient(
+    closest-side,
+    #ffffff 55%,
+    rgba(255, 255, 255, 0.5) 75%,
+    rgba(15, 14, 19, 0.18) 88%,
+    transparent
+  );
+  animation:
+    hero-snow-fall var(--flake-fall) linear calc(var(--snow-appear) + var(--flake-fall-delay)) infinite,
+    hero-snow-sway var(--flake-sway-time) ease-in-out calc(var(--snow-appear) + var(--flake-sway-delay))
+      infinite alternate;
+  will-change: translate, transform;
+}
+
+.hero-snow__flake--crystal {
+  border-radius: 0;
+  background: var(--snow-crystal, none) center / 100% 100% no-repeat;
+  animation-name: hero-snow-fall, hero-snow-spin;
+  animation-duration: var(--flake-fall), var(--flake-spin);
+  animation-timing-function: linear, linear;
+  animation-delay: calc(var(--snow-appear) + var(--flake-fall-delay)),
+    calc(var(--snow-appear) + var(--flake-fall-delay));
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, var(--flake-spin-direction, normal);
+}
+
+.hero-snow__flake--wave-0 {
+  --snow-appear: 0s;
+}
+
+.hero-snow__flake--wave-1 {
+  --snow-appear: 1.6s;
+}
+
+.hero-snow__flake--wave-2 {
+  --snow-appear: 3.2s;
+}
+
+@keyframes hero-snow-fall {
+  to {
+    translate: var(--flake-drift) var(--snow-fall-distance);
+  }
+}
+
+@keyframes hero-snow-sway {
+  0% {
+    transform: translateX(calc(-1 * var(--flake-sway)));
+  }
+  to {
+    transform: translateX(var(--flake-sway));
+  }
+}
+
+@keyframes hero-snow-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.hero-paused .hero-snow__flake,
+.hero-paused .hero-logo,
+.hero-paused .hero-rays {
+  animation-play-state: paused;
+}
+
+/* Three hero video containers */
+.hero-video-row {
+  width: min(1240px, calc(100vw - 32px), 103.33vh);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.hero-video-card {
+  height: 146px;
+}
+
+.hero-video-card--center {
+  grid-column: 1 / -1;
+  order: -1;
+  height: 196px;
+}
+
+.hero-video-card[data-active="true"] {
+  transform: scale(1.025);
+}
+
+@media (min-width: 640px) {
+  .hero-video-card {
+    height: 190px;
+  }
+  .hero-video-card--center {
+    height: 250px;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-video-row {
+    display: flex;
+    aspect-ratio: 1240 / 371;
+    gap: clamp(12px, 1.667vw, 32px);
+  }
+  .hero-video-card {
+    flex: 1 1 0%;
+    height: 100%;
+    flex-grow: var(--card-grow, 1);
+    transform: none;
+    transition-property: flex-grow, transform, border-color, box-shadow;
+  }
+  .hero-video-card--center {
+    order: 0;
+  }
+  .hero-video-card[data-active="true"] {
+    transform: translateY(-8px) scale(1.012);
+  }
+  .hero-video-card[data-active="false"] {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-snow {
+    display: none;
+  }
+  .hero-logo,
+  .hero-rays {
+    animation: none;
+  }
+  .hero-logos-stage {
+    transition: none;
+  }
+  .hero-video-card,
+  .hero-video-card[data-active="true"] {
+    transition: none;
+    transform: none;
   }
 }
