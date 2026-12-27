@@ -111,15 +111,17 @@ export default function Home() {
         <SmoothScroll />
         {/* Masked line-slide reveal for section headings / body copy */}
         <TextReveal enabled={true} />
-        {/* Section 1: Hero Section — pinned while the video strip rises into view */}
-        <div className="relative z-0 h-[150svh]">
-          <div className="sticky top-0 z-0">
-            <HeroSection
-              isNavVisible={!scrolledPastHero}
-              paused={heroCovered}
-            />
-          </div>
+        {/* Section 1: Hero Section — stays pinned while the copy rises and the
+            video strip reveals; the next section then slides over it. */}
+        <div className="sticky top-0 z-0">
+          <HeroSection
+            isNavVisible={!scrolledPastHero}
+            paused={heroCovered}
+          />
         </div>
+        {/* Scroll runway: holds the pinned hero for 50svh after the reveal so
+            the next section slides up over it instead of scrolling in flow. */}
+        <div aria-hidden="true" className="pointer-events-none h-[50svh] w-full" />
 
         {/* Transition band + Company Logos — slide up over the sticky hero */}
         {/* All content after the hero sits on an opaque layer so the sticky hero

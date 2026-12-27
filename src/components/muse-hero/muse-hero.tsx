@@ -7,10 +7,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroVideos from "./hero-videos";
 import SiteNav from "./site-nav";
 import Snowfall from "./snowfall";
+import SplitButton from "./split-button";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const TITLE_CHAR_TOTAL = "WeBuildSoftwareThatMovesBusinessesForward".length;
 
 const AVATARS = [
   { src: "/hero/avatar-2.png", alt: "Kodevio customer" },
@@ -44,7 +43,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Figma",
     src: "/hero/figma-assets/logo-figma.webp",
     left: 143,
-    top: 239,
+    top: 142,
     width: 231.341,
     height: 243.205,
     rotate: -33.58,
@@ -59,7 +58,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "WordPress",
     src: "/hero/figma-assets/logo-wordpress.webp",
     left: 309,
-    top: 424,
+    top: 327,
     width: 217.022,
     height: 221.979,
     rotate: 14,
@@ -74,7 +73,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "ChatGPT",
     src: "/hero/figma-assets/logo-chatgpt.webp",
     left: 106,
-    top: 615,
+    top: 518,
     width: 175.815,
     height: 170.205,
     rotate: 13,
@@ -89,7 +88,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
     left: 1634.09,
-    top: 624.7,
+    top: 527.7,
     width: 209.623,
     height: 203.739,
     rotate: 6,
@@ -104,7 +103,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Code",
     src: "/hero/figma-assets/logo-code.webp",
     left: 1531,
-    top: 227,
+    top: 130,
     width: 256.39,
     height: 239.399,
     rotate: 20.24,
@@ -119,7 +118,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Adobe Premiere",
     src: "/hero/figma-assets/logo-pr.webp",
     left: 1412,
-    top: 483,
+    top: 386,
     width: 238.381,
     height: 233.176,
     rotate: -14.89,
@@ -132,20 +131,6 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   },
 ];
 
-function ArrowRight({ className = "size-6" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M4 12h16M14 6l6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function Star({ className = "size-[18px] sm:size-[24px]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={`shrink-0 ${className}`}>
@@ -154,24 +139,6 @@ function Star({ className = "size-[18px] sm:size-[24px]" }: { className?: string
         fill="#FFE23F"
       />
     </svg>
-  );
-}
-
-function CharMask({
-  char,
-  delay,
-  className,
-}: {
-  char: string;
-  delay: number;
-  className: string;
-}) {
-  return (
-    <span className="inline-block overflow-hidden pb-[0.18em] -mb-[0.18em] align-bottom">
-      <span className={className} style={{ "--muse-d": `${delay}s` } as CSSProperties}>
-        {char}
-      </span>
-    </span>
   );
 }
 
@@ -194,7 +161,7 @@ export default function MuseHero({
     if (!section) return;
 
     const copy = section.querySelector<HTMLElement>("[data-muse-copy]");
-    const cards = section.querySelector<HTMLElement>(".hero-video-row");
+    const cards = section.querySelector<HTMLElement>(".hero-video-reveal");
     const background = section.querySelector<HTMLElement>("[data-muse-bg]");
     if (!copy || !cards || !background) return;
 
@@ -261,7 +228,6 @@ export default function MuseHero({
     else target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  let titleCharIndex = 0;
 
   return (
     <>
@@ -308,9 +274,9 @@ export default function MuseHero({
                 style={
                   {
                     left: `${(logo.left / 1920) * 100}%`,
-                    top: `${(logo.top / 1200) * 100}%`,
+                    top: `${(logo.top / 1206) * 100}%`,
                     width: `${(logo.width / 1920) * 100}%`,
-                    height: `${(logo.height / 1200) * 100}%`,
+                    height: `${(logo.height / 1206) * 100}%`,
                     "--logo-rot": `${logo.rotate}deg`,
                     "--logo-duration": `${logo.duration}s`,
                     "--logo-delay": `${logo.delay}s`,
@@ -370,53 +336,43 @@ export default function MuseHero({
         <div className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col">
           <div
             data-muse-copy
-            className="flex flex-col items-center px-5 pt-[clamp(96px,16vh,140px)] text-center sm:px-8 md:pt-[clamp(120px,17.9vh,215px)]"
+            className="flex flex-col items-center px-5 pt-[clamp(92px,14vh,130px)] text-center sm:px-8 md:pt-[clamp(100px,15.1vh,182px)]"
           >
             <h1
               data-muse-title
-              className="muse-display pointer-events-auto mx-auto max-w-[851px] text-[32px] leading-[1.24] font-medium tracking-[-0.02em] text-white [text-shadow:0_2px_24px_rgba(8,5,18,0.35)] sm:text-[42px] sm:leading-[1.3] md:text-[clamp(34px,3.125vw,60px)] md:leading-[1.39]"
+              className="muse-display muse-rise pointer-events-auto mx-auto max-w-[900px] text-balance text-[30px] leading-[1.22] font-medium tracking-[-0.02em] text-white [text-shadow:0_2px_24px_rgba(8,5,18,0.35)] sm:text-[42px] sm:leading-[1.3] md:text-[clamp(34px,3.125vw,60px)] md:leading-[1.39]"
+              style={{ animationDelay: "0.1s" }}
             >
-              {[
-                [
-                  { words: ["We", "Build", "Software"], responsive: false },
-                  { words: ["That", "Moves"], responsive: true },
-                ],
-                [{ words: ["Businesses", "Forward"], responsive: false }],
-              ].map((line, lineIndex) => (
-                <span key={lineIndex} className="block">
-                  {line.map((segment) => (
-                    <span
-                      key={segment.words.join("-")}
-                      className={segment.responsive ? "block sm:inline" : undefined}
-                    >
-                      {segment.words.map((word, wordIndex) => (
-                        <span key={word}>
-                          {wordIndex > 0 || (segment.responsive && lineIndex === 0) ? " " : ""}
-                          <span data-muse-word className="inline-block whitespace-nowrap">
-                            {Array.from(word).map((char, charIndex) => {
-                              const delay = 0.08 + (titleCharIndex / TITLE_CHAR_TOTAL) * 0.52;
-                              titleCharIndex += 1;
-                              return (
-                                <CharMask
-                                  key={charIndex}
-                                  char={char}
-                                  delay={delay}
-                                  className="muse-char"
-                                />
-                              );
-                            })}
-                          </span>
-                        </span>
-                      ))}
-                    </span>
-                  ))}
-                </span>
-              ))}
+              Vision in Every Line, Shaping <br className="hidden sm:block" />
+              Ideas into Scalable Solutions
             </h1>
 
-            <div className="muse-rise pointer-events-auto mt-[clamp(24px,2.84vh,34px)] flex flex-col items-center">
+            <p
+              className="muse-display muse-rise mt-[clamp(12px,2.08vh,25px)] max-w-[723px] text-balance text-center text-[15px] leading-[1.4] font-normal text-white [text-shadow:0_1px_16px_rgba(8,5,18,0.35)] sm:text-[19px] md:text-[clamp(20px,1.46vw,28px)]"
+              style={{ animationDelay: "0.2s" }}
+            >
+              <span className="block">&lt; Empowering startups &amp; enterprises with next-gen web,</span>
+              <span className="block">mobile &amp; AI solutions /&gt;</span>
+            </p>
+
+            <div
+              className="muse-rise pointer-events-auto mt-[clamp(20px,3.58vh,43px)] flex justify-center"
+              style={{ animationDelay: "0.3s" }}
+            >
+              <SplitButton onClick={scrollToContact}>Contact Us</SplitButton>
+            </div>
+          </div>
+
+          {/* Four video containers + trust row — rise + play on scroll */}
+          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(14px,2.78vh,34px)]">
+            <div
+              data-hero-reveal
+              className="hero-video-reveal flex w-full flex-col items-center"
+            >
+              <HeroVideos paused={paused} playAll={videosRevealed} />
+
               <div
-                className="flex items-center justify-center gap-[12px] sm:gap-[17px]"
+                className="mt-[clamp(14px,2.6vh,32px)] flex flex-wrap items-center justify-center gap-x-[9px] gap-y-2 sm:gap-x-[15px] lg:gap-x-[19px]"
                 aria-label="Trusted by 200+ teams"
               >
                 <div className="flex items-center" aria-label="Customer avatars">
@@ -426,57 +382,37 @@ export default function MuseHero({
                       key={avatar.src}
                       src={avatar.src}
                       alt={avatar.alt}
-                      width={52}
-                      height={52}
-                      className={`size-[44px] rounded-full object-cover ring-2 ring-[#0c0b0f]/50 sm:size-[52px] ${
-                        index > 0 ? "-ml-[10px] sm:-ml-[12.4px]" : ""
+                      width={45}
+                      height={45}
+                      className={`size-[32px] rounded-full object-cover sm:size-[38px] lg:size-[44.512px] ${
+                        index > 0 ? "-ml-[8px] sm:-ml-[9.5px] lg:-ml-[10.68px]" : ""
                       }`}
                     />
                   ))}
                   <span
-                    className="-ml-[10px] flex size-[44px] items-center justify-center rounded-full bg-[#efeef3] font-[Inter,sans-serif] text-[13px] text-[#757575] ring-2 ring-[#0c0b0f]/50 sm:-ml-[12.4px] sm:size-[52px] sm:text-[18px]"
+                    className="-ml-[8px] flex size-[32px] items-center justify-center rounded-full bg-[#efeef3] font-[Inter,sans-serif] text-[11px] text-[#757575] sm:-ml-[9.5px] sm:size-[38px] sm:text-[13px] lg:-ml-[10.68px] lg:size-[44.512px] lg:text-[17px]"
                     aria-label="4 more customers"
                   >
                     +4
                   </span>
                 </div>
-                <div className="flex flex-col items-start gap-[6px] sm:gap-[11px]">
-                  <div className="flex items-center gap-[5px] sm:gap-[8px]" aria-label="5 out of 5 stars">
-                    <Star />
-                    <Star />
-                    <Star />
-                    <Star />
-                    <Star />
+                <div className="flex items-center gap-[8px] sm:gap-[12px] lg:gap-[17px]">
+                  <div
+                    className="flex items-center gap-[4px] sm:gap-[6px] lg:gap-[8px]"
+                    aria-label="5 out of 5 stars"
+                  >
+                    <Star className="size-[15px] sm:size-[20px] lg:size-[24px]" />
+                    <Star className="size-[15px] sm:size-[20px] lg:size-[24px]" />
+                    <Star className="size-[15px] sm:size-[20px] lg:size-[24px]" />
+                    <Star className="size-[15px] sm:size-[20px] lg:size-[24px]" />
+                    <Star className="size-[15px] sm:size-[20px] lg:size-[24px]" />
                   </div>
-                  <p className="muse-display text-[13px] leading-[1.4] font-medium whitespace-nowrap text-white sm:text-[16px]">
+                  <p className="muse-display text-[11.5px] leading-[1.4] font-medium whitespace-nowrap text-white sm:text-[13px] lg:text-[16px]">
                     Trusted by 200+ Teams
                   </p>
                 </div>
               </div>
-
-              <a
-                href="#contact"
-                data-muse-cta
-                onClick={scrollToContact}
-                className="group mt-[clamp(22px,2.84vh,34px)] inline-flex h-[48px] items-center justify-center gap-[7px] rounded-[57px] px-[26px] text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.04] active:scale-[0.98] sm:h-[54px] sm:px-[30px] md:h-[clamp(50px,4.92vh,59px)] md:px-[34px]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(167.69deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)",
-                  boxShadow:
-                    "0 4px 16.3px 11px rgba(0,0,0,0.12), 0 10px 34px rgba(104,97,238,0.35)",
-                }}
-              >
-                <span className="muse-display text-[16px] leading-[1.4] font-bold whitespace-nowrap sm:text-[18px] md:text-[20px]">
-                  Contact Us
-                </span>
-                <ArrowRight className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 sm:size-6" />
-              </a>
             </div>
-          </div>
-
-          {/* Three video containers — expand + play on hover */}
-          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-8 pb-4 sm:px-6 md:pb-[clamp(16px,2.67vh,32px)] md:pt-12">
-            <HeroVideos paused={paused} playAll={videosRevealed} />
           </div>
         </div>
       </section>

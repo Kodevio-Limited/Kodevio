@@ -10,18 +10,18 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const VIDEOS = [
   {
-    id: "platforms",
-    label: "Web Platforms",
-    meta: "Dashboards and products",
-    src: "/hero/videos/hero-video-2.mp4",
-    poster: "/hero/videos/hero-video-2.webp",
-  },
-  {
     id: "design",
     label: "Product Design",
     meta: "Interfaces in motion",
     src: "/hero/videos/hero-video-1.mp4",
     poster: "/hero/videos/hero-video-1.webp",
+  },
+  {
+    id: "platforms",
+    label: "Web Platforms",
+    meta: "Dashboards and products",
+    src: "/hero/videos/hero-video-2.mp4",
+    poster: "/hero/videos/hero-video-2.webp",
   },
   {
     id: "ai",
@@ -39,10 +39,10 @@ const VIDEOS = [
   },
 ] as const;
 
-/* Four-card Hostinger-style strip: the first card sits in the wide 2.5 slot
-   by default; hovering/tapping any card promotes it to that wide slot while
-   the other three shrink to the narrow 1 slots. */
-const BASE_GROW = [2.5, 1, 1, 1];
+/* Four-card strip from Figma 1510:114908: the second card occupies the wide
+   2.5 slot by default; hovering/tapping any card promotes it to that wide
+   slot while the other three shrink to the narrow 1 slots. */
+const BASE_GROW = [1, 2.5, 1, 1];
 const ACTIVE_GROW: Record<number, number[]> = {
   0: [2.5, 1, 1, 1],
   1: [1, 2.5, 1, 1],
