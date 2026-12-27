@@ -25,31 +25,23 @@ const AVATARS = [
 type FloatingLogo = {
   name: string;
   src: string;
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  rotate: number;
-  innerWidth: number;
-  innerHeight: number;
-  fit: "cover" | "bottom" | "crop";
+  centerX: number;
+  centerY: number;
+  size: number;
   duration: number;
   delay: number;
   drift: number;
 };
 
+/* Glassy 3D brand marks from Assets/Ceo Taking — centres and sizes in the
+   1920×1206 Figma hero coordinate space. */
 const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Figma",
     src: "/hero/figma-assets/logo-figma.webp",
-    left: 143,
-    top: 142,
-    width: 231.341,
-    height: 243.205,
-    rotate: -33.58,
-    innerWidth: 149.986,
-    innerHeight: 192.348,
-    fit: "crop",
+    centerX: 248,
+    centerY: 264,
+    size: 176,
     duration: 8.6,
     delay: -1.4,
     drift: 8,
@@ -57,14 +49,9 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "WordPress",
     src: "/hero/figma-assets/logo-wordpress.webp",
-    left: 309,
-    top: 327,
-    width: 217.022,
-    height: 221.979,
-    rotate: 14,
-    innerWidth: 177.671,
-    innerHeight: 184.477,
-    fit: "cover",
+    centerX: 417,
+    centerY: 440,
+    size: 136,
     duration: 9.8,
     delay: -3.1,
     drift: -7,
@@ -72,14 +59,9 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "ChatGPT",
     src: "/hero/figma-assets/logo-chatgpt.webp",
-    left: 106,
-    top: 518,
-    width: 175.815,
-    height: 170.205,
-    rotate: 13,
-    innerWidth: 148,
-    innerHeight: 140.514,
-    fit: "bottom",
+    centerX: 190,
+    centerY: 602,
+    size: 158,
     duration: 7.8,
     delay: -4.6,
     drift: 9,
@@ -87,14 +69,9 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
-    left: 1634.09,
-    top: 527.7,
-    width: 209.623,
-    height: 203.739,
-    rotate: 6,
-    innerWidth: 191.36,
-    innerHeight: 184.749,
-    fit: "cover",
+    centerX: 1738,
+    centerY: 623,
+    size: 168,
     duration: 8.9,
     delay: -2.3,
     drift: 7,
@@ -102,14 +79,9 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Code",
     src: "/hero/figma-assets/logo-code.webp",
-    left: 1531,
-    top: 130,
-    width: 256.39,
-    height: 239.399,
-    rotate: 20.24,
-    innerWidth: 207.376,
-    innerHeight: 178.69,
-    fit: "cover",
+    centerX: 1622,
+    centerY: 244,
+    size: 196,
     duration: 10.4,
     delay: -5.4,
     drift: -8,
@@ -117,14 +89,9 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Adobe Premiere",
     src: "/hero/figma-assets/logo-pr.webp",
-    left: 1412,
-    top: 386,
-    width: 238.381,
-    height: 233.176,
-    rotate: -14.89,
-    innerWidth: 196.399,
-    innerHeight: 189.061,
-    fit: "cover",
+    centerX: 1515,
+    centerY: 498,
+    size: 206,
     duration: 9.2,
     delay: -0.8,
     drift: 6,
@@ -270,61 +237,25 @@ export default function MuseHero({
             {FLOATING_LOGOS.map((logo) => (
               <div
                 key={logo.name}
-                className="hero-logo"
+                className="hero-logo aspect-square"
                 style={
                   {
-                    left: `${(logo.left / 1920) * 100}%`,
-                    top: `${(logo.top / 1206) * 100}%`,
-                    width: `${(logo.width / 1920) * 100}%`,
-                    height: `${(logo.height / 1206) * 100}%`,
-                    "--logo-rot": `${logo.rotate}deg`,
+                    left: `${((logo.centerX - logo.size / 2) / 1920) * 100}%`,
+                    top: `${((logo.centerY - logo.size / 2) / 1206) * 100}%`,
+                    width: `${(logo.size / 1920) * 100}%`,
                     "--logo-duration": `${logo.duration}s`,
                     "--logo-delay": `${logo.delay}s`,
                     "--logo-drift": `${logo.drift}px`,
                   } as CSSProperties
                 }
               >
-                {logo.fit === "crop" ? (
-                  <div
-                    className="hero-logo__art relative overflow-hidden"
-                    style={{
-                      width: `${(logo.innerWidth / logo.width) * 100}%`,
-                      height: `${(logo.innerHeight / logo.height) * 100}%`,
-                    }}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={logo.src}
-                      alt=""
-                      draggable={false}
-                      className="absolute max-w-none"
-                      style={{
-                        width: "187.85%",
-                        height: "158.33%",
-                        left: "-41.25%",
-                        top: "-25.6%",
-                      }}
-                    />
-                  </div>
-                ) : (
-                  <div
-                    className="hero-logo__art relative"
-                    style={{
-                      width: `${(logo.innerWidth / logo.width) * 100}%`,
-                      height: `${(logo.innerHeight / logo.height) * 100}%`,
-                    }}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={logo.src}
-                      alt=""
-                      draggable={false}
-                      className={`absolute inset-0 h-full w-full object-cover ${
-                        logo.fit === "bottom" ? "object-bottom" : ""
-                      }`}
-                    />
-                  </div>
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={logo.src}
+                  alt=""
+                  draggable={false}
+                  className="hero-logo__art h-full w-full object-contain"
+                />
               </div>
             ))}
           </div>

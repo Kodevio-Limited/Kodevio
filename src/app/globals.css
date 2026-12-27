@@ -711,11 +711,12 @@ body {
   transform: rotate(var(--logo-rot, 0deg));
   transform-style: preserve-3d;
   will-change: transform;
-  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 22px rgba(124, 77, 255, 0.12));
+  filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.48));
   animation: hero-logo-float var(--logo-duration, 9s) ease-in-out var(--logo-delay, 0s) infinite;
 }
 
 .hero-logo__art {
+  filter: brightness(1.06) contrast(1.05) saturate(1.08) drop-shadow(0 0 18px rgba(167, 139, 250, 0.2));
   transition:
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -728,7 +729,7 @@ body {
 
 .hero-logo:hover .hero-logo__art {
   transform: scale(1.09) rotate(2deg);
-  filter: drop-shadow(0 0 26px rgba(196, 181, 253, 0.35));
+  filter: brightness(1.12) contrast(1.08) saturate(1.14) drop-shadow(0 0 26px rgba(196, 181, 253, 0.45));
 }
 
 @keyframes hero-logo-float {
