@@ -35,13 +35,14 @@ const VIDEOS = [
   },
 ] as const;
 
-/* Figma widths are 261 / 654 / 261 (ratio 1 : 2.5 : 1). On hover the active
-   card takes a larger share while the others give way. */
+/* Figma widths are 261 / 654 / 261 (ratio 1 : 2.5 : 1). Whichever card is
+   active expands to the wide 2.5 slot while the other two shrink to the
+   narrow 1 slots — mirroring the original centre/edge layout. */
 const BASE_GROW = [1, 2.5, 1];
 const ACTIVE_GROW: Record<number, number[]> = {
-  0: [1.55, 2.0, 1.0],
-  1: [0.85, 3.1, 0.85],
-  2: [1.0, 2.0, 1.55],
+  0: [2.5, 1, 1],
+  1: [1, 2.5, 1],
+  2: [1, 1, 2.5],
 };
 
 function PlayIcon({ playing }: { playing: boolean }) {

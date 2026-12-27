@@ -43,9 +43,9 @@ function createCrystalBackground() {
 }
 
 const WAVES = [
-  { count: 110, depthBias: 1 },
-  { count: 60, depthBias: 1.1 },
-  { count: 55, depthBias: 0.75 },
+  { count: 44, depthBias: 1 },
+  { count: 24, depthBias: 1.1 },
+  { count: 18, depthBias: 0.75 },
 ];
 
 function createFlakes(): Flake[] {
@@ -56,7 +56,7 @@ function createFlakes(): Flake[] {
   return WAVES.flatMap(({ count, depthBias }, wave) =>
     Array.from({ length: count }, () => {
       const depth = random() ** depthBias;
-      const isCrystal = depth > 0.55 && random() < 0.5;
+      const isCrystal = depth > 0.62 && random() < 0.32;
       const x = range(-2, 102);
       const size = isCrystal ? 2.2 * (4 + depth * 3.5) : 2 * (1.2 + depth * 2.8);
       const fall = 1000 / (22 + depth * 55 + range(0, 10));
@@ -74,7 +74,7 @@ function createFlakes(): Flake[] {
         style: {
           "--flake-x": `${x.toFixed(1)}%`,
           "--flake-size": `${size.toFixed(1)}px`,
-          "--flake-alpha": (0.55 + depth * 0.45).toFixed(2),
+          "--flake-alpha": (0.42 + depth * 0.42).toFixed(2),
           "--flake-fall": `${fall.toFixed(1)}s`,
           "--flake-fall-delay": `${(-fallOffset * fall).toFixed(1)}s`,
           "--flake-drift": `${drift}px`,

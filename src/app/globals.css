@@ -694,18 +694,11 @@ body {
 /* ============================================================
    Hero cosmic redesign — Figma 1493:199 + Hostinger snowfall
    ============================================================ */
-.hero-cosmic {
-  --hero-mx: 0;
-  --hero-my: 0;
-}
-
 .hero-logos {
   perspective: 1400px;
 }
 
 .hero-logos-stage {
-  transform: translate3d(calc(var(--hero-mx, 0) * 12px), calc(var(--hero-my, 0) * 9px), 0);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
 }
 
@@ -714,11 +707,28 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: auto;
   transform: rotate(var(--logo-rot, 0deg));
   transform-style: preserve-3d;
   will-change: transform;
   filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 22px rgba(124, 77, 255, 0.12));
   animation: hero-logo-float var(--logo-duration, 9s) ease-in-out var(--logo-delay, 0s) infinite;
+}
+
+.hero-logo__art {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-logo:hover {
+  animation-play-state: paused;
+}
+
+.hero-logo:hover .hero-logo__art {
+  transform: scale(1.09) rotate(2deg);
+  filter: drop-shadow(0 0 26px rgba(196, 181, 253, 0.35));
 }
 
 @keyframes hero-logo-float {
@@ -906,7 +916,7 @@ body {
   .hero-rays {
     animation: none;
   }
-  .hero-logos-stage {
+  .hero-logo__art {
     transition: none;
   }
   .hero-video-card,

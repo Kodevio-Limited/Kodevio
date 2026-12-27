@@ -245,45 +245,6 @@ export default function MuseHero({
     return () => media.revert();
   }, []);
 
-  /* Subtle pointer parallax for the floating logo layer. */
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-
-    let frame = 0;
-    let targetX = 0;
-    let targetY = 0;
-
-    const apply = () => {
-      frame = 0;
-      section.style.setProperty("--hero-mx", targetX.toFixed(3));
-      section.style.setProperty("--hero-my", targetY.toFixed(3));
-    };
-
-    const onMove = (event: PointerEvent) => {
-      const rect = section.getBoundingClientRect();
-      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-      if (!frame) frame = requestAnimationFrame(apply);
-    };
-
-    const onLeave = () => {
-      targetX = 0;
-      targetY = 0;
-      if (!frame) frame = requestAnimationFrame(apply);
-    };
-
-    section.addEventListener("pointermove", onMove);
-    section.addEventListener("pointerleave", onLeave);
-    return () => {
-      section.removeEventListener("pointermove", onMove);
-      section.removeEventListener("pointerleave", onLeave);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
   const scrollToContact = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     const target = document.getElementById("contact");
@@ -324,13 +285,6 @@ export default function MuseHero({
               className="hero-rays absolute top-0 left-0 h-[160.3%] w-full max-w-none object-cover opacity-[0.69]"
             />
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hero/figma-assets/bg-beams.webp"
-            alt=""
-            decoding="async"
-            className="absolute top-0 left-1/2 h-full w-[111.15%] max-w-none -translate-x-1/2 object-cover opacity-90"
-          />
           <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#07050d]/80 via-[#07050d]/20 to-transparent" />
         </div>
 
@@ -359,7 +313,7 @@ export default function MuseHero({
               >
                 {logo.fit === "crop" ? (
                   <div
-                    className="relative overflow-hidden"
+                    className="hero-logo__art relative overflow-hidden"
                     style={{
                       width: `${(logo.innerWidth / logo.width) * 100}%`,
                       height: `${(logo.innerHeight / logo.height) * 100}%`,
@@ -381,7 +335,7 @@ export default function MuseHero({
                   </div>
                 ) : (
                   <div
-                    className="relative"
+                    className="hero-logo__art relative"
                     style={{
                       width: `${(logo.innerWidth / logo.width) * 100}%`,
                       height: `${(logo.innerHeight / logo.height) * 100}%`,
@@ -406,11 +360,11 @@ export default function MuseHero({
         <Snowfall />
 
         {/* Hero content */}
-        <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col">
+        <div className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col">
           <div className="flex flex-col items-center px-5 pt-[clamp(104px,17.9vh,215px)] text-center sm:px-8">
             <h1
               data-muse-title
-              className="muse-display mx-auto max-w-[851px] text-[32px] leading-[1.24] font-medium tracking-[-0.02em] text-white [text-shadow:0_2px_24px_rgba(8,5,18,0.35)] sm:text-[42px] sm:leading-[1.3] md:text-[clamp(34px,3.125vw,60px)] md:leading-[1.39]"
+              className="muse-display pointer-events-auto mx-auto max-w-[851px] text-[32px] leading-[1.24] font-medium tracking-[-0.02em] text-white [text-shadow:0_2px_24px_rgba(8,5,18,0.35)] sm:text-[42px] sm:leading-[1.3] md:text-[clamp(34px,3.125vw,60px)] md:leading-[1.39]"
             >
               {[
                 [
@@ -450,7 +404,7 @@ export default function MuseHero({
               ))}
             </h1>
 
-            <div className="muse-rise mt-[clamp(24px,2.84vh,34px)] flex flex-col items-center">
+            <div className="muse-rise pointer-events-auto mt-[clamp(24px,2.84vh,34px)] flex flex-col items-center">
               <div
                 className="flex items-center justify-center gap-[12px] sm:gap-[17px]"
                 aria-label="Trusted by 200+ teams"
@@ -511,7 +465,7 @@ export default function MuseHero({
           </div>
 
           {/* Three video containers — expand + play on hover */}
-          <div className="relative z-10 mt-auto flex w-full justify-center px-4 pt-8 pb-4 sm:px-6 md:pb-[clamp(16px,2.67vh,32px)] md:pt-12">
+          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-8 pb-4 sm:px-6 md:pb-[clamp(16px,2.67vh,32px)] md:pt-12">
             <HeroVideos paused={paused} />
           </div>
         </div>
