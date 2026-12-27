@@ -10,20 +10,18 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const VIDEOS = [
   {
-    id: "design",
-    label: "Product Design",
-    meta: "Interfaces in motion",
-    src: "/hero/videos/hero-video-1.mp4",
-    poster: "/hero/videos/hero-video-1.webp",
-    position: "center",
-  },
-  {
     id: "platforms",
     label: "Web Platforms",
     meta: "Dashboards and products",
     src: "/hero/videos/hero-video-2.mp4",
     poster: "/hero/videos/hero-video-2.webp",
-    position: "center",
+  },
+  {
+    id: "design",
+    label: "Product Design",
+    meta: "Interfaces in motion",
+    src: "/hero/videos/hero-video-1.mp4",
+    poster: "/hero/videos/hero-video-1.webp",
   },
   {
     id: "ai",
@@ -31,18 +29,25 @@ const VIDEOS = [
     meta: "Agents & smart tools",
     src: "/hero/videos/hero-video-3.mp4",
     poster: "/hero/videos/hero-video-3.webp",
-    position: "center",
+  },
+  {
+    id: "brand",
+    label: "Brand & Identity",
+    meta: "Logos, systems & motion",
+    src: "/hero/videos/hero-video-4.mp4",
+    poster: "/hero/videos/hero-video-4.webp",
   },
 ] as const;
 
-/* Figma widths are 261 / 654 / 261 (ratio 1 : 2.5 : 1). Whichever card is
-   active expands to the wide 2.5 slot while the other two shrink to the
-   narrow 1 slots — mirroring the original centre/edge layout. */
-const BASE_GROW = [1, 2.5, 1];
+/* Four-card Hostinger-style strip: the first card sits in the wide 2.5 slot
+   by default; hovering/tapping any card promotes it to that wide slot while
+   the other three shrink to the narrow 1 slots. */
+const BASE_GROW = [2.5, 1, 1, 1];
 const ACTIVE_GROW: Record<number, number[]> = {
-  0: [2.5, 1, 1],
-  1: [1, 2.5, 1],
-  2: [1, 1, 2.5],
+  0: [2.5, 1, 1, 1],
+  1: [1, 2.5, 1, 1],
+  2: [1, 1, 2.5, 1],
+  3: [1, 1, 1, 2.5],
 };
 
 function PlayIcon({ playing }: { playing: boolean }) {
@@ -99,7 +104,6 @@ export default function HeroVideos({
     <div className="hero-video-row" aria-label="Kodevio showreel clips">
       {VIDEOS.map((video, index) => {
         const isActive = active === index;
-        const isCenter = index === 1;
         return (
           <button
             key={video.id}
@@ -123,8 +127,6 @@ export default function HeroVideos({
               }
             }}
             className={`hero-video-card group relative block cursor-pointer overflow-hidden rounded-[20px] border bg-[#e9e9e9] text-left outline-none transition-[transform,border-color,box-shadow,flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-[#9a96ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0b0f] motion-reduce:transition-none ${
-              isCenter ? "hero-video-card--center" : "hero-video-card--side"
-            } ${
               isActive
                 ? "z-10 border-white/45 shadow-[0_28px_70px_rgba(0,0,0,0.55),0_0_0_1px_rgba(154,150,255,0.35),0_0_60px_rgba(104,97,238,0.28)]"
                 : "border-white/15 shadow-[0_16px_40px_rgba(0,0,0,0.35)]"

@@ -186,9 +186,9 @@ export default function MuseHero({
   const [videosRevealed, setVideosRevealed] = useState(false);
 
   /* Scroll-linked reveal: over the first ~36% of a viewport of scroll the
-     copy lifts away and the taller video strip rises from below the fold,
-     pops to full size, then holds fully visible (and starts playing) before
-     the next section slides over. */
+     copy rises slightly and the taller four-card video strip rises from
+     below the fold, pops to full size, then holds fully visible (and starts
+     playing) before the next section slides over. */
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -228,8 +228,12 @@ export default function MuseHero({
     timeline
       .fromTo(
         copy,
-        { y: 0, autoAlpha: 1 },
-        { y: -70, autoAlpha: 0, ease: "power2.in", duration: 0.85 },
+        { y: 0 },
+        {
+          y: () => (window.innerWidth < 768 ? -18 : -36),
+          ease: "power2.out",
+          duration: 1,
+        },
         0,
       )
       .fromTo(
