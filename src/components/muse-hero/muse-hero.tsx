@@ -40,7 +40,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Figma",
     src: "/hero/figma-assets/logo-figma.webp",
     centerX: 112,
-    centerY: 282,
+    centerY: 350,
     size: 140,
     duration: 8.6,
     delay: -1.4,
@@ -50,7 +50,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "WordPress",
     src: "/hero/figma-assets/logo-wordpress.webp",
     centerX: 150,
-    centerY: 440,
+    centerY: 515,
     size: 118,
     duration: 9.8,
     delay: -3.1,
@@ -60,8 +60,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "ChatGPT",
     src: "/hero/figma-assets/logo-chatgpt.webp",
     centerX: 98,
-    centerY: 590,
-    size: 124,
+    centerY: 610,
+    size: 116,
     duration: 7.8,
     delay: -4.6,
     drift: 5,
@@ -70,8 +70,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
     centerX: 1070,
-    centerY: 590,
-    size: 128,
+    centerY: 615,
+    size: 120,
     duration: 8.9,
     delay: -2.3,
     drift: 4,
@@ -80,7 +80,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Code",
     src: "/hero/figma-assets/logo-code.webp",
     centerX: 1086,
-    centerY: 282,
+    centerY: 350,
     size: 158,
     duration: 10.4,
     delay: -5.4,
@@ -90,7 +90,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Adobe Premiere",
     src: "/hero/figma-assets/logo-pr.webp",
     centerX: 1092,
-    centerY: 445,
+    centerY: 492,
     size: 166,
     duration: 9.2,
     delay: -0.8,
@@ -164,7 +164,7 @@ export default function MuseHero({
         copy,
         { y: 0 },
         {
-          y: () => (window.innerWidth < 768 ? -10 : -18),
+          y: () => (window.innerWidth < 768 ? -6 : -8),
           ease: "power2.out",
           duration: 1,
         },
@@ -295,7 +295,7 @@ export default function MuseHero({
           </div>
 
           {/* Four video containers + trust row — rise + play on scroll */}
-          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(14px,2.78vh,34px)] lg:mt-0 lg:pt-[clamp(20px,2.4vh,28px)]">
+          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(14px,2.78vh,34px)] lg:mt-0 lg:pt-[clamp(8px,1.1vh,12px)]">
             <div
               data-hero-reveal
               className="hero-video-reveal flex w-full flex-col items-center"
