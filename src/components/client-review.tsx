@@ -260,7 +260,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
             </div>
 
             <div className="w-full overflow-hidden">
-              <div ref={railRef} className="review-rail flex w-max gap-4 px-5">
+              <div ref={railRef} className="review-rail flex w-max gap-4">
                 {REVIEWS.map((review, i) => (
                   <div key={review.id} className="w-[250px] shrink-0">
                     <ReviewCard

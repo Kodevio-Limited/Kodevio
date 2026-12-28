@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import HeroVideos from "./hero-videos";
 import SiteNav from "./site-nav";
-import Snowfall from "./snowfall";
 import SplitButton from "./split-button";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -260,8 +259,6 @@ export default function MuseHero({
             ))}
           </div>
         </div>
-
-        <Snowfall />
 
         {/* Hero content */}
         <div className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col lg:pt-[88px]">

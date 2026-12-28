@@ -692,7 +692,7 @@ body {
 }
 
 /* ============================================================
-   Hero cosmic redesign — Figma 1493:199 + Hostinger snowfall
+   Hero cosmic redesign — Figma 1493:199
    ============================================================ */
 .hero-logos {
   perspective: 1400px;
@@ -774,85 +774,6 @@ body {
   will-change: transform, opacity;
 }
 
-/* Snowfall — ported from Hostinger's HwIdleSnow flake system. */
-.hero-snow {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  overflow: hidden;
-  pointer-events: none;
-  contain: layout style paint;
-  --snow-fall-distance: calc(100svh + 48px);
-}
-
-.hero-snow__flake {
-  position: absolute;
-  top: -24px;
-  left: var(--flake-x);
-  width: var(--flake-size);
-  height: var(--flake-size);
-  border-radius: 50%;
-  opacity: var(--flake-alpha, 0.8);
-  background: radial-gradient(
-    closest-side,
-    #ffffff 55%,
-    rgba(255, 255, 255, 0.5) 75%,
-    rgba(15, 14, 19, 0.18) 88%,
-    transparent
-  );
-  animation:
-    hero-snow-fall var(--flake-fall) linear calc(var(--snow-appear) + var(--flake-fall-delay)) infinite,
-    hero-snow-sway var(--flake-sway-time) ease-in-out calc(var(--snow-appear) + var(--flake-sway-delay))
-      infinite alternate;
-  will-change: translate, transform;
-}
-
-.hero-snow__flake--crystal {
-  border-radius: 0;
-  background: var(--snow-crystal, none) center / 100% 100% no-repeat;
-  animation-name: hero-snow-fall, hero-snow-spin;
-  animation-duration: var(--flake-fall), var(--flake-spin);
-  animation-timing-function: linear, linear;
-  animation-delay: calc(var(--snow-appear) + var(--flake-fall-delay)),
-    calc(var(--snow-appear) + var(--flake-fall-delay));
-  animation-iteration-count: infinite, infinite;
-  animation-direction: normal, var(--flake-spin-direction, normal);
-}
-
-.hero-snow__flake--wave-0 {
-  --snow-appear: 0s;
-}
-
-.hero-snow__flake--wave-1 {
-  --snow-appear: 1.6s;
-}
-
-.hero-snow__flake--wave-2 {
-  --snow-appear: 3.2s;
-}
-
-@keyframes hero-snow-fall {
-  to {
-    translate: var(--flake-drift) var(--snow-fall-distance);
-  }
-}
-
-@keyframes hero-snow-sway {
-  0% {
-    transform: translateX(calc(-1 * var(--flake-sway)));
-  }
-  to {
-    transform: translateX(var(--flake-sway));
-  }
-}
-
-@keyframes hero-snow-spin {
-  to {
-    rotate: 1turn;
-  }
-}
-
-.hero-paused .hero-snow__flake,
 .hero-paused .hero-logo,
 .hero-paused .hero-rays {
   animation-play-state: paused;
@@ -921,9 +842,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-snow {
-    display: none;
-  }
   .hero-logo,
   .hero-rays {
     animation: none;
@@ -956,7 +874,6 @@ body {
 
 .review-desktop .review-rail {
   gap: var(--rgap);
-  padding-inline: var(--rpad);
 }
 
 .review-card--desktop {
