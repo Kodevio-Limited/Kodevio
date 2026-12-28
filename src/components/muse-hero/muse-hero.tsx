@@ -39,8 +39,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Figma",
     src: "/hero/figma-assets/logo-figma.webp",
     centerX: 112,
-    centerY: 350,
-    size: 140,
+    centerY: 378,
+    size: 128,
     duration: 8.6,
     delay: -1.4,
     drift: 8,
@@ -49,8 +49,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "WordPress",
     src: "/hero/figma-assets/logo-wordpress.webp",
     centerX: 150,
-    centerY: 515,
-    size: 118,
+    centerY: 518,
+    size: 100,
     duration: 9.8,
     delay: -3.1,
     drift: -7,
@@ -59,8 +59,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "ChatGPT",
     src: "/hero/figma-assets/logo-chatgpt.webp",
     centerX: 98,
-    centerY: 610,
-    size: 116,
+    centerY: 645,
+    size: 104,
     duration: 7.8,
     delay: -4.6,
     drift: 5,
@@ -69,8 +69,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
     centerX: 1070,
-    centerY: 615,
-    size: 120,
+    centerY: 645,
+    size: 104,
     duration: 8.9,
     delay: -2.3,
     drift: 4,
@@ -79,8 +79,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Code",
     src: "/hero/figma-assets/logo-code.webp",
     centerX: 1086,
-    centerY: 350,
-    size: 158,
+    centerY: 390,
+    size: 142,
     duration: 10.4,
     delay: -5.4,
     drift: -8,
@@ -89,8 +89,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Adobe Premiere",
     src: "/hero/figma-assets/logo-pr.webp",
     centerX: 1092,
-    centerY: 492,
-    size: 166,
+    centerY: 530,
+    size: 146,
     duration: 9.2,
     delay: -0.8,
     drift: 6,
@@ -292,7 +292,7 @@ export default function MuseHero({
           </div>
 
           {/* Four video containers + trust row — rise + play on scroll */}
-          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(14px,2.78vh,34px)] lg:mt-0 lg:pt-[clamp(8px,1.1vh,12px)]">
+          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(8px,1.2vh,14px)] lg:mt-0 lg:pt-[clamp(8px,1.1vh,12px)]">
             <div
               data-hero-reveal
               className="hero-video-reveal flex w-full flex-col items-center"
@@ -300,7 +300,7 @@ export default function MuseHero({
               <HeroVideos paused={paused} playAll={videosRevealed} />
 
               <div
-                className="mt-[clamp(14px,2.6vh,32px)] flex flex-wrap items-center justify-center gap-x-[9px] gap-y-2 sm:gap-x-[15px] lg:gap-x-[19px]"
+                className="mt-[clamp(10px,1.5vh,18px)] flex flex-wrap items-center justify-center gap-x-[9px] gap-y-2 sm:gap-x-[15px] lg:gap-x-[19px]"
                 aria-label="Trusted by 200+ teams"
               >
                 <div className="flex items-center" aria-label="Customer avatars">
