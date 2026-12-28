@@ -715,6 +715,14 @@ body {
   animation: hero-logo-float var(--logo-duration, 9s) ease-in-out var(--logo-delay, 0s) infinite;
 }
 
+/* The two gutter logos sit beside the 1200px video strip; below the
+   width where the side gutters fit them they step aside. */
+@media (max-width: 1413px) {
+  .hero-logo--gutter {
+    display: none;
+  }
+}
+
 .hero-logo__art {
   filter: brightness(1.06) contrast(1.05) saturate(1.08) drop-shadow(0 0 18px rgba(167, 139, 250, 0.2));
   transition:
