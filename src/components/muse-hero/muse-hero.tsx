@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
  * • Floating icon size / position: edit `size`, `offsetFromCta`
  *   and `centerX` in FLOATING_LOGOS below.
  *   – ChatGPT + Claude (bottom pair) use `HERO_TUNING.ctaLogoSize`
- *     and `HERO_TUNING.ctaLogoDrop` (+ = lower, − = higher).
+ *     and `HERO_TUNING.ctaLogoOffset` (+ = lower, − = higher).
  * • Headline / subtext / button sizes: edit the classes marked
  *   "HERO COPY SIZE" in the JSX below.
  * • Gap between copy and video row: edit `--hero-video-gap` in
@@ -24,10 +24,10 @@ gsap.registerPlugin(ScrollTrigger);
  * • Scroll lift of the hero copy: change the values right here.
  * ============================================================ */
 const HERO_TUNING = {
-  copyLiftVh: 0.042, // how far the hero copy rises on scroll (fraction of viewport height)
-  copyLiftMaxPx: 40, // maximum rise in px
-  ctaLogoSize: 120, // ChatGPT & Claude icon size (design px at 1200px content width)
-  ctaLogoDrop: 12, // ChatGPT & Claude extra drop below the Contact row (design px)
+  copyLiftVh: 0.012, // how far the hero copy rises on scroll (fraction of viewport height)
+  copyLiftMaxPx: 14, // maximum rise in px
+  ctaLogoSize: 143, // ChatGPT & Claude icon size (design px at 1200px content width)
+  ctaLogoOffset: -34, // ChatGPT & Claude vertical offset from Contact row (negative = higher)
 };
 
 function layoutOffsetTop(el: HTMLElement, boundary: HTMLElement): number {
@@ -90,8 +90,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Figma",
     src: "/hero/figma-assets/logo-figma.webp",
     centerX: 100,
-    offsetFromCta: -250,
-    size: 150,
+    offsetFromCta: -285,
+    size: 140,
     duration: 8.6,
     delay: -1.4,
     drift: 8,
@@ -99,18 +99,18 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "WordPress",
     src: "/hero/figma-assets/logo-wordpress.webp",
-    centerX: 150,
-    offsetFromCta: -115,
-    size: 118,
+    centerX: 106,
+    offsetFromCta: -160,
+    size: 126,
     duration: 9.8,
     delay: -3.1,
     drift: -7,
   },
   {
     name: "ChatGPT",
-    src: "/hero/figma-assets/logo-chatgpt.webp",
+    src: "/hero /figma-assets/logo-chatgpt.webp",
     centerX: 98,
-    offsetFromCta: 0,
+    offsetFromCta: HERO_TUNING.ctaLogoOffset,
     size: HERO_TUNING.ctaLogoSize,
     duration: 7.8,
     delay: -4.6,
@@ -121,7 +121,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
     centerX: 1070,
-    offsetFromCta: 0,
+    offsetFromCta: HERO_TUNING.ctaLogoOffset,
     size: HERO_TUNING.ctaLogoSize,
     duration: 8.9,
     delay: -2.3,
@@ -131,9 +131,9 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Code",
     src: "/hero/figma-assets/logo-code.webp",
-    centerX: 1098,
-    offsetFromCta: -260,
-    size: 168,
+    centerX: 1108,
+    offsetFromCta: -255,
+    size: 144,
     duration: 10.4,
     delay: -5.4,
     drift: -8,
@@ -142,8 +142,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Adobe Premiere",
     src: "/hero/figma-assets/logo-pr.webp",
     centerX: 1104,
-    offsetFromCta: -130,
-    size: 172,
+    offsetFromCta: -145,
+    size: 152,
     duration: 9.2,
     delay: -0.8,
     drift: 6,
@@ -182,11 +182,6 @@ export default function MuseHero({
       if (!cta) return;
       const top = layoutOffsetTop(cta, section) + cta.offsetHeight / 2;
       section.style.setProperty("--hero-cta-mid", `${Math.max(0, top)}px`);
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      section.style.setProperty(
-        "--hero-cta-drop",
-        reduced ? "0px" : `${((HERO_TUNING.ctaLogoDrop / 1206) * 100).toFixed(3)}%`,
-      );
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -332,9 +327,7 @@ export default function MuseHero({
                 style={
                   {
                     left: `${(logo.centerX / 1200) * 100}%`,
-                    top: logo.alignToCta
-                      ? "calc(var(--hero-cta-mid, 50%) + var(--hero-cta-drop, 0px))"
-                      : `calc(var(--hero-cta-mid, 50%) + ${((logo.offsetFromCta / 1206) * 100).toFixed(3)}%)`,
+                    top: `calc(var(--hero-cta-mid, 50%) + ${((logo.offsetFromCta / 1206) * 100).toFixed(3)}%)`,
                     width: `min(${(logo.size / 1200) * 100}%, ${(logo.size / 1206) * 100}svh)`,
                     "--logo-duration": `${logo.duration}s`,
                     "--logo-delay": `${logo.delay}s`,
@@ -375,8 +368,8 @@ export default function MuseHero({
               className="muse-display muse-rise mt-[clamp(12px,2.08vh,25px)] max-w-[920px] text-balance text-center text-[16px] leading-[1.4] font-normal text-white [text-shadow:0_1px_16px_rgba(8,5,18,0.35)] sm:text-[20px] md:text-[clamp(22px,1.72vw,33px)]"
               style={{ animationDelay: "0.2s" }}
             >
-              <span className="block">&lt; Empowering startups &amp; enterprises with next-gen web,</span>
-              <span className="block">mobile &amp; AI solutions /&gt;</span>
+              <span className="block">&lt;  As a trusted software company, empowers startups </span>
+              <span className="block"> enterprises with next-gen web, mobile & AI solutions. /&gt;</span>
             </p>
 
             <div
