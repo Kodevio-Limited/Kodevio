@@ -31,7 +31,6 @@ type FloatingLogo = {
   duration: number;
   delay: number;
   drift: number;
-  gutter?: boolean;
 };
 
 /* Glassy 3D brand marks from Assets/Ceo Taking — centres and sizes in the
@@ -40,9 +39,9 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Figma",
     src: "/hero/figma-assets/logo-figma.webp",
-    centerX: 248,
-    centerY: 322,
-    size: 164,
+    centerX: 112,
+    centerY: 282,
+    size: 140,
     duration: 8.6,
     delay: -1.4,
     drift: 8,
@@ -50,9 +49,9 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "WordPress",
     src: "/hero/figma-assets/logo-wordpress.webp",
-    centerX: 417,
-    centerY: 500,
-    size: 128,
+    centerX: 150,
+    centerY: 440,
+    size: 118,
     duration: 9.8,
     delay: -3.1,
     drift: -7,
@@ -60,31 +59,29 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "ChatGPT",
     src: "/hero/figma-assets/logo-chatgpt.webp",
-    centerX: 94,
-    centerY: 700,
-    size: 148,
+    centerX: 98,
+    centerY: 590,
+    size: 124,
     duration: 7.8,
     delay: -4.6,
     drift: 5,
-    gutter: true,
   },
   {
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
-    centerX: 1834,
-    centerY: 730,
-    size: 146,
+    centerX: 1070,
+    centerY: 590,
+    size: 128,
     duration: 8.9,
     delay: -2.3,
     drift: 4,
-    gutter: true,
   },
   {
     name: "Code",
     src: "/hero/figma-assets/logo-code.webp",
-    centerX: 1622,
-    centerY: 302,
-    size: 184,
+    centerX: 1086,
+    centerY: 282,
+    size: 158,
     duration: 10.4,
     delay: -5.4,
     drift: -8,
@@ -92,9 +89,9 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Adobe Premiere",
     src: "/hero/figma-assets/logo-pr.webp",
-    centerX: 1550,
-    centerY: 590,
-    size: 192,
+    centerX: 1092,
+    centerY: 445,
+    size: 166,
     duration: 9.2,
     delay: -0.8,
     drift: 6,
@@ -240,12 +237,12 @@ export default function MuseHero({
             {FLOATING_LOGOS.map((logo) => (
               <div
                 key={logo.name}
-                className={`hero-logo aspect-square ${logo.gutter ? "hero-logo--gutter" : ""}`}
+                className="hero-logo aspect-square"
                 style={
                   {
-                    left: `${((logo.centerX - logo.size / 2) / 1920) * 100}%`,
-                    top: `${((logo.centerY - logo.size / 2) / 1206) * 100}%`,
-                    width: `${(logo.size / 1920) * 100}%`,
+                    left: `${(logo.centerX / 1200) * 100}%`,
+                    top: `${(logo.centerY / 1206) * 100}%`,
+                    width: `${(logo.size / 1200) * 100}%`,
                     "--logo-duration": `${logo.duration}s`,
                     "--logo-delay": `${logo.delay}s`,
                     "--logo-drift": `${logo.drift}px`,
@@ -298,7 +295,7 @@ export default function MuseHero({
           </div>
 
           {/* Four video containers + trust row — rise + play on scroll */}
-          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(14px,2.78vh,34px)] lg:mt-0 lg:pt-[clamp(36px,5.5vh,66px)]">
+          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(14px,2.78vh,34px)] lg:mt-0 lg:pt-[clamp(20px,2.4vh,28px)]">
             <div
               data-hero-reveal
               className="hero-video-reveal flex w-full flex-col items-center"

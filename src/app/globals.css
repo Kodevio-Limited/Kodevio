@@ -699,6 +699,10 @@ body {
 }
 
 .hero-logos-stage {
+  position: relative;
+  width: min(1200px, calc(100vw - 48px));
+  height: 100%;
+  margin-inline: auto;
   transform-style: preserve-3d;
 }
 
@@ -708,19 +712,12 @@ body {
   align-items: center;
   justify-content: center;
   pointer-events: auto;
+  translate: -50% -50%;
   transform: rotate(var(--logo-rot, 0deg));
   transform-style: preserve-3d;
   will-change: transform;
   filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.48));
   animation: hero-logo-float var(--logo-duration, 9s) ease-in-out var(--logo-delay, 0s) infinite;
-}
-
-/* The two gutter logos sit beside the 1200px video strip; below the
-   width where the side gutters fit them they step aside. */
-@media (max-width: 1413px) {
-  .hero-logo--gutter {
-    display: none;
-  }
 }
 
 .hero-logo__art {
