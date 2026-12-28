@@ -10,6 +10,32 @@ import SplitButton from "./split-button";
 
 gsap.registerPlugin(ScrollTrigger);
 
+function layoutOffsetTop(el: HTMLElement, boundary: HTMLElement): number {
+  let top = 0;
+  let node: HTMLElement | null = el;
+  while (node && node !== boundary) {
+    top += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+    if (node && !boundary.contains(node)) break;
+  }
+  return top;
+}
+
+// How far the hero copy lifts on scroll so the playing videos get room.
+// Bounded so the headline never crowds the top navbar.
+function computeCopyLift(section: HTMLElement): number {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
+  const copy = section.querySelector<HTMLElement>("[data-muse-copy]");
+  if (!copy) return 0;
+  const top = layoutOffsetTop(copy, section);
+  if (window.innerWidth < 768) {
+    return Math.max(0, Math.min(18, top - 96));
+  }
+  const reserve = window.innerWidth < 1024 ? 84 : 104;
+  const maxLift = Math.max(0, top - reserve);
+  return Math.min(Math.round(window.innerHeight * 0.078), 76, maxLift);
+}
+
 const AVATARS = [
   { src: "/hero/avatar-2.png", alt: "Kodevio customer" },
   { src: "/hero/avatar-1.png", alt: "Kodevio customer" },
@@ -25,7 +51,7 @@ type FloatingLogo = {
   name: string;
   src: string;
   centerX: number;
-  centerY: number;
+  offsetFromCta: number;
   size: number;
   duration: number;
   delay: number;
@@ -40,8 +66,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Figma",
     src: "/hero/figma-assets/logo-figma.webp",
     centerX: 112,
-    centerY: 378,
-    size: 128,
+    offsetFromCta: -250,
+    size: 150,
     duration: 8.6,
     delay: -1.4,
     drift: 8,
@@ -50,8 +76,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "WordPress",
     src: "/hero/figma-assets/logo-wordpress.webp",
     centerX: 150,
-    centerY: 518,
-    size: 100,
+    offsetFromCta: -115,
+    size: 118,
     duration: 9.8,
     delay: -3.1,
     drift: -7,
@@ -60,8 +86,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "ChatGPT",
     src: "/hero/figma-assets/logo-chatgpt.webp",
     centerX: 98,
-    centerY: 645,
-    size: 80,
+    offsetFromCta: 0,
+    size: 92,
     duration: 7.8,
     delay: -4.6,
     drift: 5,
@@ -71,8 +97,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
     centerX: 1070,
-    centerY: 645,
-    size: 80,
+    offsetFromCta: 0,
+    size: 92,
     duration: 8.9,
     delay: -2.3,
     drift: 4,
@@ -82,8 +108,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Code",
     src: "/hero/figma-assets/logo-code.webp",
     centerX: 1086,
-    centerY: 390,
-    size: 142,
+    offsetFromCta: -260,
+    size: 168,
     duration: 10.4,
     delay: -5.4,
     drift: -8,
@@ -92,8 +118,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Adobe Premiere",
     src: "/hero/figma-assets/logo-pr.webp",
     centerX: 1092,
-    centerY: 530,
-    size: 146,
+    offsetFromCta: -130,
+    size: 172,
     duration: 9.2,
     delay: -0.8,
     drift: 6,
@@ -121,24 +147,17 @@ export default function MuseHero({
   const sectionRef = useRef<HTMLElement>(null);
   const [videosRevealed, setVideosRevealed] = useState(false);
 
-  /* Keep the two bottom logos vertically centred on the Contact Us button
-     once the hero settles. Measured from layout offsets (tolerant of the
-     scroll-linked transform) and updated on resize. */
+  /* Keep the two bottom logos vertically centred on the Contact Us button.
+     Measured from layout offsets (tolerant of the scroll-linked transform)
+     and updated on resize; the logo layer rides up with the copy on scroll. */
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
     const measure = () => {
       const cta = section.querySelector<HTMLElement>("[data-muse-cta]");
       if (!cta) return;
-      let top = cta.offsetTop + cta.offsetHeight / 2;
-      let parent = cta.offsetParent as HTMLElement | null;
-      while (parent && parent !== section) {
-        top += parent.offsetTop;
-        parent = parent.offsetParent as HTMLElement | null;
-      }
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const settleShift = reduced ? 0 : window.innerWidth < 1024 ? 6 : 8;
-      section.style.setProperty("--hero-cta-mid", `${Math.max(0, top - settleShift)}px`);
+      const top = layoutOffsetTop(cta, section) + cta.offsetHeight / 2;
+      section.style.setProperty("--hero-cta-mid", `${Math.max(0, top)}px`);
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -160,9 +179,10 @@ export default function MuseHero({
     if (!section) return;
 
     const copy = section.querySelector<HTMLElement>("[data-muse-copy]");
+    const logos = section.querySelector<HTMLElement>(".hero-logos");
     const cards = section.querySelector<HTMLElement>(".hero-video-reveal");
     const background = section.querySelector<HTMLElement>("[data-muse-bg]");
-    if (!copy || !cards || !background) return;
+    if (!copy || !logos || !cards || !background) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       gsap.set(cards, { clearProps: "transform" });
@@ -196,7 +216,17 @@ export default function MuseHero({
         copy,
         { y: 0 },
         {
-          y: () => (window.innerWidth < 768 ? -6 : -8),
+          y: () => -computeCopyLift(section),
+          ease: "power2.out",
+          duration: 1,
+        },
+        0,
+      )
+      .fromTo(
+        logos,
+        { y: 0 },
+        {
+          y: () => -computeCopyLift(section),
           ease: "power2.out",
           duration: 1,
         },
@@ -273,10 +303,11 @@ export default function MuseHero({
                 style={
                   {
                     left: `${(logo.centerX / 1200) * 100}%`,
-                    top: logo.alignToCta
-                      ? "var(--hero-cta-mid, 50%)"
-                      : `${(logo.centerY / 1206) * 100}%`,
-                    width: `${(logo.size / 1200) * 100}%`,
+                    top:
+                      logo.offsetFromCta === 0
+                        ? "var(--hero-cta-mid, 50%)"
+                        : `calc(var(--hero-cta-mid, 50%) + ${((logo.offsetFromCta / 1206) * 100).toFixed(3)}%)`,
+                    width: `min(${(logo.size / 1200) * 100}%, ${(logo.size / 1206) * 100}svh)`,
                     "--logo-duration": `${logo.duration}s`,
                     "--logo-delay": `${logo.delay}s`,
                     "--logo-drift": `${logo.drift}px`,
