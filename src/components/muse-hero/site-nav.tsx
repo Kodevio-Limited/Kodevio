@@ -573,15 +573,15 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
           aria-hidden={!megaOpen}
           onMouseEnter={clearHoverTimer}
           onMouseLeave={scheduleCloseMenu}
-          className={`absolute inset-x-0 top-full z-50 hidden xl:block ${
+          className={`absolute inset-x-0 top-full z-50 hidden px-6 pt-3 xl:block ${
             megaOpen
               ? "pointer-events-auto visible translate-y-0 opacity-100"
               : "pointer-events-none invisible -translate-y-2 opacity-0"
           } transition-[opacity,transform,visibility] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]`}
         >
-          <div className="border-t border-[#ece9f5] bg-white shadow-[0_18px_48px_-16px_rgba(15,10,40,0.22)]">
-            <div className="mx-auto grid w-full max-w-[1248px] grid-cols-[minmax(0,1fr)_minmax(340px,400px)] gap-[clamp(32px,5vw,64px)] px-6 py-6">
-              <div className={`flex min-w-0 flex-col ${panelMenu.tabs ? "min-h-[446px]" : ""}`}>
+          <div className="mx-auto w-[min(1200px,100%)] overflow-hidden rounded-[24px] border border-[#e9e5f3] bg-white shadow-[0_28px_80px_-24px_rgba(15,10,40,0.38),0_2px_10px_rgba(15,10,40,0.06)]">
+            <div className="grid min-h-[496px] w-full grid-cols-[minmax(0,1fr)_minmax(360px,420px)] gap-[clamp(32px,4vw,48px)] px-6 py-6">
+              <div className="flex min-w-0 flex-col">
                 {panelMenu.tabs ? (
                   <div className="mb-3 flex gap-2" role="tablist" aria-label={`${panelMenu.label} categories`}>
                     {panelMenu.tabs.map((tab) => {
@@ -594,7 +594,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                           aria-selected={active}
                           onMouseEnter={() => setActiveTab(tab.id)}
                           onClick={() => setActiveTab(tab.id)}
-                          className={`flex h-[42px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[10px] border px-3 font-[Satoshi] text-[13px] font-semibold transition-colors duration-150 ${
+                          className={`flex h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[11px] border px-3 font-[Satoshi] text-[13.5px] font-semibold transition-colors duration-150 ${
                             active
                               ? "border-[#d6cfff] bg-[#f1eeff] text-[#2b1b7a]"
                               : "border-[#e9e5f3] bg-white text-[#3c3749] hover:bg-[#faf9ff]"
@@ -614,7 +614,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                   </div>
                 ) : null}
 
-                <div className="flex flex-col gap-2">
+                <div className={`flex flex-col gap-2.5 ${panelMenu.tabs ? "" : "flex-1"}`}>
                   {visibleItems.map((sub) => (
                     <a
                       key={sub.label}
@@ -630,16 +630,18 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                         e.preventDefault();
                         scrollToSection(sub.href);
                       }}
-                      className="group flex items-center gap-3 rounded-[12px] border border-[#e9e5f3] bg-white px-3 py-2.5 transition-colors duration-150 hover:border-[#cfc7ff] hover:bg-[#f8f6ff]"
+                      className={`group flex items-center gap-3.5 rounded-[14px] border border-[#e9e5f3] bg-white px-4 transition-colors duration-150 hover:border-[#cfc7ff] hover:bg-[#f8f6ff] ${
+                        panelMenu.tabs ? "min-h-[64px] py-3" : "min-h-[64px] flex-1 py-3.5"
+                      }`}
                     >
-                      <span className="flex size-[36px] shrink-0 items-center justify-center rounded-[10px] border border-[#e3def8] bg-[#f5f2ff] text-[#665FEA]">
-                        <MegaIcon name={sub.icon} />
+                      <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[12px] border border-[#e3def8] bg-[#f5f2ff] text-[#665FEA]">
+                        <MegaIcon name={sub.icon} className="size-[20px]" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block font-[Satoshi] text-[14.5px] leading-[1.3] font-semibold text-[#17131f] group-hover:text-[#2c1a7a]">
+                        <span className="block font-[Satoshi] text-[15.5px] leading-[1.3] font-semibold text-[#17131f] group-hover:text-[#2c1a7a]">
                           {sub.label}
                         </span>
-                        <span className="mt-0.5 block truncate font-[Satoshi] text-[12px] leading-[1.35] text-[#6d687d]">
+                        <span className="mt-1 block truncate font-[Satoshi] text-[12.5px] leading-[1.4] text-[#6d687d]">
                           {sub.description}
                         </span>
                       </span>
@@ -691,19 +693,20 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                 ) : null}
               </div>
 
-              <aside className="flex flex-col rounded-[16px] border border-[#e9e5f3] bg-[#fbfaff] p-5">
-                <h3 className="font-[Satoshi] text-[17px] leading-tight font-bold text-[#17131f]">
+              <aside className="flex flex-col rounded-[18px] border border-[#e9e5f3] bg-[#fbfaff] p-6">
+                <h3 className="font-[Satoshi] text-[19px] leading-tight font-bold text-[#17131f]">
                   {panelMenu.megaTitle}
                 </h3>
-                <p className="mt-2 font-[Satoshi] text-[13px] leading-[1.55] text-[#625d70]">
+                <p className="mt-2.5 font-[Satoshi] text-[13.5px] leading-[1.6] text-[#625d70]">
                   {panelDescription}
                 </p>
 
+                <div className="mt-auto pt-6">
                 <button
                   type="button"
                   onClick={toggleVideo}
                   aria-label={videoPlaying ? "Pause preview video" : "Play preview video"}
-                  className="group/video relative mt-5 block aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-[12px] bg-[#0c0b0f] text-left"
+                  className="group/video relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#0c0b0f] text-left"
                 >
                   <video
                     key={panelLabel}
@@ -741,6 +744,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                     0:06
                   </span>
                 </button>
+                </div>
               </aside>
             </div>
           </div>
