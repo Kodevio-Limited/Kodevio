@@ -108,7 +108,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   },
   {
     name: "ChatGPT",
-    src: "/hero /figma-assets/logo-chatgpt.webp",
+    src: "/hero/figma-assets/logo-chatgpt.webp",
     centerX: 98,
     offsetFromCta: HERO_TUNING.ctaLogoOffset,
     size: HERO_TUNING.ctaLogoSize,

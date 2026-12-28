@@ -32,15 +32,16 @@ export default function SplitButton({
       <span
         aria-hidden="true"
         className={`flex shrink-0 items-center justify-center rounded-[4.5px] bg-white text-[#0c0b0f] shadow-[0_3.6px_14.67px_9.9px_rgba(0,0,0,0.12)] transition-colors duration-200 group-hover:bg-[#f4f3f7] ${
+          /* BUTTON SIZE — icon box (edit height/width here) */
           large
-            ? "h-[50px] w-[54px] md:h-[58px] md:w-[64px]"
-            : "h-[46px] w-[50px] md:h-[53.115px] md:w-[58.174px]"
+            ? "h-[40px] w-[44px] md:h-[46px] md:w-[52px]"
+            : "h-[36px] w-[40px] md:h-[40px] md:w-[44px]"
         }`}
       >
         <svg
           viewBox="0 0 24 24"
           fill="none"
-          className={large ? "h-[23px] w-[23px] md:h-[27px] md:w-[27px]" : "h-[21px] w-[21px] md:h-[25px] md:w-[25px]"}
+          className={large ? "h-[19px] w-[19px] md:h-[22px] md:w-[22px]" : "h-[17px] w-[17px] md:h-[19px] md:w-[19px]"}
         >
           <circle cx="4.2" cy="12" r="1.15" fill="currentColor" />
           <path
@@ -54,9 +55,10 @@ export default function SplitButton({
       </span>
       <span
         className={`flex items-center justify-center rounded-[4.5px] bg-white font-[Satoshi] font-medium leading-[1.4] whitespace-nowrap text-[#0c0b0f] shadow-[0_3.6px_14.67px_9.9px_rgba(0,0,0,0.12)] transition-colors duration-200 group-hover:bg-[#f4f3f7] ${
+          /* BUTTON SIZE — label box (edit height, horizontal padding, text size) */
           large
-            ? "h-[50px] px-[24px] text-[15px] md:h-[58px] md:px-[34px] md:text-[18px]"
-            : "h-[46px] px-[22px] text-[14px] md:h-[53.115px] md:px-[30.609px] md:text-[16px]"
+            ? "h-[40px] px-[20px] text-[14px] md:h-[46px] md:px-[26px] md:text-[16px]"
+            : "h-[36px] px-[17px] text-[13px] md:h-[40px] md:px-[21px] md:text-[14px]"
         } ${labelClassName}`}
       >
         {children}
