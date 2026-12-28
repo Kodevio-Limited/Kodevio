@@ -30,6 +30,7 @@ type FloatingLogo = {
   duration: number;
   delay: number;
   drift: number;
+  alignToCta?: boolean;
 };
 
 /* Glassy 3D brand marks from Assets/Ceo Taking — centres and sizes in the
@@ -60,20 +61,22 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     src: "/hero/figma-assets/logo-chatgpt.webp",
     centerX: 98,
     centerY: 645,
-    size: 104,
+    size: 80,
     duration: 7.8,
     delay: -4.6,
     drift: 5,
+    alignToCta: true,
   },
   {
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
     centerX: 1070,
     centerY: 645,
-    size: 104,
+    size: 80,
     duration: 8.9,
     delay: -2.3,
     drift: 4,
+    alignToCta: true,
   },
   {
     name: "Code",
@@ -117,6 +120,36 @@ export default function MuseHero({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [videosRevealed, setVideosRevealed] = useState(false);
+
+  /* Keep the two bottom logos vertically centred on the Contact Us button
+     once the hero settles. Measured from layout offsets (tolerant of the
+     scroll-linked transform) and updated on resize. */
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const measure = () => {
+      const cta = section.querySelector<HTMLElement>("[data-muse-cta]");
+      if (!cta) return;
+      let top = cta.offsetTop + cta.offsetHeight / 2;
+      let parent = cta.offsetParent as HTMLElement | null;
+      while (parent && parent !== section) {
+        top += parent.offsetTop;
+        parent = parent.offsetParent as HTMLElement | null;
+      }
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const settleShift = reduced ? 0 : window.innerWidth < 1024 ? 6 : 8;
+      section.style.setProperty("--hero-cta-mid", `${Math.max(0, top - settleShift)}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(section);
+    window.addEventListener("resize", measure);
+    Promise.resolve(document.fonts?.ready).then(measure).catch(() => undefined);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
 
   /* Scroll-linked reveal: over the first ~36% of a viewport of scroll the
      copy rises slightly and the taller four-card video strip rises from
@@ -236,11 +269,13 @@ export default function MuseHero({
             {FLOATING_LOGOS.map((logo) => (
               <div
                 key={logo.name}
-                className="hero-logo aspect-square"
+                className={`hero-logo aspect-square ${logo.alignToCta ? "hero-logo--cta" : ""}`}
                 style={
                   {
                     left: `${(logo.centerX / 1200) * 100}%`,
-                    top: `${(logo.centerY / 1206) * 100}%`,
+                    top: logo.alignToCta
+                      ? "var(--hero-cta-mid, 50%)"
+                      : `${(logo.centerY / 1206) * 100}%`,
                     width: `${(logo.size / 1200) * 100}%`,
                     "--logo-duration": `${logo.duration}s`,
                     "--logo-delay": `${logo.delay}s`,
@@ -284,6 +319,7 @@ export default function MuseHero({
             </p>
 
             <div
+              data-muse-cta
               className="muse-rise pointer-events-auto mt-[clamp(20px,3.58vh,43px)] flex justify-center"
               style={{ animationDelay: "0.3s" }}
             >
@@ -292,7 +328,7 @@ export default function MuseHero({
           </div>
 
           {/* Four video containers + trust row — rise + play on scroll */}
-          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(8px,1.2vh,14px)] lg:mt-0 lg:pt-[clamp(8px,1.1vh,12px)]">
+          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(8px,1.2vh,14px)] lg:mt-0 lg:pt-[clamp(12px,1.6vh,18px)]">
             <div
               data-hero-reveal
               className="hero-video-reveal flex w-full flex-col items-center"
