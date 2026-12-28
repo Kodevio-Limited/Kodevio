@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import MeadowFloraLayer from "@/components/living-grass";
 
 /* Exact icon geometry pulled from Figma (node 1:2 subtree) */
-function ArrowUpRight({ className = "size-6" }: { className?: string }) {
+function ArrowUpRight({ className = "size-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
       <path

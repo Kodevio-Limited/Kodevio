@@ -694,6 +694,18 @@ body {
 /* ============================================================
    Hero cosmic redesign — Figma 1493:199
    ============================================================ */
+/* HERO VIDEO GAP — edit these values to change the space between the
+   hero copy/button and the video strip. */
+.hero-cosmic {
+  --hero-video-gap: clamp(8px, 1.1vh, 14px);
+}
+
+@media (min-width: 1024px) {
+  .hero-copy-video-gap {
+    padding-top: var(--hero-video-gap);
+  }
+}
+
 .hero-logos {
   perspective: 1400px;
 }
@@ -868,6 +880,9 @@ body {
   .hero-logo,
   .hero-rays {
     animation: none;
+  }
+  .hero-logo--cta {
+    width: min(6.2%, 6.2svh) !important;
   }
   .hero-logo__art {
     transition: none;

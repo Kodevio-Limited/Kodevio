@@ -10,6 +10,26 @@ import SplitButton from "./split-button";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/* ============================================================
+ * HERO SIZE CONTROLS — edit these numbers to resize the hero
+ * ============================================================
+ * • Floating icon size / position: edit `size`, `offsetFromCta`
+ *   and `centerX` in FLOATING_LOGOS below.
+ *   – ChatGPT + Claude (bottom pair) use `HERO_TUNING.ctaLogoSize`
+ *     and `HERO_TUNING.ctaLogoDrop` (+ = lower, − = higher).
+ * • Headline / subtext / button sizes: edit the classes marked
+ *   "HERO COPY SIZE" in the JSX below.
+ * • Gap between copy and video row: edit `--hero-video-gap` in
+ *   globals.css (marked "HERO VIDEO GAP").
+ * • Scroll lift of the hero copy: change the values right here.
+ * ============================================================ */
+const HERO_TUNING = {
+  copyLiftVh: 0.042, // how far the hero copy rises on scroll (fraction of viewport height)
+  copyLiftMaxPx: 40, // maximum rise in px
+  ctaLogoSize: 120, // ChatGPT & Claude icon size (design px at 1200px content width)
+  ctaLogoDrop: 12, // ChatGPT & Claude extra drop below the Contact row (design px)
+};
+
 function layoutOffsetTop(el: HTMLElement, boundary: HTMLElement): number {
   let top = 0;
   let node: HTMLElement | null = el;
@@ -31,9 +51,13 @@ function computeCopyLift(section: HTMLElement): number {
   if (window.innerWidth < 768) {
     return Math.max(0, Math.min(18, top - 96));
   }
-  const reserve = window.innerWidth < 1024 ? 84 : 104;
+  const reserve = window.innerWidth < 1024 ? 88 : 108;
   const maxLift = Math.max(0, top - reserve);
-  return Math.min(Math.round(window.innerHeight * 0.078), 76, maxLift);
+  return Math.min(
+    Math.round(window.innerHeight * HERO_TUNING.copyLiftVh),
+    HERO_TUNING.copyLiftMaxPx,
+    maxLift,
+  );
 }
 
 const AVATARS = [
@@ -65,7 +89,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Figma",
     src: "/hero/figma-assets/logo-figma.webp",
-    centerX: 112,
+    centerX: 100,
     offsetFromCta: -250,
     size: 150,
     duration: 8.6,
@@ -87,7 +111,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     src: "/hero/figma-assets/logo-chatgpt.webp",
     centerX: 98,
     offsetFromCta: 0,
-    size: 92,
+    size: HERO_TUNING.ctaLogoSize,
     duration: 7.8,
     delay: -4.6,
     drift: 5,
@@ -98,7 +122,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     src: "/hero/figma-assets/logo-claude.webp",
     centerX: 1070,
     offsetFromCta: 0,
-    size: 92,
+    size: HERO_TUNING.ctaLogoSize,
     duration: 8.9,
     delay: -2.3,
     drift: 4,
@@ -107,7 +131,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Code",
     src: "/hero/figma-assets/logo-code.webp",
-    centerX: 1086,
+    centerX: 1098,
     offsetFromCta: -260,
     size: 168,
     duration: 10.4,
@@ -117,7 +141,7 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Adobe Premiere",
     src: "/hero/figma-assets/logo-pr.webp",
-    centerX: 1092,
+    centerX: 1104,
     offsetFromCta: -130,
     size: 172,
     duration: 9.2,
@@ -158,6 +182,11 @@ export default function MuseHero({
       if (!cta) return;
       const top = layoutOffsetTop(cta, section) + cta.offsetHeight / 2;
       section.style.setProperty("--hero-cta-mid", `${Math.max(0, top)}px`);
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      section.style.setProperty(
+        "--hero-cta-drop",
+        reduced ? "0px" : `${((HERO_TUNING.ctaLogoDrop / 1206) * 100).toFixed(3)}%`,
+      );
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -303,10 +332,9 @@ export default function MuseHero({
                 style={
                   {
                     left: `${(logo.centerX / 1200) * 100}%`,
-                    top:
-                      logo.offsetFromCta === 0
-                        ? "var(--hero-cta-mid, 50%)"
-                        : `calc(var(--hero-cta-mid, 50%) + ${((logo.offsetFromCta / 1206) * 100).toFixed(3)}%)`,
+                    top: logo.alignToCta
+                      ? "calc(var(--hero-cta-mid, 50%) + var(--hero-cta-drop, 0px))"
+                      : `calc(var(--hero-cta-mid, 50%) + ${((logo.offsetFromCta / 1206) * 100).toFixed(3)}%)`,
                     width: `min(${(logo.size / 1200) * 100}%, ${(logo.size / 1206) * 100}svh)`,
                     "--logo-duration": `${logo.duration}s`,
                     "--logo-delay": `${logo.delay}s`,
@@ -332,17 +360,19 @@ export default function MuseHero({
             data-muse-copy
             className="flex flex-col items-center px-5 pt-[clamp(100px,15vh,138px)] text-center sm:px-8 md:pt-[clamp(112px,17.3vh,208px)] lg:mt-auto lg:pt-0"
           >
+            {/* HERO COPY SIZE — headline */}
             <h1
               data-muse-title
-              className="muse-display muse-rise pointer-events-auto mx-auto max-w-[900px] text-balance text-[30px] leading-[1.22] font-medium tracking-[-0.02em] text-white [text-shadow:0_2px_24px_rgba(8,5,18,0.35)] sm:text-[42px] sm:leading-[1.3] md:text-[clamp(34px,3.125vw,60px)] md:leading-[1.39]"
+              className="muse-display muse-rise pointer-events-auto mx-auto max-w-[1040px] text-balance text-[32px] leading-[1.18] font-medium tracking-[-0.025em] text-white [text-shadow:0_2px_24px_rgba(8,5,18,0.35)] sm:text-[46px] sm:leading-[1.24] md:text-[clamp(38px,3.75vw,72px)] md:leading-[1.32]"
               style={{ animationDelay: "0.1s" }}
             >
               Vision in Every Line, Shaping <br className="hidden sm:block" />
               Ideas into Scalable Solutions
             </h1>
 
+            {/* HERO COPY SIZE — subtext */}
             <p
-              className="muse-display muse-rise mt-[clamp(12px,2.08vh,25px)] max-w-[723px] text-balance text-center text-[15px] leading-[1.4] font-normal text-white [text-shadow:0_1px_16px_rgba(8,5,18,0.35)] sm:text-[19px] md:text-[clamp(20px,1.46vw,28px)]"
+              className="muse-display muse-rise mt-[clamp(12px,2.08vh,25px)] max-w-[920px] text-balance text-center text-[16px] leading-[1.4] font-normal text-white [text-shadow:0_1px_16px_rgba(8,5,18,0.35)] sm:text-[20px] md:text-[clamp(22px,1.72vw,33px)]"
               style={{ animationDelay: "0.2s" }}
             >
               <span className="block">&lt; Empowering startups &amp; enterprises with next-gen web,</span>
@@ -354,12 +384,14 @@ export default function MuseHero({
               className="muse-rise pointer-events-auto mt-[clamp(20px,3.58vh,43px)] flex justify-center"
               style={{ animationDelay: "0.3s" }}
             >
-              <SplitButton onClick={scrollToContact}>Contact Us</SplitButton>
+              <SplitButton size="large" onClick={scrollToContact}>
+                Contact Us
+              </SplitButton>
             </div>
           </div>
 
           {/* Four video containers + trust row — rise + play on scroll */}
-          <div className="pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(8px,1.2vh,14px)] lg:mt-0 lg:pt-[clamp(12px,1.6vh,18px)]">
+          <div className="hero-copy-video-gap pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(8px,1.2vh,14px)] lg:mt-0">
             <div
               data-hero-reveal
               className="hero-video-reveal flex w-full flex-col items-center"
