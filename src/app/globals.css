@@ -791,6 +791,56 @@ body {
   animation-name: hero-logo-float-cta;
 }
 
+/* HERO LOGO EDITOR (`?logos=edit`): freeze the float so every drag lands
+   exactly where the pointer is, and add grab feedback + name badges. */
+.hero-logos--editing .hero-logo {
+  animation: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: 1px dashed rgba(255, 255, 255, 0.24);
+  outline-offset: 6px;
+  border-radius: 14px;
+}
+
+.hero-logos--editing .hero-logo:hover {
+  outline-color: rgba(255, 255, 255, 0.5);
+}
+
+.hero-logos--editing .hero-logo--active {
+  cursor: grabbing;
+  outline: 1px solid rgba(196, 181, 253, 0.9);
+}
+
+.hero-logos--editing .hero-logo:focus-visible {
+  outline: 2px solid #a78bfa;
+}
+
+.hero-logos--editing .hero-logo__art {
+  transition: filter 0.25s ease;
+}
+
+.hero-logos--editing .hero-logo:hover .hero-logo__art {
+  transform: none;
+}
+
+.hero-logo__badge {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(20, 18, 32, 0.88);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 @keyframes hero-rays-breathe {
   0%,
   100% {
@@ -962,4 +1012,101 @@ body {
 .review-card--desktop .review-play-icon {
   width: calc(var(--rw) * 56 / 454);
   height: calc(var(--rw) * 56 / 454);
+}
+
+
+/* Split button hover: the label slides left into the arrow's slot and
+   the arrow travels to the right end, so the CTA reads "label →". */
+.split-button {
+  --btn-seam: 0.9px;
+  padding-left: calc(var(--btn-icon-w) + var(--btn-seam));
+  position: relative;
+}
+
+.split-button--default {
+  --btn-icon-w: 40px;
+}
+
+.split-button--large {
+  --btn-icon-w: 44px;
+}
+
+@media (min-width: 768px) {
+  .split-button--default {
+    --btn-icon-w: 44px;
+  }
+  .split-button--large {
+    --btn-icon-w: 52px;
+  }
+}
+
+.split-button__arrow-box {
+  transition:
+    left 0.42s cubic-bezier(0.65, 0, 0.35, 1),
+    background-color 0.2s ease;
+  z-index: 0;
+}
+
+.split-button__label {
+  position: relative;
+  z-index: 1;
+  transition:
+    transform 0.42s cubic-bezier(0.65, 0, 0.35, 1),
+    background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .split-button:hover .split-button__arrow-box {
+    left: calc(100% - var(--btn-icon-w));
+  }
+  .split-button:hover .split-button__label {
+    transform: translateX(calc(-1 * (var(--btn-icon-w) + var(--btn-seam))));
+  }
+}
+
+/* During the slide the label temporarily fades out around the middle
+   crossing and reappears at its destination. */
+.split-button__text {
+  display: inline-block;
+}
+
+.split-button__text--pulse {
+  animation: split-label-pulse 0.42s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes split-label-pulse {
+  0% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 0;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-button__arrow-box,
+  .split-button__label {
+    transition: none;
+  }
+  .split-button:hover .split-button__arrow-box {
+    left: 0;
+  }
+  .split-button:hover .split-button__label {
+    transform: none;
+  }
+  .split-button__text--pulse {
+    animation: none;
+  }
 }
