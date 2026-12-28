@@ -30,13 +30,6 @@ const REVIEWS = [
   { id: 8, name: "Ava Thompson", role: "Marketing Director @ Nova", image: "/client-reviews/posters/poster-7.jpg", video: "/client-reviews/video/review-audio-7.mp4", webm: "/client-reviews/video/review-audio-7.webm" },
 ];
 
-const CARD_W = 454;
-const CARD_H = 657;
-const GAP = 26;
-const RAIL_START = -229;
-const RAIL_MOVE = 1667; // brings the 8th card flush to the right edge (fully revealed)
-const COMPACT_RAIL_MOVE = 1742;
-
 const resetVideo = (video: HTMLVideoElement | null) => {
   if (!video) return;
   video.pause();
@@ -47,7 +40,6 @@ const resetVideo = (video: HTMLVideoElement | null) => {
 export default function ClientReviewSection({ enabled = true }: { enabled?: boolean }) {
   const rootRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  const blockRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const playingRef = useRef<HTMLVideoElement | null>(null);
@@ -90,23 +82,24 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
   }, []);
 
   useEffect(() => {
-    if (compact) {
-      blockRef.current?.style.removeProperty("zoom");
-      return;
-    }
-    const el = blockRef.current;
-    if (!el) return;
-    const apply = () => {
-      const scale = Math.min(1, (window.innerWidth - 24) / 1918, (window.innerHeight - 40) / 1088);
-      el.style.setProperty("zoom", String(Math.max(0.5, scale * 0.8)));
-    };
-    apply();
-    window.addEventListener("resize", apply);
-    return () => window.removeEventListener("resize", apply);
-  }, [compact]);
-
-  useEffect(() => {
     if (!enabled) return;
+
+    const getRailMove = () => {
+      const rail = railRef.current;
+      const parent = rail?.parentElement;
+      if (!rail || !parent || !rail.children.length) return 0;
+      const style = getComputedStyle(rail);
+      const gap = parseFloat(style.columnGap) || 0;
+      const paddingLeft = parseFloat(style.paddingLeft) || 0;
+      const paddingRight = parseFloat(style.paddingRight) || 0;
+      const firstCard = rail.children[0] as HTMLElement;
+      const total =
+        paddingLeft +
+        rail.children.length * firstCard.offsetWidth +
+        (rail.children.length - 1) * gap +
+        paddingRight;
+      return Math.max(0, total - parent.clientWidth);
+    };
 
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
@@ -118,7 +111,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
         (media) => {
           const rail = railRef.current!;
           if (media.conditions?.isReduced) {
-            gsap.set(rail, { x: compact ? -COMPACT_RAIL_MOVE : RAIL_START });
+            gsap.set(rail, { x: 0 });
             return;
           }
 
@@ -138,7 +131,6 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
                 }
               },
               onUpdate: (self) => {
-                // If scrolling or scrubbing through the rail, prevent hover playback thrashing
                 if (Math.abs(self.getVelocity()) > 5) {
                   if (hoverTimeoutRef.current) {
                     clearTimeout(hoverTimeoutRef.current);
@@ -155,8 +147,8 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
 
           tl.fromTo(
             rail,
-            { x: compact ? 0 : RAIL_START },
-            { x: compact ? -COMPACT_RAIL_MOVE : RAIL_START - RAIL_MOVE, ease: "power1.inOut" },
+            { x: 0 },
+            { x: () => -getRailMove(), ease: "power1.inOut" },
             0,
           );
 
@@ -249,7 +241,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
     >
       <div
         ref={pinRef}
-        className="relative flex h-[100svh] w-full items-center overflow-hidden bg-white"
+        className="relative flex h-[100svh] w-full items-center justify-center overflow-hidden bg-white"
       >
         {compact ? (
           // Distinct keys stop React from reusing the desktop node, whose
@@ -286,23 +278,30 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
             </div>
           </div>
         ) : (
-          <div key="desktop" ref={blockRef} className="relative h-[1088px] w-[1918px] shrink-0">
+          <div
+            key="desktop"
+            className="review-desktop relative mx-auto flex h-[100svh] w-full max-w-[1920px] flex-col justify-center overflow-hidden"
+          >
             {/* Header */}
-            <div className="absolute left-[78px] top-0 w-[676px]">
-              <div className="flex size-[50px] items-center justify-center rounded-[8px] border-2 border-[#9a96ff]">
-                <svg viewBox="0 0 24 24" fill="none" className="size-[30px] text-[#9a96ff]" stroke="currentColor" strokeWidth="2">
+            <div className="review-pad">
+              <div className="flex size-[clamp(40px,2.6vw,50px)] items-center justify-center rounded-[8px] border-2 border-[#9a96ff]">
+                <svg viewBox="0 0 24 24" fill="none" className="size-[60%] text-[#9a96ff]" stroke="currentColor" strokeWidth="2">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" strokeLinecap="round" strokeLinejoin="round" />
                   <circle cx="12" cy="7" r="4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <h2 data-reveal className="mt-[39px] w-[676px] font-['Poppins',sans-serif] text-[60px] font-medium leading-[1.4] text-[#2d2f33]">
-                Hear what our customers are saying
+              <h2
+                data-reveal
+                className="mt-[clamp(14px,3.6vh,39px)] font-['Poppins',sans-serif] text-[clamp(36px,3.125vw,60px)] font-medium leading-[1.4] text-[#2d2f33]"
+              >
+                <span className="block">Hear what our</span>
+                <span className="block">customers are saying</span>
               </h2>
             </div>
 
-            {/* Card rail */}
-            <div className="absolute left-0 top-[299px] h-[657px] w-full overflow-hidden">
-              <div ref={railRef} className="review-rail flex w-max" style={{ gap: GAP }}>
+            {/* Card rail — full width, four cards visible with page margins */}
+            <div className="mt-[clamp(16px,3.5vh,38px)] w-full overflow-hidden">
+              <div ref={railRef} className="review-rail flex w-max">
                 {REVIEWS.map((review, i) => (
                   <ReviewCard
                     key={review.id}
@@ -319,14 +318,14 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
             </div>
 
             {/* Arrows */}
-            <div className="absolute left-[1650px] top-[1004px] flex gap-[25px]">
+            <div className="review-pad mt-[clamp(18px,4vh,44px)] flex justify-end gap-[var(--rgap)]">
               <button
                 type="button"
                 aria-label="Previous reviews"
                 onClick={() => window.scrollBy({ top: -window.innerHeight, behavior: "smooth" })}
-                className="flex size-[84px] items-center justify-center rounded-full bg-[#f1f1f1] text-[#2d2f33] transition-opacity duration-200 hover:opacity-80"
+                className="flex size-[clamp(56px,4.375vw,84px)] items-center justify-center rounded-full bg-[#f1f1f1] text-[#2d2f33] transition-opacity duration-200 hover:opacity-80"
               >
-                <svg viewBox="0 0 24 24" fill="none" className="size-[21px]" stroke="currentColor" strokeWidth="2">
+                <svg viewBox="0 0 24 24" fill="none" className="size-[25%]" stroke="currentColor" strokeWidth="2">
                   <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
@@ -334,13 +333,13 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
                 type="button"
                 aria-label="Next reviews"
                 onClick={() => window.scrollBy({ top: window.innerHeight, behavior: "smooth" })}
-                className="flex size-[84px] items-center justify-center rounded-full text-white"
+                className="flex size-[clamp(56px,4.375vw,84px)] items-center justify-center rounded-full text-white"
                 style={{
                   backgroundImage:
                     "linear-gradient(167.63deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)",
                 }}
               >
-                <svg viewBox="0 0 24 24" fill="none" className="size-[21px]" stroke="currentColor" strokeWidth="2">
+                <svg viewBox="0 0 24 24" fill="none" className="size-[25%]" stroke="currentColor" strokeWidth="2">
                   <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
@@ -373,8 +372,10 @@ function ReviewCard({
 
   return (
     <div
-      className="group relative shrink-0 cursor-pointer overflow-hidden rounded-[18px] bg-[#eeeefd]"
-      style={{ width: compact ? 250 : CARD_W, height: compact ? 362 : CARD_H }}
+      className={`group relative shrink-0 cursor-pointer overflow-hidden rounded-[18px] bg-[#eeeefd] ${
+        compact ? "" : "review-card--desktop"
+      }`}
+      style={compact ? { width: 250, height: 362 } : undefined}
       onPointerEnter={onEnter}
       onPointerLeave={onLeave}
       onClick={onTap}
@@ -413,8 +414,8 @@ function ReviewCard({
 
       {/* Play button */}
       <div className="pointer-events-none absolute inset-x-0 top-[32.26%] flex justify-center transition-opacity duration-200 group-hover:opacity-0">
-        <div className="flex size-[117px] items-center justify-center rounded-full border border-white/60 bg-white/30 max-sm:size-[70px]">
-          <svg viewBox="0 0 24 24" fill="white" className="size-[56px] translate-x-1 max-sm:size-[32px]">
+        <div className="review-play flex size-[117px] items-center justify-center rounded-full border border-white/60 bg-white/30 max-sm:size-[70px]">
+          <svg viewBox="0 0 24 24" fill="white" className="review-play-icon size-[56px] translate-x-1 max-sm:size-[32px]">
             <polygon points="5 3 19 12 5 21 5 3" />
           </svg>
         </div>
@@ -422,26 +423,38 @@ function ReviewCard({
 
       {/* Bottom scrim — smooth dark gradient without per-card live backdrop-blur */}
       <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 ${compact ? "h-[180px]" : "h-[323px]"}`}
+        className={`review-scrim pointer-events-none absolute inset-x-0 bottom-0 ${
+          compact ? "h-[180px]" : "h-[323px]"
+        }`}
         style={{
           background:
             "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0.68) 100%)",
         }}
       >
-        <div className={`absolute ${compact ? "left-4 bottom-4 flex flex-col gap-2" : "left-[33px] top-[136px] flex flex-col gap-[22px]"}`}>
-          <div className="flex items-center gap-2">
-            <span className={`relative block shrink-0 ${compact ? "size-[28px]" : "size-[47.68px]"}`}>
+        <div
+          className={`absolute ${
+            compact
+              ? "left-4 bottom-4 flex flex-col gap-2"
+              : "review-meta left-[33px] top-[136px] flex flex-col gap-[22px]"
+          }`}
+        >
+          <div className={`flex items-center gap-2 ${compact ? "" : "review-company-row"}`}>
+            <span
+              className={`review-logo relative block shrink-0 ${
+                compact ? "size-[28px]" : "size-[47.68px]"
+              }`}
+            >
               <Image src="/client-reviews/svg_3.svg" alt="" fill sizes="48px" className="object-contain" />
             </span>
-            <span className="whitespace-nowrap font-['Satoshi'] text-[20px] font-bold uppercase leading-none tracking-[0.06em] text-white max-sm:text-[13px]">
+            <span className="review-company whitespace-nowrap font-['Satoshi'] text-[20px] font-bold uppercase leading-none tracking-[0.06em] text-white max-sm:text-[13px]">
               {review.role.includes("@") ? review.role.split("@ ")[1] : review.role}
             </span>
           </div>
-          <div className={`flex flex-col ${compact ? "gap-1" : "gap-[9px]"}`}>
-            <h3 className="font-['Satoshi'] text-[28px] font-bold text-white max-sm:text-[17px]">
+          <div className={`flex flex-col ${compact ? "gap-1" : "review-name-gap gap-[9px]"}`}>
+            <h3 className="review-name font-['Satoshi'] text-[28px] font-bold text-white max-sm:text-[17px]">
               {review.name}
             </h3>
-            <p className="font-['Satoshi'] text-[21px] font-medium text-[#f2f2f2] max-sm:text-[13px]">
+            <p className="review-role font-['Satoshi'] text-[21px] font-medium text-[#f2f2f2] max-sm:text-[13px]">
               {review.role}
             </p>
           </div>

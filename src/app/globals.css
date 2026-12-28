@@ -861,7 +861,7 @@ body {
 }
 
 .hero-video-row {
-  width: min(1533px, calc(100vw - 32px));
+  width: min(1200px, calc(100vw - 32px));
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
@@ -888,8 +888,8 @@ body {
   }
   .hero-video-row {
     display: flex;
-    width: min(1533px, 88vw, calc(100vw - 40px));
-    height: clamp(200px, 28vw, 287px);
+    width: min(1200px, calc(100vw - 40px));
+    height: clamp(200px, 28vw, 250px);
     gap: clamp(12px, 2vw, 22px);
   }
   .hero-video-card {
@@ -909,9 +909,9 @@ body {
 
 @media (min-width: 1024px) {
   .hero-video-row {
-    width: min(1533px, 88vw, calc(100vw - 40px));
-    height: clamp(220px, 35vh, 420px);
-    gap: clamp(14px, 1.67vw, 32px);
+    width: min(1200px, calc(100vw - 48px));
+    height: clamp(230px, 31vh, 340px);
+    gap: clamp(12px, 1.67vw, 24px);
   }
 }
 
@@ -934,4 +934,72 @@ body {
     transition: none;
     transform: none;
   }
+}
+
+/* ============================================================
+   Client reviews — fluid full-width stage (formerly zoomed 80%)
+   ============================================================ */
+.review-desktop {
+  --rpad: clamp(24px, 4.06vw, 78px);
+  --rgap: clamp(14px, 1.3vw, 26px);
+  --rw: clamp(250px, 22vw, 454px);
+}
+
+.review-pad {
+  padding-inline: var(--rpad);
+}
+
+.review-desktop .review-rail {
+  gap: var(--rgap);
+  padding-inline: var(--rpad);
+}
+
+.review-card--desktop {
+  width: var(--rw);
+  height: calc(var(--rw) * 657 / 454);
+}
+
+.review-card--desktop .review-scrim {
+  height: calc(var(--rw) * 323 / 454);
+}
+
+.review-card--desktop .review-meta {
+  left: calc(var(--rw) * 33 / 454);
+  top: calc(var(--rw) * 136 / 454);
+  gap: calc(var(--rw) * 22 / 454);
+}
+
+.review-card--desktop .review-company-row {
+  gap: calc(var(--rw) * 8 / 454);
+}
+
+.review-card--desktop .review-logo {
+  width: calc(var(--rw) * 47.68 / 454);
+  height: calc(var(--rw) * 47.68 / 454);
+}
+
+.review-card--desktop .review-company {
+  font-size: calc(var(--rw) * 20 / 454);
+}
+
+.review-card--desktop .review-name-gap {
+  gap: calc(var(--rw) * 9 / 454);
+}
+
+.review-card--desktop .review-name {
+  font-size: calc(var(--rw) * 28 / 454);
+}
+
+.review-card--desktop .review-role {
+  font-size: calc(var(--rw) * 21 / 454);
+}
+
+.review-card--desktop .review-play {
+  width: calc(var(--rw) * 117 / 454);
+  height: calc(var(--rw) * 117 / 454);
+}
+
+.review-card--desktop .review-play-icon {
+  width: calc(var(--rw) * 56 / 454);
+  height: calc(var(--rw) * 56 / 454);
 }

@@ -40,8 +40,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Figma",
     src: "/hero/figma-assets/logo-figma.webp",
     centerX: 248,
-    centerY: 264,
-    size: 176,
+    centerY: 298,
+    size: 164,
     duration: 8.6,
     delay: -1.4,
     drift: 8,
@@ -50,8 +50,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "WordPress",
     src: "/hero/figma-assets/logo-wordpress.webp",
     centerX: 417,
-    centerY: 440,
-    size: 136,
+    centerY: 474,
+    size: 128,
     duration: 9.8,
     delay: -3.1,
     drift: -7,
@@ -60,8 +60,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "ChatGPT",
     src: "/hero/figma-assets/logo-chatgpt.webp",
     centerX: 190,
-    centerY: 602,
-    size: 158,
+    centerY: 636,
+    size: 148,
     duration: 7.8,
     delay: -4.6,
     drift: 9,
@@ -70,8 +70,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
     centerX: 1738,
-    centerY: 623,
-    size: 168,
+    centerY: 657,
+    size: 156,
     duration: 8.9,
     delay: -2.3,
     drift: 7,
@@ -80,8 +80,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Code",
     src: "/hero/figma-assets/logo-code.webp",
     centerX: 1622,
-    centerY: 244,
-    size: 196,
+    centerY: 278,
+    size: 184,
     duration: 10.4,
     delay: -5.4,
     drift: -8,
@@ -90,8 +90,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     name: "Adobe Premiere",
     src: "/hero/figma-assets/logo-pr.webp",
     centerX: 1515,
-    centerY: 498,
-    size: 206,
+    centerY: 532,
+    size: 192,
     duration: 9.2,
     delay: -0.8,
     drift: 6,
@@ -267,7 +267,7 @@ export default function MuseHero({
         <div className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col">
           <div
             data-muse-copy
-            className="flex flex-col items-center px-5 pt-[clamp(92px,14vh,130px)] text-center sm:px-8 md:pt-[clamp(100px,15.1vh,182px)]"
+            className="flex flex-col items-center px-5 pt-[clamp(100px,15vh,138px)] text-center sm:px-8 md:pt-[clamp(112px,17.3vh,208px)]"
           >
             <h1
               data-muse-title
