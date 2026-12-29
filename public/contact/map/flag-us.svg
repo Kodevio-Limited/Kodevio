@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80.5263" height="153" viewBox="0 0 80.5263 153" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Vertical_United_States_Flag 1" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M0 0H80.5263V153H0V0Z" fill="#BF0A30"/>
+<path id="Vector_2" d="M6.19434 76.5H8.77531M37.166 76.5H34.585M13.9373 76.5H19.0992M24.2611 76.5H29.4231" stroke-width="153" stroke="white"/>
+<path id="Vector_3" d="M0 0V61.2H46.4575V0H0Z" fill="#00205B"/>
+<path id="Vector_4" d="M43.3605 76.5H45.9415M74.3321 76.5H71.7512M51.1034 76.5H56.2653M61.4273 76.5H66.5892" stroke-width="153" stroke="white"/>
+<g id="Group">
+<path id="Vector_5" d="M0 0H43.3603V61.2H0V0Z" fill="url(#pattern0_0_4)"/>
+<path id="Vector_7" d="M4.33691 5.1001H39.0252V56.1001H4.33691V5.1001Z" fill="url(#pattern1_0_4)"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="80.5263" height="153" fill="white"/>
+</clipPath>
+<pattern id="pattern0_0_4" patternUnits="userSpaceOnUse" patternTransform="matrix(8.67207 0 0 10.2 0 0)" preserveAspectRatio="none" viewBox="0 0 42 49.4" width="1" height="1">
+<g id="pattern0_0_4_inner">
+<g id="Frame">
+<path id="Vector_6" d="M9 24.7L30.708 31.753L17.292 13.287V36.113L30.708 17.647L9 24.7Z" fill="white"/>
+</g>
+</g>
+</pattern><pattern id="pattern1_0_4" patternUnits="userSpaceOnUse" patternTransform="matrix(8.67207 0 0 10.2 4.33691 5.1001)" preserveAspectRatio="none" viewBox="0 0 42 49.4" width="1" height="1">
+<g id="pattern1_0_4_inner">
+<g id="Frame_2">
+<path id="Vector_8" d="M9 24.7L30.708 31.753L17.292 13.287V36.113L30.708 17.647L9 24.7Z" fill="white"/>
+</g>
+</g>
+</pattern></defs>
+</svg>

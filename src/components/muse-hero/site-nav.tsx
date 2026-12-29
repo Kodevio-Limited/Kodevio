@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import SplitButton from "./split-button";
@@ -528,6 +529,18 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                   </li>
                 );
               })}
+              <li>
+                <Link
+                  href="/contact"
+                  onClick={() => {
+                    closeMega();
+                    setMenuOpen(false);
+                  }}
+                  className="flex cursor-pointer items-center font-[Satoshi] text-[16px] leading-[1.4] font-medium text-[#e9e9e9] transition-colors duration-200 hover:text-white"
+                >
+                  Contact
+                </Link>
+              </li>
             </ul>
 
             <div className="relative z-10 flex items-center gap-2">
@@ -806,6 +819,22 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                   </li>
                 );
               })}
+              <li>
+                <Link
+                  href="/contact"
+                  onClick={() => {
+                    closeMega();
+                    setMenuOpen(false);
+                    setMobileAccordion(null);
+                  }}
+                  className="flex w-full items-center justify-between rounded-2xl px-5 py-3 font-[Satoshi] text-[17px] font-medium text-white transition-colors duration-200 hover:bg-white/10"
+                >
+                  <span>Contact</span>
+                  <svg viewBox="0 0 24 24" fill="none" className="size-4 text-white" aria-hidden="true">
+                    <path d="M7 17 17 7M17 7H7M17 7v10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+              </li>
               <li className="pt-1 sm:hidden">
                 <SplitButton
                   className="w-full [&>span:last-child]:flex-1"

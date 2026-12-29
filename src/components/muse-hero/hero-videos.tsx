@@ -1,6 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+
+export type HeroVideoCardControl = {
+  style?: CSSProperties;
+  editing?: boolean;
+  active?: boolean;
+  badge?: string | null;
+  onPointerDown?: (event: ReactPointerEvent<HTMLButtonElement>) => void;
+  onPointerMove?: (event: ReactPointerEvent<HTMLButtonElement>) => void;
+  onPointerUp?: (event: ReactPointerEvent<HTMLButtonElement>) => void;
+  onPointerCancel?: (event: ReactPointerEvent<HTMLButtonElement>) => void;
+  onKeyDown?: (event: ReactKeyboardEvent<HTMLButtonElement>) => void;
+};
 
 /*
  * Three hero showcase clips (portrait / wide / portrait, matching Figma
@@ -77,11 +96,16 @@ function PlayIcon({ playing }: { playing: boolean }) {
 export default function HeroVideos({
   paused = false,
   playAll = false,
+  editing = false,
+  cards,
 }: {
   paused?: boolean;
   playAll?: boolean;
+  editing?: boolean;
+  cards?: HeroVideoCardControl[];
 }) {
-  const [active, setActive] = useState<number | null>(null);
+  const [activeState, setActive] = useState<number | null>(null);
+  const active = editing ? null : activeState;
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
 
   /* Once the whole video strip is in view every clip plays; before that,
@@ -104,6 +128,7 @@ export default function HeroVideos({
     <div className="hero-video-row" aria-label="Kodevio showreel clips">
       {VIDEOS.map((video, index) => {
         const isActive = active === index;
+        const control = cards?.[index];
         return (
           <button
             key={video.id}
@@ -112,26 +137,40 @@ export default function HeroVideos({
             aria-pressed={isActive}
             data-active={isActive ? "true" : "false"}
             onPointerEnter={(event) => {
-              if (event.pointerType !== "touch") setActive(index);
+              if (!editing && event.pointerType !== "touch") setActive(index);
             }}
             onPointerLeave={(event) => {
-              if (event.pointerType !== "touch") {
+              if (!editing && event.pointerType !== "touch") {
                 setActive((current) => (current === index ? null : current));
               }
             }}
-            onFocus={() => setActive(index)}
-            onBlur={() => setActive((current) => (current === index ? null : current))}
+            onFocus={() => {
+              if (!editing) setActive(index);
+            }}
+            onBlur={() => {
+              if (!editing) setActive((current) => (current === index ? null : current));
+            }}
             onPointerDown={(event) => {
+              if (editing) {
+                control?.onPointerDown?.(event);
+                return;
+              }
               if (event.pointerType === "touch") {
                 setActive((current) => (current === index ? null : index));
               }
             }}
+            onPointerMove={editing ? control?.onPointerMove : undefined}
+            onPointerUp={editing ? control?.onPointerUp : undefined}
+            onPointerCancel={editing ? control?.onPointerCancel : undefined}
+            onKeyDown={editing ? control?.onKeyDown : undefined}
             className={`hero-video-card group relative block cursor-pointer overflow-hidden rounded-[20px] border bg-[#e9e9e9] text-left outline-none transition-[transform,border-color,box-shadow,flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-[#9a96ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0b0f] motion-reduce:transition-none ${
+              editing ? "hero-editable" : ""
+            } ${editing && control?.active ? "hero-editable--active" : ""} ${
               isActive
                 ? "z-10 border-white/45 shadow-[0_28px_70px_rgba(0,0,0,0.55),0_0_0_1px_rgba(154,150,255,0.35),0_0_60px_rgba(104,97,238,0.28)]"
                 : "border-white/15 shadow-[0_16px_40px_rgba(0,0,0,0.35)]"
             }`}
-            style={{ "--card-grow": grow[index] } as CSSProperties}
+            style={{ "--card-grow": grow[index], ...control?.style } as CSSProperties}
           >
             <video
               ref={(node) => {
@@ -167,6 +206,11 @@ export default function HeroVideos({
                 {video.meta}
               </p>
             </div>
+            {editing && control?.active && control.badge ? (
+              <span className="hero-editable__badge hero-editable__badge--card">
+                {control.badge}
+              </span>
+            ) : null}
           </button>
         );
       })}

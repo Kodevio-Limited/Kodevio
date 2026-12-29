@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 /*
  * Footer — Figma 1267:41863 (link columns + offices), 1267:57151 (AI row)
@@ -81,10 +82,12 @@ const AI_LINKS = [
 ];
 
 
-export default function SiteFooter() {
+export default function SiteFooter({ compact = true }: { compact?: boolean } = {}) {
   return (
     <footer aria-label="Site footer" className="relative w-full bg-white text-[#1a1a1a]">
-      <div className="compact-80 mx-auto w-full max-w-[1757px] px-5 pb-10 pt-16 sm:px-8 lg:pt-24">
+      <div
+        className={`${compact ? "compact-80 " : ""}mx-auto w-full max-w-[1757px] px-5 pb-10 pt-16 sm:px-8 lg:pt-24`}
+      >
         {/* ---------- Navigation columns ---------- */}
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:grid-cols-[1.15fr_0.85fr_0.85fr_0.85fr_1.3fr] lg:gap-x-10">
           {COLUMNS.map((column) => (
@@ -93,16 +96,23 @@ export default function SiteFooter() {
                 {column.title}
               </h3>
               <ul className="mt-5 flex flex-col gap-[13px]">
-                {column.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="footer-link font-['Satoshi'] text-[14px] leading-[1.4] text-[#4b4b4b] transition-colors duration-200 hover:text-[#5851ea] sm:text-[16px]"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
+                {column.links.map((link) => {
+                  const linkClass =
+                    "footer-link font-['Satoshi'] text-[14px] leading-[1.4] text-[#4b4b4b] transition-colors duration-200 hover:text-[#5851ea] sm:text-[16px]";
+                  return (
+                    <li key={link}>
+                      {column.title === "Quick Links" && link === "Contact" ? (
+                        <Link href="/contact" className={linkClass}>
+                          {link}
+                        </Link>
+                      ) : (
+                        <a href="#" className={linkClass}>
+                          {link}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           ))}

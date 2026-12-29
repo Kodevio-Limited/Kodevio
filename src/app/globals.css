@@ -698,11 +698,58 @@ body {
    hero copy/button and the video strip. */
 .hero-cosmic {
   --hero-video-gap: clamp(4px, 0.55vh, 8px);
+  /* 0 = initial (scroll top), 1 = final (after scroll). GSAP drives
+     --hero-scroll-progress; the editor previews a phase with --hero-edit-progress. */
+  --hero-progress: var(--hero-edit-progress, var(--hero-scroll-progress, 0));
 }
 
 @media (min-width: 1024px) {
   .hero-copy-video-gap {
     padding-top: var(--hero-video-gap);
+  }
+}
+
+/* HERO COPY SIZE — interpolates between start and end scales on scroll. */
+.hero-title-text {
+  font-size: calc(
+    32px * (var(--hero-title-start, 1) + var(--hero-title-delta, 0) * var(--hero-progress, 0))
+  );
+}
+
+.hero-subtext-text {
+  font-size: calc(
+    16px * (var(--hero-subtext-start, 1) + var(--hero-subtext-delta, 0) * var(--hero-progress, 0))
+  );
+}
+
+@media (min-width: 640px) {
+  .hero-title-text {
+    font-size: calc(
+      46px * (var(--hero-title-start, 1) + var(--hero-title-delta, 0) * var(--hero-progress, 0))
+    );
+  }
+
+  .hero-subtext-text {
+    font-size: calc(
+      20px *
+        (var(--hero-subtext-start, 1) + var(--hero-subtext-delta, 0) * var(--hero-progress, 0))
+    );
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-title-text {
+    font-size: calc(
+      clamp(38px, 3.75vw, 72px) *
+        (var(--hero-title-start, 1) + var(--hero-title-delta, 0) * var(--hero-progress, 0))
+    );
+  }
+
+  .hero-subtext-text {
+    font-size: calc(
+      clamp(22px, 1.72vw, 33px) *
+        (var(--hero-subtext-start, 1) + var(--hero-subtext-delta, 0) * var(--hero-progress, 0))
+    );
   }
 }
 
@@ -839,6 +886,68 @@ body {
   letter-spacing: 0.02em;
   white-space: nowrap;
   pointer-events: none;
+}
+
+/* HERO COMPONENT EDITOR: headline, subtext, CTA, video strip, cards, trust. */
+.hero-editable {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: 1px dashed rgba(255, 255, 255, 0.24);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.hero-editable:hover {
+  outline-color: rgba(255, 255, 255, 0.5);
+}
+
+.hero-editable--active {
+  cursor: grabbing;
+  outline: 1px solid rgba(196, 181, 253, 0.9);
+}
+
+.hero-editable:focus-visible {
+  outline: 2px solid #a78bfa;
+}
+
+.hero-video-card.hero-editable {
+  cursor: grab;
+}
+
+.hero-video-card.hero-editable--active {
+  cursor: grabbing;
+}
+
+.hero-editable__badge {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(20, 18, 32, 0.88);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hero-editable__badge--card {
+  bottom: auto;
+  top: 8px;
+}
+
+.hero-editable__badge--handle {
+  pointer-events: auto;
+  cursor: grab;
+  border-color: rgba(196, 181, 253, 0.45);
+  background: rgba(20, 18, 32, 0.94);
 }
 
 @keyframes hero-rays-breathe {
@@ -1031,12 +1140,19 @@ body {
   --btn-icon-w: 44px;
 }
 
+.split-button--xl {
+  --btn-icon-w: 48px;
+}
+
 @media (min-width: 768px) {
   .split-button--default {
     --btn-icon-w: 44px;
   }
   .split-button--large {
     --btn-icon-w: 52px;
+  }
+  .split-button--xl {
+    --btn-icon-w: 58px;
   }
 }
 
@@ -1108,5 +1224,768 @@ body {
   }
   .split-button__text--pulse {
     animation: none;
+  }
+}
+
+/* ============================================================
+   Contact page — map office callouts & world highlights
+   Figma 1589:45751 / 1602:109 (map frame 1959.296 × 994).
+   Cards scale with the map frame via container query units so the
+   exact 1920 composition holds down to the 1280 overlay breakpoint.
+   ============================================================ */
+.contact-map-frame {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 1959.296 / 994;
+}
+
+/* Art occupies the Figma map image box inside the frame. */
+.contact-map-art {
+  position: absolute;
+  top: 4.79%;
+  left: 1.117%;
+  width: 97.52%;
+  aspect-ratio: 1911 / 920;
+}
+
+.contact-map-base {
+  user-select: none;
+}
+
+/* ---------- Territorial expansion highlights ---------- */
+.contact-territory {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: circle(0% at var(--ox) var(--oy));
+  transform-origin: var(--ox) var(--oy);
+  will-change: clip-path, transform, opacity;
+}
+
+.contact-territory img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform-origin: var(--ox) var(--oy);
+  filter: drop-shadow(0 0 0.35cqw rgba(124, 116, 255, 0.6));
+  transition:
+    filter 0.35s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-map-frame.is-expanded .contact-territory {
+  animation: contact-territory-expand var(--duration, 1.2s) cubic-bezier(0.22, 1, 0.36, 1)
+    var(--delay, 0s) both;
+}
+
+.contact-map-frame.is-expanded .contact-territory.is-replay {
+  animation-delay: 0s;
+  animation-duration: 1.05s;
+}
+
+@keyframes contact-territory-expand {
+  0% {
+    opacity: 0;
+    clip-path: circle(0% at var(--ox) var(--oy));
+    transform: scale(0.55);
+  }
+  18% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(130% at var(--ox) var(--oy));
+    transform: scale(1);
+  }
+}
+
+.contact-territory.is-hot img {
+  filter: drop-shadow(0 0 0.75cqw rgba(154, 150, 255, 0.95)) brightness(1.12);
+  transform: scale(1.03);
+}
+
+.contact-territory.is-active img {
+  filter: drop-shadow(0 0 1.05cqw rgba(154, 150, 255, 1)) brightness(1.18);
+  transform: scale(1.045);
+}
+
+.contact-territory--bd img {
+  filter: drop-shadow(0 0 0.7cqw rgba(124, 116, 255, 0.9));
+}
+
+.contact-territory--bd.is-hot img,
+.contact-territory--bd.is-active img {
+  filter: drop-shadow(0 0 1.1cqw rgba(154, 150, 255, 1)) brightness(1.2);
+}
+
+/* ---------- Expansion route (Dhaka → Stockholm → USA) ---------- */
+.contact-map-routes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease 2.85s;
+}
+
+@media (min-width: 768px) {
+  .contact-map-routes {
+    display: block;
+  }
+}
+
+.contact-map-frame.is-expanded .contact-map-routes {
+  opacity: 1;
+}
+
+.contact-map-route {
+  fill: none;
+  stroke: url(#contactRouteGrad);
+  stroke-width: 1.35;
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+  animation: contact-route-flow 1.6s linear infinite;
+}
+
+.contact-map-route-dot {
+  fill: #edeaff;
+  opacity: 0;
+}
+
+.contact-map-frame.is-expanded .contact-map-route-dot {
+  opacity: 1;
+}
+
+@keyframes contact-route-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* ---------- Office cards ---------- */
+.contact-map-card {
+  position: absolute;
+  z-index: 7;
+  display: none;
+  width: 12.6064cqw;
+  height: 7.1965cqw;
+  padding: 0;
+  border: 0.1cqw solid transparent;
+  border-radius: 0.6125cqw;
+  background: #ffffff;
+  color: #000000;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 0 0.18cqw 0.7cqw rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s ease,
+    border-color 0.28s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 1280px) {
+  .contact-map-card {
+    display: block;
+  }
+}
+
+.contact-map-frame.is-expanded .contact-map-card {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  animation: contact-card-in 0.68s cubic-bezier(0.22, 1.25, 0.36, 1) var(--card-delay, 0s)
+    backwards;
+}
+
+@keyframes contact-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.1cqw) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* soft light sweep across the card on hover, clipped to the card body */
+.contact-map-card__clip {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.contact-map-card__sheen {
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 116, 255, 0.18) 45%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(124, 116, 255, 0.18) 55%,
+    transparent
+  );
+  transform: translateX(-260%) skewX(-18deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-map-card:hover .contact-map-card__sheen,
+.contact-map-card.is-active .contact-map-card__sheen {
+  transform: translateX(430%) skewX(-18deg);
+}
+
+/* pulsing outline when a country is pinned */
+.contact-map-card::before {
+  content: "";
+  position: absolute;
+  inset: -0.1cqw;
+  z-index: -1;
+  border-radius: inherit;
+  border: 0.16cqw solid rgba(154, 150, 255, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.97);
+}
+
+.contact-map-card.is-active::before {
+  animation: contact-card-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes contact-card-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+}
+
+.contact-map-card.is-hot {
+  z-index: 12;
+  transform: translateY(-0.35cqw) scale(1.022);
+  border-color: rgba(154, 150, 255, 0.65);
+  box-shadow:
+    0 0.9cqw 1.8cqw rgba(0, 0, 0, 0.38),
+    0 0 0 0.14cqw rgba(154, 150, 255, 0.45);
+}
+
+.contact-map-card.is-active {
+  z-index: 11;
+  transform: translateY(-0.5cqw) scale(1.03);
+  border-color: #8f89ff;
+  box-shadow:
+    0 1cqw 2.2cqw rgba(0, 0, 0, 0.4),
+    0 0 0 0.18cqw rgba(154, 150, 255, 0.38);
+}
+
+.contact-map-card:focus-visible {
+  outline: 2px solid #9a96ff;
+  outline-offset: 0.22cqw;
+}
+
+.contact-map-card__flag {
+  position: absolute;
+  top: 0.3062cqw;
+  left: 0.3062cqw;
+  width: 4.032cqw;
+  height: 6.584cqw;
+  overflow: hidden;
+  border-radius: 0.3062cqw;
+  background: #b5b5b5;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-map-card.is-hot .contact-map-card__flag {
+  transform: scale(1.045);
+}
+
+.contact-map-card__flag img {
+  display: block;
+  max-width: none;
+}
+
+.contact-map-card__flag--us img {
+  width: 4.1102cqw;
+  height: 7.8097cqw;
+}
+
+.contact-map-card__flag--se img {
+  width: 4.1153cqw;
+  height: 6.584cqw;
+}
+
+.contact-map-card__flag--bd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-map-card__flag-bd-rot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.0423cqw;
+  height: 6.737cqw;
+}
+
+.contact-map-card__flag-bd-rot img {
+  width: 6.737cqw;
+  height: 4.0423cqw;
+  transform: rotate(90deg);
+}
+
+.contact-map-card__text {
+  position: absolute;
+  top: 0.3062cqw;
+  left: 5.0018cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6125cqw;
+  width: 6.9413cqw;
+  line-height: 1.4;
+  color: #000000;
+}
+
+.contact-map-card__title {
+  font-family: var(--font-satoshi);
+  font-size: clamp(13px, 0.9697cqw, 19px);
+  font-weight: 500;
+}
+
+.contact-map-card__address {
+  font-family: var(--font-satoshi);
+  font-size: clamp(8.5px, 0.6125cqw, 12px);
+  font-weight: 400;
+}
+
+.contact-map-card__tail {
+  position: absolute;
+  top: calc(100% - 0.06cqw);
+  left: 50%;
+  display: block;
+  width: 2.21cqw;
+  height: auto;
+  transform: translateX(-50%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-map-card.is-hot .contact-map-card__tail {
+  transform: translateX(-50%) translateY(0.16cqw);
+}
+
+/* ---------- Country markers ---------- */
+.contact-map-marker {
+  position: absolute;
+  z-index: 4;
+  display: none;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 1280px) {
+  .contact-map-marker {
+    display: block;
+  }
+}
+
+.contact-map-frame.is-expanded .contact-map-marker {
+  opacity: 1;
+  visibility: visible;
+  animation: contact-marker-in 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) var(--marker-delay, 0s)
+    backwards;
+}
+
+@keyframes contact-marker-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.contact-map-marker__ring {
+  position: absolute;
+  inset: 0;
+  border: 0.09cqw solid rgba(154, 150, 255, 0.85);
+  border-radius: 9999px;
+  animation: contact-marker-pulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.contact-map-marker__ring--delay {
+  animation-delay: 1.4s;
+}
+
+.contact-map-marker__dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.72cqw;
+  height: 0.72cqw;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.2cqw rgba(154, 150, 255, 0.65),
+    0 0 0.8cqw rgba(154, 150, 255, 0.9);
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+.contact-map-marker.is-hot .contact-map-marker__dot,
+.contact-map-marker:hover .contact-map-marker__dot {
+  background: #dedcff;
+  transform: translate(-50%, -50%) scale(1.35);
+}
+
+.contact-map-marker.is-active .contact-map-marker__dot {
+  background: #c3bfff;
+  transform: translate(-50%, -50%) scale(1.55);
+}
+
+.contact-map-marker:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+
+@keyframes contact-marker-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.55);
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+/* ---------- Section reveal ---------- */
+.contact-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Contact channels (email / phone / WhatsApp) ---------- */
+.contact-channel__text {
+  display: inline-block;
+}
+
+.contact-channel__line {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: #9a96ff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-channel:hover .contact-channel__line,
+.contact-channel:focus-visible .contact-channel__line {
+  transform: scaleX(1);
+}
+
+.contact-channel:active .contact-channel__icon {
+  transform: scale(0.92);
+}
+
+/* ---------- Mobile office cards ---------- */
+.contact-office-card {
+  cursor: pointer;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.28s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.contact-office-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(154, 150, 255, 0.65);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+}
+
+.contact-office-card:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.contact-office-card.is-active {
+  transform: translateY(-3px);
+  border-color: #7c74ff;
+  box-shadow:
+    0 18px 38px rgba(102, 95, 234, 0.35),
+    0 0 0 4px rgba(124, 116, 255, 0.18);
+}
+
+.contact-office-card__pin {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #7c74ff;
+  opacity: 0.3;
+  box-shadow: 0 0 0 4px rgba(124, 116, 255, 0.14);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.contact-office-card:hover .contact-office-card__pin,
+.contact-office-card.is-active .contact-office-card__pin {
+  opacity: 1;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px rgba(124, 116, 255, 0.2);
+}
+
+/* ============================================================
+   Contact page — live form, press feedback & card motion
+   ============================================================ */
+.contact-field {
+  position: relative;
+}
+
+.contact-field::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #9a96ff, #665fea);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.contact-field:focus-within::after {
+  transform: scaleX(1);
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  caret-color: #9a96ff;
+}
+
+.contact-field-group > span:first-child {
+  transition:
+    color 0.25s ease,
+    letter-spacing 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-field-group:focus-within > span:first-child {
+  color: #c3bfff;
+  letter-spacing: 0.045em;
+}
+
+.contact-select-chevron {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease;
+}
+
+.contact-select-wrap:focus-within .contact-select-chevron {
+  color: #c3bfff;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.contact-form-status:not(:empty) {
+  animation: contact-status-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes contact-status-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-submit:active {
+  transform: scale(0.985);
+}
+
+.contact-founders .contact-founder {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Click ripple (created at pointer position by ContactEffects) */
+.contact-click-ripple {
+  position: fixed;
+  z-index: 100;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(154, 150, 255, 0.55) 0%,
+    rgba(154, 150, 255, 0.22) 42%,
+    rgba(154, 150, 255, 0) 72%
+  );
+  animation: contact-ripple 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.contact-click-ripple.is-control {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  background: radial-gradient(
+    circle,
+    rgba(174, 170, 255, 0.72) 0%,
+    rgba(124, 116, 255, 0.3) 44%,
+    rgba(124, 116, 255, 0) 72%
+  );
+}
+
+@keyframes contact-ripple {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+/* ---------- Contact logo cards (same flip language as home) ---------- */
+.contact-logo-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-logo-card:hover {
+  transform: translateY(-5px);
+}
+
+.contact-logo-card:hover .card-face {
+  border-color: #cfc7ff;
+  box-shadow: 0 18px 34px rgba(102, 95, 234, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-map-card,
+  .contact-map-card::before,
+  .contact-map-card__sheen,
+  .contact-map-card__flag,
+  .contact-map-card__tail,
+  .contact-territory,
+  .contact-territory img,
+  .contact-map-marker,
+  .contact-map-marker__ring,
+  .contact-map-routes,
+  .contact-map-route,
+  .contact-reveal,
+  .contact-channel__line,
+  .contact-office-card,
+  .contact-office-card__pin,
+  .contact-field::after,
+  .contact-select-chevron,
+  .contact-logo-card {
+    transition: none;
+    animation: none;
+  }
+  .contact-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .contact-map-card {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .contact-map-marker {
+    opacity: 1;
+    visibility: visible;
+  }
+  .contact-territory {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+  }
+  .contact-map-marker__ring {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  .contact-map-routes {
+    display: none;
+  }
+  .contact-click-ripple {
+    display: none;
+  }
+  .contact-map-card.is-hot,
+  .contact-map-card.is-active,
+  .contact-territory.is-hot img,
+  .contact-territory.is-active img,
+  .contact-logo-card:hover,
+  .contact-office-card:hover,
+  .contact-office-card.is-active,
+  .contact-founder.group:hover > div:first-child {
+    transform: none;
   }
 }
