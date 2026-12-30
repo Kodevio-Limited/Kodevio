@@ -973,11 +973,9 @@ body {
   animation-play-state: paused;
 }
 
-/* Four hero video containers (Figma 1510:114908) + trust row, rising in on scroll */
+/* Four hero video containers (Figma 1510:114908) + trust row — static in hero */
 .hero-video-reveal {
-  transform: translateY(110px) scale(0.94);
-  transform-origin: 50% 100%;
-  will-change: transform;
+  transform: none;
 }
 
 .hero-video-row {
@@ -1003,9 +1001,6 @@ body {
 }
 
 @media (min-width: 768px) {
-  .hero-video-reveal {
-    transform: translateY(min(16vh, 170px)) scale(0.94);
-  }
   .hero-video-row {
     display: flex;
     width: min(1200px, calc(100vw - 40px));

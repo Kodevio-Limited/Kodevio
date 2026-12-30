@@ -16,7 +16,6 @@ import SmoothScroll from "@/components/smooth-scroll";
 import SiteFooter from "@/components/site-footer";
 import ContactSection from "@/components/contact-section";
 import TextReveal from "@/components/text-reveal";
-import CompanyReveal from "@/components/company-reveal";
 import WhatWeDoSection from "@/components/what-we-do";
 import { useEffect, useState } from "react";
 
@@ -82,10 +81,9 @@ export default function Home() {
         last = next;
         setScrolledPastHero(next);
       }
-      // Pause the hero ambient loops once the 150svh hero runway has fully
-      // scrolled past; pausing early would freeze snow/logos still in view.
+      // Pause the hero ambient loops once the hero has scrolled out of view.
       const heroHeight = Math.max(window.innerHeight, 1);
-      const covered = y >= heroHeight * 1.5 - 4;
+      const covered = y >= heroHeight - 4;
       if (covered !== lastCovered) {
         lastCovered = covered;
         setHeroCovered(covered);
@@ -111,25 +109,15 @@ export default function Home() {
         <SmoothScroll />
         {/* Masked line-slide reveal for section headings / body copy */}
         <TextReveal enabled={true} />
-        {/* Section 1: Hero Section — stays pinned while the copy rises and the
-            video strip reveals; the next section then slides over it. */}
-        <div className="sticky top-0 z-0">
-          <HeroSection
-            isNavVisible={!scrolledPastHero}
-            paused={heroCovered}
-          />
-        </div>
-        {/* Scroll runway: holds the pinned hero for 50svh after the reveal so
-            the next section slides up over it instead of scrolling in flow. */}
-        <div aria-hidden="true" className="pointer-events-none h-[50svh] w-full" />
+        {/* Section 1: Hero Section — static, in normal page flow */}
+        <HeroSection
+          isNavVisible={!scrolledPastHero}
+          paused={heroCovered}
+        />
 
-        {/* Transition band + Company Logos — slide up over the sticky hero */}
-        {/* All content after the hero sits on an opaque layer so the sticky hero
-          never shows through at the sides of max-width sections. */}
-      <div className="relative z-10 bg-white">
-      <CompanyReveal enabled={true}>
+        {/* All content after the hero sits on an opaque layer in normal flow */}
+      <div className="relative bg-white">
           <CompaniesSection enabled={true} />
-        </CompanyReveal>
 
         {/* Section 3: CEO & Platform Stats — pinned quote/stats */}
         <CeoSection enabled={true} />

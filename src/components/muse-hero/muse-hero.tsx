@@ -9,14 +9,9 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
 import HeroVideos from "./hero-videos";
 import SiteNav from "./site-nav";
 import SplitButton from "./split-button";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /* ============================================================
  * HERO SIZE CONTROLS — edit these numbers to resize the hero
@@ -31,28 +26,24 @@ gsap.registerPlugin(ScrollTrigger);
  *   – ChatGPT uses `HERO_TUNING.chatgptLogoSize`; Claude uses
  *     `HERO_TUNING.ctaLogoSize` (artwork padding differs).
  * • Other hero components (headline, subtext, Contact Us button,
- *   video strip, each video card, trust row): edit their initial /
- *   final translate offsets in HERO_ELEMENT_CONFIG below, or drag
- *   them in `?logos=edit` and copy the values. Offsets are design px
- *   on a 1200×1206 reference and interpolate on scroll.
+ *   video strip, each video card, trust row): edit their translate
+ *   offsets in HERO_ELEMENT_CONFIG below, or drag them in `?logos=edit`
+ *   and copy the values. Offsets are design px on a 1200×1206 reference.
  * • Headline / subtext size: use the sliders in `?logos=edit` or
- *   change `titleScale` / `subtextScale` (initial) and
- *   `endTitleScale` / `endSubtextScale` (final) here. 1 = base size,
- *   1.1 = 10% larger, 0.9 = 10% smaller. Scrolling interpolates
- *   between the initial and final multipliers.
+ *   change `titleScale` / `subtextScale` here. 1 = base size,
+ *   1.1 = 10% larger, 0.9 = 10% smaller.
  * • Headline / subtext / button classes: marked "HERO COPY SIZE"
  *   in the JSX below.
  * • Gap between copy and video row: edit `--hero-video-gap` in
  *   globals.css (marked "HERO VIDEO GAP").
- * • Scroll lift of the hero copy: change the values right here.
+ *
+ * The hero is a static, page-flow section — no scroll-linked movement.
  * ============================================================ */
 const HERO_TUNING = {
-  copyLiftVh: 0.012, // how far the hero copy rises on scroll (fraction of viewport height)
-  copyLiftMaxPx: 14, // maximum rise in px
-  titleScale: 1.1, // headline size multiplier at scroll start
-  subtextScale: 0.8, // subtext size multiplier at scroll start
-  endTitleScale: 1.1, // headline size multiplier at scroll end
-  endSubtextScale: 0.8, // subtext size multiplier at scroll end
+  titleScale: 1.1,
+  subtextScale: 0.8,
+  endTitleScale: 1.1,
+  endSubtextScale: 0.8,
   ctaLogoSize: 143, // Claude icon size (design px at 1200px content width)
   chatgptLogoSize: 200, // ChatGPT icon size — larger because its artwork has more transparent padding
 };
@@ -66,25 +57,6 @@ function layoutOffsetTop(el: HTMLElement, boundary: HTMLElement): number {
     if (node && !boundary.contains(node)) break;
   }
   return top;
-}
-
-// How far the hero copy lifts on scroll so the playing videos get room.
-// Bounded so the headline never crowds the top navbar.
-function computeCopyLift(section: HTMLElement): number {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
-  const copy = section.querySelector<HTMLElement>("[data-muse-copy]");
-  if (!copy) return 0;
-  const top = layoutOffsetTop(copy, section);
-  if (window.innerWidth < 768) {
-    return Math.max(0, Math.min(18, top - 96));
-  }
-  const reserve = window.innerWidth < 1024 ? 88 : 108;
-  const maxLift = Math.max(0, top - reserve);
-  return Math.min(
-    Math.round(window.innerHeight * HERO_TUNING.copyLiftVh),
-    HERO_TUNING.copyLiftMaxPx,
-    maxLift,
-  );
 }
 
 const AVATARS = [
@@ -298,8 +270,6 @@ export default function MuseHero({
   const logoStageRef = useRef<HTMLDivElement>(null);
   const logoDragRef = useRef<LogoDrag | null>(null);
   const elementDragRef = useRef<ElementDrag | null>(null);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
-  const [videosRevealed, setVideosRevealed] = useState(false);
   const [editingLogos, setEditingLogos] = useState(false);
   const [logoOverrides, setLogoOverrides] = useState<Record<string, LogoPhases>>({});
   const [elementOverrides, setElementOverrides] = useState<
@@ -757,104 +727,6 @@ export default function MuseHero({
     };
   }, []);
 
-  /* Scroll-linked reveal: over the first ~36% of a viewport of scroll the
-     copy rises slightly, the floating logos interpolate from their initial
-     to final positions / text sizes via --hero-scroll-progress, and the
-     taller four-card video strip rises from below the fold, pops to full
-     size, then holds fully visible (and starts playing) before the next
-     section slides over. */
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const copy = section.querySelector<HTMLElement>("[data-muse-copy]");
-    const cards = section.querySelector<HTMLElement>(".hero-video-reveal");
-    const background = section.querySelector<HTMLElement>("[data-muse-bg]");
-    if (!copy || !cards || !background) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(cards, { clearProps: "transform" });
-      return;
-    }
-
-    let revealed = false;
-    const setRevealed = (value: boolean) => {
-      if (value === revealed) return;
-      revealed = value;
-      setVideosRevealed(value);
-    };
-
-    const startOffset = () =>
-      window.innerWidth < 768 ? 110 : Math.min(window.innerHeight * 0.16, 170);
-
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: () => `+=${Math.round(window.innerHeight * 0.36)}`,
-        scrub: 0.5,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => setRevealed(self.progress >= 0.82),
-        onRefresh: (self) => setRevealed(self.progress >= 0.82),
-      },
-    });
-
-    timeline
-      .fromTo(
-        copy,
-        { y: 0 },
-        {
-          y: () => -computeCopyLift(section),
-          ease: "power2.out",
-          duration: 1,
-        },
-        0,
-      )
-      .fromTo(
-        section,
-        { "--hero-scroll-progress": 0 },
-        {
-          "--hero-scroll-progress": 1,
-          ease: "power2.out",
-          duration: 1,
-        },
-        0,
-      )
-      .fromTo(
-        cards,
-        { y: startOffset, scale: 0.94, transformOrigin: "50% 100%" },
-        { y: 0, scale: 1, ease: "power2.out", duration: 1 },
-        0,
-      )
-      .fromTo(background, { scale: 1 }, { scale: 1.06, ease: "none", duration: 1 }, 0);
-
-    setRevealed((timeline.scrollTrigger?.progress ?? 0) >= 0.82);
-
-    timelineRef.current = timeline;
-
-    return () => {
-      timelineRef.current = null;
-      timeline.scrollTrigger?.kill();
-      timeline.kill();
-    };
-  }, []);
-
-  /* While the editor is open, drive the scroll timeline to the selected
-     phase so Initial / Final previews match the real top / scrolled states. */
-  useEffect(() => {
-    const timeline = timelineRef.current;
-    if (!timeline) return;
-    const trigger = timeline.scrollTrigger;
-    if (editingLogos) {
-      trigger?.disable(false);
-      timeline.pause();
-      timeline.progress(editorPhase === "end" ? 1 : 0);
-    } else {
-      trigger?.enable(false);
-      trigger?.update();
-    }
-  }, [editingLogos, editorPhase]);
-
   const scrollToContact = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     const target = document.getElementById("contact");
@@ -1188,7 +1060,7 @@ export default function MuseHero({
               >
                 <HeroVideos
                   paused={paused}
-                  playAll={videosRevealed}
+                  playAll={true}
                   editing={editingLogos}
                   cards={videoCardControls}
                 />
