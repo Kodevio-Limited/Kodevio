@@ -1,5 +1,6 @@
 "use client";
 
+import SplitButton from "@/components/muse-hero/split-button";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -124,29 +125,9 @@ export default function DigitalProductsSection({ enabled = true }: { enabled?: b
         </p>
 
         <div className="mt-8">
-          <a
-            href="#all-work"
-            className="inline-flex h-[59px] items-center justify-center gap-2 rounded-[57px] px-9 py-4 font-['Satoshi'] text-[20px] font-bold text-white shadow-[0px_4px_16px_rgba(104,97,238,0.25)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105"
-            style={{
-              backgroundImage:
-                "linear-gradient(168.14deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-            }}
-          >
-            <span>See all work</span>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="size-5"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            >
-              <path
-                d="M7 17L17 7M17 7H7M17 7V17"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
+          <SplitButton href="#all-work" variant="dark" size="large">
+            See all work
+          </SplitButton>
         </div>
       </div>
 

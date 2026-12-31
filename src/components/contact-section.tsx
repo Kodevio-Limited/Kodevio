@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import SplitButton from "@/components/muse-hero/split-button";
 import { useState, type FormEvent } from "react";
 
 /*
@@ -163,22 +164,11 @@ export default function ContactSection() {
             />
           </label>
 
-          <div className="flex flex-col gap-3 sm:col-span-2">
-            <button
-              type="submit"
-              className="group flex h-[58px] w-full items-center justify-center gap-2 rounded-[57px] font-['Satoshi'] text-[18px] font-bold text-white transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(167.63deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)",
-                boxShadow: "0 8px 26px rgba(104,97,238,0.35)",
-              }}
-            >
+          <div className="flex flex-col items-start gap-3 sm:col-span-2">
+            <SplitButton as="button" type="submit" size="large">
               Submit
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-5 transition-transform duration-200 group-hover:translate-x-0.5">
-                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            <p aria-live="polite" className="min-h-[18px] text-center font-['Satoshi'] text-[12px] text-[#8f8f8f]">
+            </SplitButton>
+            <p aria-live="polite" className="min-h-[18px] font-['Satoshi'] text-[12px] text-[#8f8f8f]">
               {sent ? "Opening your mail app — thanks for reaching out." : ""}
             </p>
           </div>

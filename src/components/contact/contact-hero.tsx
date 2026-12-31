@@ -90,7 +90,7 @@ export default function ContactHero() {
           <Link href="/" aria-label="Kodevio home" className="shrink-0">
             <KodevioGlassLogo className="h-[26px] sm:h-[30px] md:h-[33px] xl:h-[37px]" />
           </Link>
-          <SplitButton href="#contact-form" size="xl" onClick={scrollToForm}>
+          <SplitButton href="#contact-form" onClick={scrollToForm}>
             Get Started
           </SplitButton>
         </div>
@@ -247,9 +247,8 @@ export default function ContactHero() {
               <SplitButton
                 as="button"
                 type="submit"
-                size="xl"
-                className="contact-submit w-full"
-                labelClassName="flex-1"
+                size="large"
+                className="contact-submit"
               >
                 Submit
               </SplitButton>

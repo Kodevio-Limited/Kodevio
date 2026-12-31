@@ -5,6 +5,7 @@ import ContactHero from "@/components/contact/contact-hero";
 import ContactLogos from "@/components/contact/contact-logos";
 import ContactMap from "@/components/contact/contact-map";
 import SiteFooter from "@/components/site-footer";
+import SectionEditor from "@/components/pages/section-editor";
 
 export const metadata: Metadata = {
   title: "Contact Us — Kodevio",
@@ -20,6 +21,7 @@ export default function ContactPage() {
       <ContactLogos />
       <ContactMap />
       <SiteFooter contactWidth />
+      <SectionEditor />
     </main>
   );
 }

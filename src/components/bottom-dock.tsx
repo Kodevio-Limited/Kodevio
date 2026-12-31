@@ -1,5 +1,6 @@
 "use client";
 
+import SplitButton from "@/components/muse-hero/split-button";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type TransitionEvent } from "react";
@@ -316,24 +317,17 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
 
             <div className={`my-4 h-px w-full sm:my-5 ${darkBackdrop ? "bg-black/10" : "bg-white/15"}`} />
 
-            <a
+            <SplitButton
               href="#contact"
+              variant={darkBackdrop ? "dark" : "light"}
               onClick={(e) => {
                 closeMenu();
                 e.preventDefault();
                 goTo("#contact");
               }}
-              className="flex h-[42px] w-[172px] max-w-full items-center justify-center gap-[6px] rounded-[57px] font-['Satoshi'] text-[14px] font-bold text-white shadow-[0_4px_16.3px_11px_rgba(0,0,0,0.12)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] sm:h-[46px] sm:w-[184px] sm:text-[15px]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(167.63deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-              }}
             >
-              <span>Get Started</span>
-              <svg viewBox="0 0 24 24" fill="none" className="size-5 sm:size-6" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+              Get Started
+            </SplitButton>
 
             {/* Desktop hover flyout */}
             {NAV_ITEMS.map((item) => {

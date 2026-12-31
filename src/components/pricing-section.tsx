@@ -1,5 +1,6 @@
 "use client";
 
+import SplitButton from "@/components/muse-hero/split-button";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -71,8 +72,6 @@ const ROW = [
   { src: "/pricing/hd/10.webp", alt: "App UI showcase" },
 ];
 
-const BUTTON_GRADIENT =
-  "linear-gradient(171.81deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)";
 
 function Row({ direction, compact }: { direction: "top" | "bottom"; compact: boolean }) {
   // Duplicated once so the strip is two full sets wide — every card wraps
@@ -304,27 +303,27 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
         SaaS teams lose time managing designers, developers, and communication. We join your team
         to design, build, and launch faster.
       </p>
-      <a
-        href="#contact"
-        onClick={(event) => {
-          event.preventDefault();
-          const target = document.getElementById("contact");
-          if (!target) return;
-          const lenis = (
-            window as unknown as {
-              lenis?: { scrollTo: (el: HTMLElement) => void };
-            }
-          ).lenis;
-          if (lenis) lenis.scrollTo(target);
-          else target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }}
-        className={`inline-flex items-center justify-center gap-2 rounded-[57px] font-['Satoshi'] text-[20px] font-bold text-white ${
-          compact ? "mt-7 h-[49px] px-6 text-[16px]" : "mt-[36px] h-[59px] w-[295px]"
-        }`}
-        style={{ backgroundImage: BUTTON_GRADIENT, boxShadow: "0 4px 16.3px rgba(0,0,0,0.12)" }}
-      >
-        See pricing &amp; availability
-      </a>
+      <div className={compact ? "mt-7" : "mt-[36px]"}>
+        <SplitButton
+          href="#contact"
+          variant="dark"
+          size={compact ? "default" : "large"}
+          onClick={(event) => {
+            event.preventDefault();
+            const target = document.getElementById("contact");
+            if (!target) return;
+            const lenis = (
+              window as unknown as {
+                lenis?: { scrollTo: (el: HTMLElement) => void };
+              }
+            ).lenis;
+            if (lenis) lenis.scrollTo(target);
+            else target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+        >
+          See pricing &amp; availability
+        </SplitButton>
+      </div>
     </div>
   );
 

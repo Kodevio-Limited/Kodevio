@@ -200,9 +200,8 @@ export default function SiteFooter(
 
         {/*
          * Figma 1267:57198 "Glass effect 2" — the giant wordmark sits behind a
-         * fluted-glass panel: 12 vertical strips, each with a 100px background
-         * blur and a transparent → graphite → transparent gradient at 45%.
-         * The bars match the download's 71.58px pitch (3px overlap).
+         * horizontal fluted-glass panel: 4 horizontal strips, each with a
+         * 100px background blur and a subtle light gradient.
          */}
         <div aria-hidden="true" className="relative mt-8 w-full overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -216,16 +215,14 @@ export default function SiteFooter(
             className="h-auto w-full select-none [mask-image:linear-gradient(to_bottom,#000_54%,rgba(0,0,0,0)_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_54%,rgba(0,0,0,0)_100%)]"
           />
 
-          <div className="pointer-events-none absolute inset-0 flex">
-            {Array.from({ length: 12 }, (_, index) => (
+          <div className="pointer-events-none absolute inset-x-[2%] inset-y-[8%] flex flex-col justify-center gap-[5%]">
+            {Array.from({ length: 4 }, (_, index) => (
               <span
                 key={index}
-                className="h-full flex-1 opacity-45 backdrop-blur-[100px] [-webkit-backdrop-filter:blur(100px)]"
+                className="w-full flex-1 rounded-[4px] opacity-30 backdrop-blur-[100px] [-webkit-backdrop-filter:blur(100px)]"
                 style={{
-                  marginLeft: index === 0 ? 0 : -1.5,
-                  marginRight: index === 11 ? 0 : -1.5,
                   backgroundImage:
-                    "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(35,35,35,0.2) 78%, rgba(255,255,255,0) 100%)",
+                    "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(35,35,35,0.16) 45%, rgba(255,255,255,0) 100%)",
                 }}
               />
             ))}

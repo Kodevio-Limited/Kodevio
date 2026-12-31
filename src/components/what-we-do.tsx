@@ -1,5 +1,6 @@
 "use client";
 
+import SplitButton from "@/components/muse-hero/split-button";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -291,19 +292,7 @@ export default function WhatWeDoSection({
                 <p className={`mt-3 max-w-[480px] font-['Satoshi'] text-[14px] leading-[1.5] sm:text-[16px] ${service.dark ? "text-[#e6e6e6]" : "text-[#686868]"}`}>
                   {service.description}
                 </p>
-                <a
-                  href="#contact"
-                  className="mt-5 inline-flex h-[46px] items-center justify-center gap-[6px] rounded-[57px] px-[26px] font-['Satoshi'] text-[15px] font-bold text-white shadow-[0_4px_8px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:scale-105"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(166.67deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-                  }}
-                >
-                  See More
-                  <svg viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                    <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+                <SplitButton href="#contact" variant={service.dark ? "light" : "dark"} size="large" className="mt-5">See More</SplitButton>
                 <div className={`relative mt-7 aspect-[16/10] w-full max-w-[480px] overflow-hidden rounded-[18px] ${service.imageBg}`}>
                   <Image
                     src={service.image}
@@ -383,19 +372,7 @@ export default function WhatWeDoSection({
                   </p>
                 </div>
 
-                <a
-                  href="#contact"
-                  className="mt-[37px] flex h-[59px] items-center justify-center gap-[7px] rounded-[57px] px-[34px] py-[16px] font-['Satoshi',sans-serif] text-[20px] font-bold text-white shadow-[0px_4px_8.15px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:scale-105"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(166.67deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-                  }}
-                >
-                  <span>See More</span>
-                  <svg viewBox="0 0 24 24" fill="none" className="size-5 text-white" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+                <SplitButton href="#contact" variant="dark" size="large" className="mt-[37px]">See More</SplitButton>
 
                 {/* Desk with keyboard & wireframe sketchbook */}
                 <div
@@ -431,19 +408,7 @@ export default function WhatWeDoSection({
                   </p>
                 </div>
 
-                <a
-                  href="#contact"
-                  className="mt-[37px] flex h-[59px] items-center justify-center gap-[7px] rounded-[57px] px-[34px] py-[16px] font-['Satoshi',sans-serif] text-[20px] font-bold text-white shadow-[0px_4px_8.15px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:scale-105"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(166.67deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-                  }}
-                >
-                  <span>See More</span>
-                  <svg viewBox="0 0 24 24" fill="none" className="size-5 text-white" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+                <SplitButton href="#contact" variant="light" size="large" className="mt-[37px]">See More</SplitButton>
 
                 {/* iPhone mockup on purple gradient */}
                 <div
@@ -492,19 +457,7 @@ export default function WhatWeDoSection({
                   </p>
                 </div>
 
-                <a
-                  href="#contact"
-                  className="mt-[37px] flex h-[59px] items-center justify-center gap-[7px] rounded-[57px] px-[34px] py-[16px] font-['Satoshi',sans-serif] text-[20px] font-bold text-white shadow-[0px_4px_8.15px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:scale-105"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(166.67deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-                  }}
-                >
-                  <span>See More</span>
-                  <svg viewBox="0 0 24 24" fill="none" className="size-5 text-white" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+                <SplitButton href="#contact" variant="dark" size="large" className="mt-[37px]">See More</SplitButton>
 
                 {/* Tablet dashboard mockup on warm coral gradient — Figma 437:1588 */}
                 <div
@@ -542,19 +495,7 @@ export default function WhatWeDoSection({
                   </p>
                 </div>
 
-                <a
-                  href="#contact"
-                  className="mt-[37px] flex h-[59px] items-center justify-center gap-[7px] rounded-[57px] px-[34px] py-[16px] font-['Satoshi',sans-serif] text-[20px] font-bold text-white shadow-[0px_4px_8.15px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:scale-105"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(166.67deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-                  }}
-                >
-                  <span>See More</span>
-                  <svg viewBox="0 0 24 24" fill="none" className="size-5 text-white" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+                <SplitButton href="#contact" variant="light" size="large" className="mt-[37px]">See More</SplitButton>
 
                 {/* Orange phone mockup on concrete steps */}
                 <div
@@ -605,19 +546,7 @@ export default function WhatWeDoSection({
                   </p>
                 </div>
 
-                <a
-                  href="#contact"
-                  className="mt-[37px] flex h-[59px] items-center justify-center gap-[7px] rounded-[57px] px-[34px] py-[16px] font-['Satoshi',sans-serif] text-[20px] font-bold text-white shadow-[0px_4px_8.15px_rgba(0,0,0,0.12)] transition-transform duration-200 hover:scale-105"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(166.67deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-                  }}
-                >
-                  <span>See More</span>
-                  <svg viewBox="0 0 24 24" fill="none" className="size-5 text-white" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+                <SplitButton href="#contact" variant="dark" size="large" className="mt-[37px]">See More</SplitButton>
 
                 {/* Tote bag on bush under blue sky */}
                 <div

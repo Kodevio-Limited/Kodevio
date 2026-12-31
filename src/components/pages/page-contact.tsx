@@ -93,7 +93,7 @@ export default function PageContact() {
             </label>
           </div>
           <div className="relative mt-[34px] lg:mt-[42px]">
-            <SplitButton as="button" type="submit" size="xl" className="w-full" labelClassName="flex-1">Submit</SplitButton>
+            <SplitButton as="button" type="submit" size="large">Submit</SplitButton>
             <p aria-live="polite" className="absolute top-full left-0 pt-2 font-['Satoshi'] text-[12px] text-[#b9b9b9]">{sent ? "Opening your mail app — thanks for reaching out." : ""}</p>
           </div>
         </form>

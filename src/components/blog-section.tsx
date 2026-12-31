@@ -1,5 +1,6 @@
 "use client";
 
+import SplitButton from "@/components/muse-hero/split-button";
 import Image from "next/image";
 
 /*
@@ -114,20 +115,9 @@ export default function BlogSection() {
         </div>
 
         <div className="mt-12 flex justify-center lg:mt-[80px]">
-          <a
-            href="#blog"
-            className="group flex h-[56px] items-center justify-center gap-2 rounded-[57px] px-[28px] font-['Satoshi'] text-[17px] font-bold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] sm:h-[59px] sm:px-[32px] sm:text-[18px]"
-            style={{
-              backgroundImage:
-                "linear-gradient(167.63deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)",
-              boxShadow: "0 4px 16.3px 11px rgba(0,0,0,0.06)",
-            }}
-          >
+          <SplitButton href="#blog" variant="dark" size="large">
             View All Blog
-            <svg viewBox="0 0 24 24" fill="none" className="size-5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
+          </SplitButton>
         </div>
       </div>
     </section>

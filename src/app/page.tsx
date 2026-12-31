@@ -17,6 +17,7 @@ import SiteFooter from "@/components/site-footer";
 import ContactSection from "@/components/contact-section";
 import TextReveal from "@/components/text-reveal";
 import WhatWeDoSection from "@/components/what-we-do";
+import SectionEditor from "@/components/pages/section-editor";
 import { useEffect, useState } from "react";
 
 import gsap from "gsap";
@@ -165,6 +166,7 @@ export default function Home() {
 
         {/* Floating Bottom Navigation Dock */}
         <BottomDock visible={scrolledPastHero} />
+        <SectionEditor />
       </main>
     </>
   );

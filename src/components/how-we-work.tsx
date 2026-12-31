@@ -1,5 +1,6 @@
 "use client";
 
+import SplitButton from "@/components/muse-hero/split-button";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -84,8 +85,6 @@ const PHASES = [
 // Cards animate in phase order (1 → 2 → 3 → 4); later cards paint on top.
 const CARD_ORDER = [...PHASES];
 
-const BUTTON_GRADIENT =
-  "linear-gradient(171.81deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)";
 
 function FolderCard({
   phase,
@@ -379,16 +378,11 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
                 strategy call to post-launch scaling.
               </p>
 
-              <a
-                href="#contact"
-                className="mt-[40px] inline-flex h-[59px] w-[308px] items-center justify-center gap-[7px] rounded-[57px] font-['Satoshi'] text-[20px] font-bold text-white"
-                style={{ backgroundImage: BUTTON_GRADIENT, boxShadow: "0 4px 8.15px rgba(0,0,0,0.12)" }}
-              >
-                Explore AI Capabilities
-                <svg viewBox="0 0 24 24" fill="none" className="size-[24px]" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
+              <div className="mt-[40px]">
+                <SplitButton href="/ai-capabilities" variant="dark" size="large">
+                  Explore AI Capabilities
+                </SplitButton>
+              </div>
             </div>
 
             {/* Right folder stack — phase 4 ends on top, 4 tabs exposed */}

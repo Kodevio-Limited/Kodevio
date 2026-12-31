@@ -862,6 +862,7 @@ export default function MuseHero({
             {/* HERO COPY SIZE — headline (size multiplier via --hero-title-scale) */}
             <h1
               data-muse-title
+              data-edit-component="Headline"
               {...editableElementProps("title")}
               className={`hero-title-text muse-display muse-rise pointer-events-auto mx-auto max-w-[1040px] text-balance leading-[1.18] font-medium tracking-[-0.025em] text-white [text-shadow:0_2px_24px_rgba(8,5,18,0.35)] sm:leading-[1.24] md:leading-[1.32] ${
                 editingLogos
@@ -881,6 +882,7 @@ export default function MuseHero({
 
             {/* HERO COPY SIZE — subtext (size multiplier via --hero-subtext-scale) */}
             <p
+              data-edit-component="Hero subtext"
               {...editableElementProps("subtext")}
               className={`hero-subtext-text muse-display muse-rise mt-[clamp(12px,2.08vh,25px)] max-w-[920px] text-balance text-center leading-[1.4] font-normal text-white [text-shadow:0_1px_16px_rgba(8,5,18,0.35)] ${
                 editingLogos
@@ -900,6 +902,7 @@ export default function MuseHero({
 
             <div
               data-muse-cta
+              data-edit-component="Contact Us button"
               {...editableElementProps("cta")}
               className={`muse-rise pointer-events-auto mt-[clamp(20px,3.58vh,43px)] flex justify-center ${
                 editingLogos
@@ -926,6 +929,7 @@ export default function MuseHero({
               className="hero-video-reveal pointer-events-auto flex w-full flex-col items-center"
             >
               <div
+                data-edit-component="Video strip"
                 {...editableElementProps("video-row")}
                 className={`relative w-fit ${
                   editingLogos
@@ -951,6 +955,7 @@ export default function MuseHero({
 
               <div
                 aria-label="Trusted by 200+ teams"
+                data-edit-component="Review / trust row"
                 {...editableElementProps("trust")}
                 className={`mt-[clamp(10px,1.5vh,18px)] flex flex-wrap items-center justify-center gap-x-[9px] gap-y-2 sm:gap-x-[15px] lg:gap-x-[19px] ${
                   editingLogos

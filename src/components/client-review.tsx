@@ -334,10 +334,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
                 aria-label="Next reviews"
                 onClick={() => window.scrollBy({ top: window.innerHeight, behavior: "smooth" })}
                 className="flex size-[clamp(56px,4.375vw,84px)] items-center justify-center rounded-full text-white"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(167.63deg, rgb(154,150,255) 8.4213%, rgb(104,97,238) 47.735%, rgb(88,81,234) 87.048%)",
-                }}
+                style={{ backgroundColor: "#0f0e13" }}
               >
                 <svg viewBox="0 0 24 24" fill="none" className="size-[25%]" stroke="currentColor" strokeWidth="2">
                   <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />

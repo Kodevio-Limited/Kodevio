@@ -1,5 +1,6 @@
 "use client";
 
+import SplitButton from "@/components/muse-hero/split-button";
 import { useEffect, useRef, useState } from "react";
 
 /*
@@ -381,19 +382,9 @@ export default function OtherBrandsSection() {
           </p>
 
           <div className="mt-8">
-            <a
-              href="#kodemount"
-              className="inline-flex h-[59px] items-center justify-center gap-2 rounded-[57px] px-9 py-4 font-[Satoshi] text-[20px] font-bold text-white shadow-[0px_4px_16px_rgba(104,97,238,0.25)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105"
-              style={{
-                backgroundImage:
-                  "linear-gradient(170.25deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-              }}
-            >
-              <span>View KodeMount</span>
-              <svg viewBox="0 0 24 24" fill="none" className="size-5" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+            <SplitButton href="#kodemount" variant="dark" size="large">
+              View KodeMount
+            </SplitButton>
           </div>
         </div>
 
@@ -418,19 +409,9 @@ export default function OtherBrandsSection() {
           </p>
 
           <div className="mt-8">
-            <a
-              href="#kodeorbit"
-              className="inline-flex h-[59px] items-center justify-center gap-2 rounded-[57px] px-9 py-4 font-[Satoshi] text-[20px] font-bold text-white shadow-[0px_4px_16px_rgba(104,97,238,0.25)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105"
-              style={{
-                backgroundImage:
-                  "linear-gradient(169.79deg, rgb(154, 150, 255) 8.4213%, rgb(104, 97, 238) 47.735%, rgb(88, 81, 234) 87.048%)",
-              }}
-            >
-              <span>View KodeOrbit</span>
-              <svg viewBox="0 0 24 24" fill="none" className="size-5" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+            <SplitButton href="#kodeorbit" variant="dark" size="large">
+              View KodeOrbit
+            </SplitButton>
           </div>
         </div>
       </div>

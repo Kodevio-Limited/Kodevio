@@ -15,6 +15,7 @@ type SplitButtonBase = {
   className?: string;
   labelClassName?: string;
   size?: "default" | "large" | "xl";
+  variant?: "light" | "dark";
 };
 
 type SplitButtonAsAnchor = SplitButtonBase & {
@@ -34,16 +35,20 @@ export default function SplitButton(props: SplitButtonAsAnchor | SplitButtonAsBu
 
   const xl = size === "xl";
   const large = size === "large";
+  const dark = props.variant === "dark";
   const [textPulse, setTextPulse] = useState(0);
-  const shadow = xl
+  const shadow = xl || dark
     ? "shadow-[0_3.6px_7.34px_rgba(0,0,0,0.12)]"
     : "shadow-[0_3.6px_14.67px_9.9px_rgba(0,0,0,0.12)]";
+  const surface = dark
+    ? "bg-[#0f0e13] text-white group-hover:bg-[#23212c]"
+    : "bg-white text-[#0c0b0f] group-hover:bg-[#f4f3f7]";
 
   const content = (
     <>
       <span
         aria-hidden="true"
-        className={`split-button__arrow-box absolute top-0 left-0 flex shrink-0 items-center justify-center overflow-hidden rounded-[4.5px] bg-white text-[#0c0b0f] transition-colors duration-200 group-hover:bg-[#f4f3f7] ${shadow} ${
+        className={`split-button__arrow-box absolute top-0 left-0 flex shrink-0 items-center justify-center overflow-hidden rounded-[4.5px] transition-colors duration-200 ${surface} ${shadow} ${
           /* BUTTON SIZE — icon box (edit height/width here; width lives in
              globals.css under .split-button--default / --large / --xl) */
           xl
@@ -75,7 +80,7 @@ export default function SplitButton(props: SplitButtonAsAnchor | SplitButtonAsBu
         </svg>
       </span>
       <span
-        className={`split-button__label flex items-center justify-center overflow-hidden rounded-[4.5px] bg-white font-[Satoshi] font-medium leading-[1.4] whitespace-nowrap text-[#0c0b0f] transition-colors duration-200 group-hover:bg-[#f4f3f7] ${shadow} ${
+        className={`split-button__label flex items-center justify-center overflow-hidden rounded-[4.5px] font-[Satoshi] font-medium leading-[1.4] whitespace-nowrap transition-colors duration-200 ${surface} ${shadow} ${
           /* BUTTON SIZE — label box (edit height, horizontal padding, text size) */
           xl
             ? "h-[44px] px-[20px] text-[14px] md:h-[53px] md:px-[30.6px] md:text-[16px]"
@@ -96,7 +101,7 @@ export default function SplitButton(props: SplitButtonAsAnchor | SplitButtonAsBu
 
   const classes = `split-button group inline-flex items-center rounded-[4.5px] align-middle transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a96ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0b0f] motion-reduce:transition-none ${
     xl ? "split-button--xl" : large ? "split-button--large" : "split-button--default"
-  } ${className}`;
+  } ${dark ? "split-button--dark" : ""} ${className}`;
 
   const pulseHandlers = {
     onMouseEnter: () => setTextPulse((n) => n + 1),
