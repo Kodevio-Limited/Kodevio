@@ -15,10 +15,9 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
  *
  * Section content uses the same compact-80 width as the home sections.
  * Interaction:
- *  - On scroll into view the three highlighted territories are conquered in
- *    sequence from left to right: USA → Sweden → Bangladesh, sweeping across
- *    each country progressively rather than colouring it all at once.
- *  - Office cards + markers pop in with a spring after all three conquests
+ *  - On scroll into view all three territories (USA, Sweden, Bangladesh) are
+ *    conquered at the same time with a progressive left-to-right sweep.
+ *  - Office cards pop in together with a spring once all three conquests
  *    finish; hovering lifts and glows, clicking pins a country and replays
  *    its conquest sweep.
  */
@@ -45,8 +44,6 @@ type Office = {
   name: string;
   address: string;
   position: { left: string; top: string };
-  marker: { left: string; top: string };
-  markerDelay: string;
   cardDelay: string;
   territory: Territory;
 };
@@ -57,16 +54,14 @@ const OFFICES: Office[] = [
     name: "USA",
     address: "30 N Gould St Ste R Sheridan, WY 82801, USA",
     position: { left: "12.91%", top: "19.32%" },
-    marker: { left: "20.07%", top: "42.42%" },
-    markerDelay: "3.38s",
-    cardDelay: "3.45s",
+    cardDelay: "1.7s",
     territory: {
       src: "/contact/map/highlight-us.png",
       style: { left: "12.1926%", top: "33.8043%", width: "16.4312%", height: "16.7391%" },
       ox: "54%",
       oy: "42%",
       delay: "0.1s",
-      duration: "1.5s",
+      duration: "1.35s",
     },
   },
   {
@@ -74,16 +69,14 @@ const OFFICES: Office[] = [
     name: "Sweden",
     address: "Stockholmsvägen 20D, 195 34 Märsta, Sweden",
     position: { left: "44.30%", top: "5.03%" },
-    marker: { left: "51.53%", top: "26.03%" },
-    markerDelay: "3.58s",
-    cardDelay: "3.65s",
+    cardDelay: "1.7s",
     territory: {
       src: "/contact/map/highlight-se.png",
       style: { left: "49.9215%", top: "16.8478%", width: "3.9770%", height: "13.1522%" },
       ox: "72%",
       oy: "62%",
-      delay: "1.4s",
-      duration: "1.15s",
+      delay: "0.1s",
+      duration: "1.35s",
     },
   },
   {
@@ -91,16 +84,14 @@ const OFFICES: Office[] = [
     name: "Bangladesh",
     address: "51/A/10 Afrozaloy, West Rajabazar Panthapath, Dhaka",
     position: { left: "65.28%", top: "34.00%" },
-    marker: { left: "71.50%", top: "51.77%" },
-    markerDelay: "3.78s",
-    cardDelay: "3.85s",
+    cardDelay: "1.7s",
     territory: {
       src: "/contact/map/highlight-bd.png",
       style: { left: "71.4819%", top: "49.0217%", width: "1.6222%", height: "3.6957%" },
       ox: "55%",
       oy: "52%",
-      delay: "2.4s",
-      duration: "0.9s",
+      delay: "0.1s",
+      duration: "1.35s",
     },
   },
 ];
@@ -260,7 +251,7 @@ export default function ContactMap() {
       aria-label="Kodevio offices and contact details"
       className="relative w-full overflow-hidden bg-[#0d0d0d] pt-12 pb-[clamp(24px,1.823vw,35px)] text-white sm:pt-[45px]"
     >
-      <div className="compact-80 mx-auto w-full max-w-[1757px] px-5 sm:px-8">
+      <div className="compact-80 mx-auto w-full max-w-[1560px] px-5 sm:px-8 min-[1200px]:px-[30px]">
         <div className="grid gap-y-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:justify-between lg:gap-x-[clamp(32px,3vw,60px)]">
           <h2 className="contact-reveal max-w-[916px] font-['Poppins'] text-[clamp(30px,2.344vw,45px)] leading-[1.51] font-medium text-white">
             Have a project or an idea? Let&apos;s connect and explore what&apos;s possible
@@ -298,7 +289,7 @@ export default function ContactMap() {
       </div>
 
       {/* ---------- World map + office callouts (desktop) ---------- */}
-      <div className="compact-80 contact-reveal mx-auto mt-[clamp(40px,4.27vw,82px)] w-full max-w-[1757px]">
+      <div className="compact-80 contact-reveal mx-auto mt-[clamp(40px,4.27vw,82px)] w-full max-w-[1500px]">
         <div ref={frameRef} className="contact-map-frame">
           <div className="contact-map-art">
             <img
@@ -339,11 +330,6 @@ export default function ContactMap() {
           {OFFICES.map((office) => {
             const isActive = selected === office.country;
             const isHot = active === office.country;
-            const markerStyle = {
-              left: office.marker.left,
-              top: office.marker.top,
-              "--marker-delay": office.markerDelay,
-            } as CSSProperties;
             const cardStyle = {
               left: office.position.left,
               top: office.position.top,
@@ -351,26 +337,6 @@ export default function ContactMap() {
             } as CSSProperties;
             return (
               <div key={`office-${office.country}`}>
-                <button
-                  type="button"
-                  aria-label={`Highlight ${office.name} office`}
-                  aria-pressed={isActive}
-                  onClick={() => handleSelect(office.country)}
-                  onMouseEnter={() => setHovered(office.country)}
-                  onMouseLeave={() => setHovered(null)}
-                  onFocus={() => setHovered(office.country)}
-                  onBlur={() => setHovered(null)}
-                  className={`contact-map-marker ${isActive ? "is-active" : ""} ${isHot ? "is-hot" : ""}`}
-                  style={markerStyle}
-                >
-                  <span className="contact-map-marker__ring" aria-hidden="true" />
-                  <span
-                    className="contact-map-marker__ring contact-map-marker__ring--delay"
-                    aria-hidden="true"
-                  />
-                  <span className="contact-map-marker__dot" aria-hidden="true" />
-                </button>
-
                 <button
                   type="button"
                   aria-label={`${office.name} office — ${office.address}`}

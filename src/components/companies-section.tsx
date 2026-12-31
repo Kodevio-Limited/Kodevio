@@ -161,7 +161,7 @@ export default function CompaniesSection({ enabled = true }: { enabled?: boolean
       ref={rootRef}
       id="companies"
       aria-label="Trusted Companies"
-      className="relative z-10 w-full bg-white px-4 pt-16 pb-20 sm:px-8 sm:pt-20 lg:pt-[84px] lg:pb-[140px]"
+      className="relative z-10 w-full bg-white px-4 pt-12 pb-20 sm:px-8 sm:pt-12 lg:pt-[28px] lg:pb-[140px]"
     >
       {/* Figma 324:24031 — 1583 wide: 2×4 grid (5px gaps) + 29px + caption */}
       <div className="compact-80 mx-auto flex w-full max-w-[1583px] flex-col items-center gap-[29px]">

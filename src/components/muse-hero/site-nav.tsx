@@ -258,7 +258,7 @@ const NAV_LINKS: NavItem[] = [
       {
         label: "UI/UX Design",
         description: "Interfaces, dashboards & prototypes.",
-        href: "#services",
+        href: "/ui-ux-design",
         icon: "pen",
         category: "design",
       },
@@ -277,9 +277,9 @@ const NAV_LINKS: NavItem[] = [
         category: "dev",
       },
       {
-        label: "AI Integration",
+        label: "AI Capabilities",
         description: "Agents, automation & smart tools.",
-        href: "#services",
+        href: "/ai-capabilities",
         icon: "sparkle",
         category: "dev",
       },
@@ -301,7 +301,7 @@ const NAV_LINKS: NavItem[] = [
     video: "/hero/videos/hero-video-3.mp4",
     videoPoster: "/hero/videos/hero-video-3.webp",
     videoLabel: "Life at Kodevio",
-    seeAll: { label: "Learn About Kodevio", href: "#ceo" },
+    seeAll: { label: "Learn About Kodevio", href: "/about" },
     items: [
       {
         label: "Leadership & Vision",
@@ -629,7 +629,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                       target={isExternal(sub.href) ? "_blank" : undefined}
                       rel={isExternal(sub.href) ? "noopener noreferrer" : undefined}
                       onClick={(e) => {
-                        if (isExternal(sub.href)) {
+                        if (isExternal(sub.href) || sub.href.startsWith("/")) {
                           closeMega();
                           return;
                         }
@@ -673,7 +673,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                     target={isExternal(panelMenu.seeAll.href) ? "_blank" : undefined}
                     rel={isExternal(panelMenu.seeAll.href) ? "noopener noreferrer" : undefined}
                     onClick={(e) => {
-                      if (isExternal(panelMenu.seeAll!.href)) {
+                      if (isExternal(panelMenu.seeAll!.href) || panelMenu.seeAll!.href.startsWith("/")) {
                         closeMega();
                         return;
                       }
@@ -788,7 +788,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                             target={isExternal(sub.href) ? "_blank" : undefined}
                             rel={isExternal(sub.href) ? "noopener noreferrer" : undefined}
                             onClick={(e) => {
-                              if (isExternal(sub.href)) {
+                              if (isExternal(sub.href) || sub.href.startsWith("/")) {
                                 setHoveredDropdown(null);
                                 setPinnedDropdown(null);
                                 setMenuOpen(false);

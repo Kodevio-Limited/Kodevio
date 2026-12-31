@@ -223,10 +223,10 @@ export default function ContactLogos() {
     <section
       ref={rootRef}
       aria-label="Trusted by SaaS startups and product teams"
-      className="relative z-10 w-full bg-[#f8f8f8] px-4 py-16 sm:px-8 sm:py-20 lg:py-[84px]"
+      className="relative z-10 w-full bg-[#f8f8f8] py-16 sm:py-20 lg:py-[84px]"
     >
       {/* Figma 1583 wide composition; same compact scale as the home section. */}
-      <div className="compact-80 mx-auto flex w-full max-w-[1583px] flex-col items-center gap-[29px]">
+      <div className="compact-80 mx-auto flex w-full max-w-[1560px] flex-col items-center gap-[29px] px-5 sm:px-8 min-[1200px]:px-[30px]">
         <div className="grid w-full grid-cols-2 gap-[5px] sm:grid-cols-4">
           {LOGO_CARDS.map((card, index) => (
             <LogoFlipCard key={index} card={card} index={index} />

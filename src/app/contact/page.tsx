@@ -19,7 +19,7 @@ export default function ContactPage() {
       <ContactHero />
       <ContactLogos />
       <ContactMap />
-      <SiteFooter />
+      <SiteFooter contactWidth />
     </main>
   );
 }

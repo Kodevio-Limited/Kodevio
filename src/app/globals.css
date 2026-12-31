@@ -1548,107 +1548,6 @@ body {
   transform: translateX(-50%) translateY(0.16cqw);
 }
 
-/* ---------- Country markers ---------- */
-.contact-map-marker {
-  position: absolute;
-  z-index: 4;
-  display: none;
-  width: 2.6cqw;
-  height: 2.6cqw;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, -50%);
-  -webkit-tap-highlight-color: transparent;
-}
-
-@media (min-width: 1280px) {
-  .contact-map-marker {
-    display: block;
-  }
-}
-
-.contact-map-frame.is-expanded .contact-map-marker {
-  opacity: 1;
-  visibility: visible;
-  animation: contact-marker-in 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) var(--marker-delay, 0s)
-    backwards;
-}
-
-@keyframes contact-marker-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.2);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-.contact-map-marker__ring {
-  position: absolute;
-  inset: 0;
-  border: 0.09cqw solid rgba(154, 150, 255, 0.85);
-  border-radius: 9999px;
-  animation: contact-marker-pulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.contact-map-marker__ring--delay {
-  animation-delay: 1.4s;
-}
-
-.contact-map-marker__dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.72cqw;
-  height: 0.72cqw;
-  border-radius: 9999px;
-  background: #ffffff;
-  box-shadow:
-    0 0 0 0.2cqw rgba(154, 150, 255, 0.65),
-    0 0 0.8cqw rgba(154, 150, 255, 0.9);
-  transform: translate(-50%, -50%);
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s ease;
-}
-
-.contact-map-marker.is-hot .contact-map-marker__dot,
-.contact-map-marker:hover .contact-map-marker__dot {
-  background: #dedcff;
-  transform: translate(-50%, -50%) scale(1.35);
-}
-
-.contact-map-marker.is-active .contact-map-marker__dot {
-  background: #c3bfff;
-  transform: translate(-50%, -50%) scale(1.55);
-}
-
-.contact-map-marker:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-  border-radius: 9999px;
-}
-
-@keyframes contact-marker-pulse {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.55);
-  }
-  70% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.2);
-  }
-}
-
 /* ---------- Section reveal ---------- */
 .contact-reveal {
   opacity: 0;
@@ -1880,8 +1779,6 @@ body {
   .contact-map-card__tail,
   .contact-territory,
   .contact-territory img,
-  .contact-map-marker,
-  .contact-map-marker__ring,
   .contact-reveal,
   .contact-channel__line,
   .contact-office-card,
@@ -1901,18 +1798,10 @@ body {
     visibility: visible;
     pointer-events: auto;
   }
-  .contact-map-marker {
-    opacity: 1;
-    visibility: visible;
-  }
   .contact-territory img {
     clip-path: none;
     opacity: 1;
     transform: none;
-  }
-  .contact-map-marker__ring {
-    opacity: 0.45;
-    transform: scale(0.9);
   }
   .contact-click-ripple {
     display: none;
@@ -1937,7 +1826,7 @@ body {
   position: relative;
   display: inline-block;
   line-height: 0;
-  filter: drop-shadow(0 0 16px rgba(154, 150, 255, 0.42)) brightness(1.12) saturate(1.1);
+  filter: drop-shadow(0 2px 14px rgba(255, 255, 255, 0.16));
 }
 
 .kodevio-glass-logo__img {
@@ -1952,8 +1841,8 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask-image: url("/navbar/kodevio-logo.webp");
-  mask-image: url("/navbar/kodevio-logo.webp");
+  -webkit-mask-image: url("/navbar/kodevio-logo-white.webp");
+  mask-image: url("/navbar/kodevio-logo-white.webp");
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
@@ -1962,18 +1851,18 @@ body {
     linear-gradient(
       112deg,
       transparent 32%,
-      rgba(255, 255, 255, 0.82) 47%,
-      rgba(255, 255, 255, 0.14) 55%,
+      rgba(255, 255, 255, 0.9) 47%,
+      rgba(255, 255, 255, 0.16) 55%,
       transparent 66%
     ),
     repeating-linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.58) 26%,
-      rgba(255, 255, 255, 0.04) 50%,
-      rgba(255, 255, 255, 0) 68%,
-      rgba(255, 255, 255, 0.26) 86%,
-      rgba(255, 255, 255, 0) 100%
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.2) 26%,
+      rgba(0, 0, 0, 0) 50%,
+      rgba(0, 0, 0, 0) 68%,
+      rgba(0, 0, 0, 0.1) 86%,
+      rgba(0, 0, 0, 0) 100%
     );
   background-size:
     260% 100%,
@@ -1982,8 +1871,8 @@ body {
     120% 0,
     0 0;
   background-repeat: no-repeat;
-  mix-blend-mode: screen;
-  opacity: 0.9;
+  mix-blend-mode: normal;
+  opacity: 0.85;
   animation: kodevio-logo-glass 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
@@ -2005,4 +1894,15 @@ body {
   .kodevio-glass-logo__glass {
     animation: none;
   }
+}
+
+
+.kodevio-glass-logo--dark {
+  filter: drop-shadow(0 2px 10px rgba(30, 30, 34, 0.08));
+}
+
+.kodevio-glass-logo--dark .kodevio-glass-logo__glass {
+  -webkit-mask-image: url("/navbar/kodevio-logo-dark.webp");
+  mask-image: url("/navbar/kodevio-logo-dark.webp");
+  opacity: 0.5;
 }

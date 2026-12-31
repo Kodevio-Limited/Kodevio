@@ -889,8 +889,8 @@ export default function MuseHero({
               }`}
               style={{ animationDelay: "0.2s", ...elementTranslateStyle("subtext") }}
             >
-              <span className="block">&lt;  As a trusted software company, empowers startups </span>
-              <span className="block"> enterprises with next-gen web, mobile & AI solutions. /&gt;</span>
+              As a trusted software company, Kodevio empowers startups &amp; enterprises with
+              next-gen web, mobile &amp; AI solutions.
               {editingLogos && activeElement === "subtext" && activeElementOffset ? (
                 <span className="hero-editable__badge">
                   Subtext · {activeElementOffset.x}, {activeElementOffset.y}
@@ -920,7 +920,7 @@ export default function MuseHero({
           </div>
 
           {/* Four video containers + trust row — static in the hero */}
-          <div className="hero-copy-video-gap pointer-events-none relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(8px,1.2vh,14px)] lg:mt-0">
+          <div className="hero-copy-video-gap pointer-events-none relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-2 sm:px-6 md:pt-8 md:pb-[clamp(6px,0.8vh,9px)] lg:mt-0">
             <div
               data-hero-reveal
               className="hero-video-reveal pointer-events-auto flex w-full flex-col items-center"

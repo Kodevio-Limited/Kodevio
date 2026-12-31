@@ -97,8 +97,8 @@ export default function ContactHero() {
       </header>
 
       {/* ---------- Hero content ---------- */}
-      <div className="compact-80 mx-auto w-full max-w-[1757px] px-5 pt-[clamp(128px,10.99vw,211px)] pb-[clamp(56px,4.375vw,84px)] sm:px-8">
-        <div className="grid gap-y-14 lg:grid-cols-[minmax(0,675fr)_minmax(0,704fr)] lg:gap-x-[clamp(48px,20.05vw,386px)]">
+      <div className="compact-80 mx-auto w-full max-w-[1560px] px-5 pt-[clamp(96px,10.99vw,136px)] pb-[clamp(36px,3vw,48px)] sm:px-8 min-[1200px]:px-[30px]">
+        <div className="grid gap-y-14 lg:grid-cols-[minmax(0,675fr)_minmax(0,704fr)] lg:gap-x-[clamp(24px,4vw,78px)]">
           {/* Left column */}
           <div className="flex flex-col gap-[clamp(28px,2.552vw,49px)]">
             <div className="flex flex-col gap-[clamp(14px,1.094vw,21px)]">

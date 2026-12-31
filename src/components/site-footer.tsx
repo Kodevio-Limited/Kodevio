@@ -82,11 +82,15 @@ const AI_LINKS = [
 ];
 
 
-export default function SiteFooter({ compact = true }: { compact?: boolean } = {}) {
+export default function SiteFooter(
+  { compact = true, contactWidth = false }: { compact?: boolean; contactWidth?: boolean } = {},
+) {
   return (
     <footer aria-label="Site footer" className="relative w-full bg-white text-[#1a1a1a]">
       <div
-        className={`${compact ? "compact-80 " : ""}mx-auto w-full max-w-[1757px] px-5 pb-10 pt-16 sm:px-8 lg:pt-24`}
+        className={`${compact ? "compact-80 " : ""}mx-auto w-full ${
+          contactWidth ? "max-w-[1560px] min-[1200px]:px-[30px]" : "max-w-[1757px] sm:px-8"
+        } px-5 pb-10 pt-16 lg:pt-24`}
       >
         {/* ---------- Navigation columns ---------- */}
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:grid-cols-[1.15fr_0.85fr_0.85fr_0.85fr_1.3fr] lg:gap-x-10">
@@ -99,10 +103,20 @@ export default function SiteFooter({ compact = true }: { compact?: boolean } = {
                 {column.links.map((link) => {
                   const linkClass =
                     "footer-link font-['Satoshi'] text-[14px] leading-[1.4] text-[#4b4b4b] transition-colors duration-200 hover:text-[#5851ea] sm:text-[16px]";
+                  const route =
+                    column.title === "Quick Links" && link === "Contact"
+                      ? "/contact"
+                      : column.title === "Quick Links" && link === "About"
+                        ? "/about"
+                        : column.title === "Services" && link === "UI/UX Design"
+                          ? "/ui-ux-design"
+                          : column.title === "Services" && link === "AI Integration"
+                            ? "/ai-capabilities"
+                            : null;
                   return (
                     <li key={link}>
-                      {column.title === "Quick Links" && link === "Contact" ? (
-                        <Link href="/contact" className={linkClass}>
+                      {route ? (
+                        <Link href={route} className={linkClass}>
                           {link}
                         </Link>
                       ) : (
