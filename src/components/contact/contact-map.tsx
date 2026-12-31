@@ -15,11 +15,12 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
  *
  * Section content uses the same compact-80 width as the home sections.
  * Interaction:
- *  - On scroll into view the three highlighted territories expand outward
- *    from their capitals in sequence: Bangladesh → Sweden → USA.
- *  - A flowing dashed route traces the same path with a travelling light.
- *  - Office cards + markers pop in with each territory; hovering lifts and
- *    glows, clicking pins a country and replays its expansion.
+ *  - On scroll into view the three highlighted territories are conquered in
+ *    sequence from left to right: USA → Sweden → Bangladesh, sweeping across
+ *    each country progressively rather than colouring it all at once.
+ *  - Office cards + markers pop in with a spring after all three conquests
+ *    finish; hovering lifts and glows, clicking pins a country and replays
+ *    its conquest sweep.
  */
 
 type CountryCode = "us" | "se" | "bd";
@@ -57,15 +58,15 @@ const OFFICES: Office[] = [
     address: "30 N Gould St Ste R Sheridan, WY 82801, USA",
     position: { left: "12.91%", top: "19.32%" },
     marker: { left: "20.07%", top: "42.42%" },
-    markerDelay: "1.95s",
-    cardDelay: "2.55s",
+    markerDelay: "3.38s",
+    cardDelay: "3.45s",
     territory: {
       src: "/contact/map/highlight-us.png",
       style: { left: "12.1926%", top: "33.8043%", width: "16.4312%", height: "16.7391%" },
       ox: "54%",
       oy: "42%",
-      delay: "1.45s",
-      duration: "1.45s",
+      delay: "0.1s",
+      duration: "1.5s",
     },
   },
   {
@@ -74,15 +75,15 @@ const OFFICES: Office[] = [
     address: "Stockholmsvägen 20D, 195 34 Märsta, Sweden",
     position: { left: "44.30%", top: "5.03%" },
     marker: { left: "51.53%", top: "26.03%" },
-    markerDelay: "1.05s",
-    cardDelay: "1.55s",
+    markerDelay: "3.58s",
+    cardDelay: "3.65s",
     territory: {
       src: "/contact/map/highlight-se.png",
       style: { left: "49.9215%", top: "16.8478%", width: "3.9770%", height: "13.1522%" },
       ox: "72%",
       oy: "62%",
-      delay: "0.75s",
-      duration: "1.05s",
+      delay: "1.4s",
+      duration: "1.15s",
     },
   },
   {
@@ -91,22 +92,18 @@ const OFFICES: Office[] = [
     address: "51/A/10 Afrozaloy, West Rajabazar Panthapath, Dhaka",
     position: { left: "65.28%", top: "34.00%" },
     marker: { left: "71.50%", top: "51.77%" },
-    markerDelay: "0.45s",
-    cardDelay: "0.85s",
+    markerDelay: "3.78s",
+    cardDelay: "3.85s",
     territory: {
       src: "/contact/map/highlight-bd.png",
       style: { left: "71.4819%", top: "49.0217%", width: "1.6222%", height: "3.6957%" },
       ox: "55%",
       oy: "52%",
-      delay: "0.15s",
-      duration: "0.85s",
+      delay: "2.4s",
+      duration: "0.9s",
     },
   },
 ];
-
-/* Route in map-frame coordinates (1959.296 × 994): Dhaka → Stockholm → USA. */
-const ROUTE_PATH =
-  "M 1400.6 514.7 C 1320 390 1150 250 1009.6 258.9 C 840 290 560 250 393.2 421.9";
 
 const CONTACT_ROWS = [
   {
@@ -338,38 +335,6 @@ export default function ContactMap() {
               );
             })}
           </div>
-
-          {/* Dhaka → Stockholm → USA expansion route */}
-          <svg
-            className="contact-map-routes"
-            viewBox="0 0 1959.296 994"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="contactRouteGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#9a96ff" stopOpacity="0.2" />
-                <stop offset="0.5" stopColor="#d4d1ff" stopOpacity="0.95" />
-                <stop offset="1" stopColor="#7c74ff" stopOpacity="0.25" />
-              </linearGradient>
-              <filter id="contactRouteGlow" x="-80%" y="-80%" width="260%" height="260%">
-                <feGaussianBlur stdDeviation="3.2" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <path d={ROUTE_PATH} className="contact-map-route" />
-            <circle r="4.2" className="contact-map-route-dot" filter="url(#contactRouteGlow)">
-              <animateMotion
-                dur="4.8s"
-                begin="3.3s"
-                repeatCount="indefinite"
-                path={ROUTE_PATH}
-              />
-            </circle>
-          </svg>
 
           {OFFICES.map((office) => {
             const isActive = selected === office.country;

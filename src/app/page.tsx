@@ -25,6 +25,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
+  const [navHidden, setNavHidden] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [heroCovered, setHeroCovered] = useState(false);
   // The floating dock flips to a white pill while a dark service card is on screen.
@@ -70,12 +71,20 @@ export default function Home() {
   useEffect(() => {
     // One rAF-throttled scroll listener instead of a setState on every event.
     let frame = 0;
+    let lastNavHidden: boolean | null = null;
     let last: boolean | null = null;
     let lastCovered: boolean | null = null;
 
     const update = () => {
       frame = 0;
       const y = window.scrollY;
+      // The page-flow hero scrolls away naturally; hide the top nav as soon
+      // as the page starts scrolling so it never overlaps the hero content.
+      const navHiddenNext = y > 24;
+      if (navHiddenNext !== lastNavHidden) {
+        lastNavHidden = navHiddenNext;
+        setNavHidden(navHiddenNext);
+      }
       const next = y > 550;
       if (next !== last) {
         last = next;
@@ -111,7 +120,7 @@ export default function Home() {
         <TextReveal enabled={true} />
         {/* Section 1: Hero Section — static, in normal page flow */}
         <HeroSection
-          isNavVisible={!scrolledPastHero}
+          isNavVisible={!navHidden}
           paused={heroCovered}
         />
 

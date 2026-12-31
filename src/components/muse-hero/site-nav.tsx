@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import KodevioGlassLogo from "@/components/kodevio-glass-logo";
 import SplitButton from "./split-button";
 
 /* ---------------------------------------------------------------------------
@@ -490,14 +490,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
             className="relative flex h-[46px] items-center justify-between md:h-[53px]"
           >
             <a href="#hero" aria-label="Kodevio home" className="relative z-10 shrink-0">
-              <Image
-                src="/hero/figma-assets/nav-logo.webp"
-                alt="Kodevio"
-                width={158}
-                height={37}
-                priority
-                className="h-[26px] w-auto object-contain object-left sm:h-[30px] md:h-[33px] xl:h-[37px]"
-              />
+              <KodevioGlassLogo className="h-[26px] sm:h-[30px] md:h-[33px] xl:h-[37px]" />
             </a>
 
             {/* Desktop links — compact, centred inside the 1200px container */}

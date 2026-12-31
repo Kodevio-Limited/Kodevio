@@ -698,9 +698,20 @@ body {
    hero copy/button and the video strip. */
 .hero-cosmic {
   --hero-video-gap: clamp(4px, 0.55vh, 8px);
-  /* 0 = initial (scroll top), 1 = final (after scroll). GSAP drives
-     --hero-scroll-progress; the editor previews a phase with --hero-edit-progress. */
-  --hero-progress: var(--hero-edit-progress, var(--hero-scroll-progress, 0));
+  /* Static offset that keeps the video strip + trust row below the fold at
+     scroll top. It is plain page flow — no scroll-linked animation. */
+  --hero-video-lift: 110px;
+}
+
+@media (min-width: 768px) {
+  .hero-cosmic {
+    --hero-video-lift: min(16vh, 170px);
+  }
+}
+
+.hero-content {
+  min-height: calc(100svh + var(--hero-video-lift));
+  padding-bottom: var(--hero-video-lift);
 }
 
 @media (min-width: 1024px) {
@@ -709,47 +720,32 @@ body {
   }
 }
 
-/* HERO COPY SIZE — interpolates between start and end scales on scroll. */
+/* HERO COPY SIZE — single scale set in HERO_TUNING / the dev editor. */
 .hero-title-text {
-  font-size: calc(
-    32px * (var(--hero-title-start, 1) + var(--hero-title-delta, 0) * var(--hero-progress, 0))
-  );
+  font-size: calc(32px * var(--hero-title-scale, 1));
 }
 
 .hero-subtext-text {
-  font-size: calc(
-    16px * (var(--hero-subtext-start, 1) + var(--hero-subtext-delta, 0) * var(--hero-progress, 0))
-  );
+  font-size: calc(16px * var(--hero-subtext-scale, 1));
 }
 
 @media (min-width: 640px) {
   .hero-title-text {
-    font-size: calc(
-      46px * (var(--hero-title-start, 1) + var(--hero-title-delta, 0) * var(--hero-progress, 0))
-    );
+    font-size: calc(46px * var(--hero-title-scale, 1));
   }
 
   .hero-subtext-text {
-    font-size: calc(
-      20px *
-        (var(--hero-subtext-start, 1) + var(--hero-subtext-delta, 0) * var(--hero-progress, 0))
-    );
+    font-size: calc(20px * var(--hero-subtext-scale, 1));
   }
 }
 
 @media (min-width: 768px) {
   .hero-title-text {
-    font-size: calc(
-      clamp(38px, 3.75vw, 72px) *
-        (var(--hero-title-start, 1) + var(--hero-title-delta, 0) * var(--hero-progress, 0))
-    );
+    font-size: calc(clamp(38px, 3.75vw, 72px) * var(--hero-title-scale, 1));
   }
 
   .hero-subtext-text {
-    font-size: calc(
-      clamp(22px, 1.72vw, 33px) *
-        (var(--hero-subtext-start, 1) + var(--hero-subtext-delta, 0) * var(--hero-progress, 0))
-    );
+    font-size: calc(clamp(22px, 1.72vw, 33px) * var(--hero-subtext-scale, 1));
   }
 }
 
@@ -973,9 +969,11 @@ body {
   animation-play-state: paused;
 }
 
-/* Four hero video containers (Figma 1510:114908) + trust row — static in hero */
+/* Four hero video containers (Figma 1510:114908) + trust row — static position,
+   sitting below the fold until the page is scrolled normally. */
 .hero-video-reveal {
-  transform: none;
+  transform: translateY(var(--hero-video-lift)) scale(0.94);
+  transform-origin: 50% 100%;
 }
 
 .hero-video-row {
@@ -1040,9 +1038,6 @@ body {
   }
   .hero-logo__art {
     transition: none;
-  }
-  .hero-video-reveal {
-    transform: none !important;
   }
   .hero-video-card,
   .hero-video-card[data-active="true"] {
@@ -1252,10 +1247,6 @@ body {
   position: absolute;
   display: block;
   pointer-events: none;
-  opacity: 0;
-  clip-path: circle(0% at var(--ox) var(--oy));
-  transform-origin: var(--ox) var(--oy);
-  will-change: clip-path, transform, opacity;
 }
 
 .contact-territory img {
@@ -1265,37 +1256,33 @@ body {
   max-width: none;
   transform-origin: var(--ox) var(--oy);
   filter: drop-shadow(0 0 0.35cqw rgba(124, 116, 255, 0.6));
+  /* Conquest sweep: reveal progressively from the left edge across each country. */
+  clip-path: inset(0 100% 0 0);
   transition:
     filter 0.35s ease,
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.contact-map-frame.is-expanded .contact-territory {
-  animation: contact-territory-expand var(--duration, 1.2s) cubic-bezier(0.22, 1, 0.36, 1)
-    var(--delay, 0s) both;
+.contact-map-frame.is-expanded .contact-territory img {
+  animation: contact-territory-sweep var(--duration, 1.2s) linear var(--delay, 0s) both;
 }
 
-.contact-map-frame.is-expanded .contact-territory.is-replay {
+.contact-map-frame.is-expanded .contact-territory.is-replay img {
   animation-delay: 0s;
   animation-duration: 1.05s;
 }
 
-@keyframes contact-territory-expand {
+@keyframes contact-territory-sweep {
   0% {
-    opacity: 0;
-    clip-path: circle(0% at var(--ox) var(--oy));
-    transform: scale(0.55);
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.5;
   }
-  18% {
-    opacity: 1;
-  }
-  62% {
+  12% {
     opacity: 1;
   }
   100% {
+    clip-path: inset(0 0 0 0);
     opacity: 1;
-    clip-path: circle(130% at var(--ox) var(--oy));
-    transform: scale(1);
   }
 }
 
@@ -1316,54 +1303,6 @@ body {
 .contact-territory--bd.is-hot img,
 .contact-territory--bd.is-active img {
   filter: drop-shadow(0 0 1.1cqw rgba(154, 150, 255, 1)) brightness(1.2);
-}
-
-/* ---------- Expansion route (Dhaka → Stockholm → USA) ---------- */
-.contact-map-routes {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: none;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.8s ease 2.85s;
-}
-
-@media (min-width: 768px) {
-  .contact-map-routes {
-    display: block;
-  }
-}
-
-.contact-map-frame.is-expanded .contact-map-routes {
-  opacity: 1;
-}
-
-.contact-map-route {
-  fill: none;
-  stroke: url(#contactRouteGrad);
-  stroke-width: 1.35;
-  stroke-dasharray: 2 12;
-  stroke-linecap: round;
-  animation: contact-route-flow 1.6s linear infinite;
-}
-
-.contact-map-route-dot {
-  fill: #edeaff;
-  opacity: 0;
-}
-
-.contact-map-frame.is-expanded .contact-map-route-dot {
-  opacity: 1;
-}
-
-@keyframes contact-route-flow {
-  to {
-    stroke-dashoffset: -28;
-  }
 }
 
 /* ---------- Office cards ---------- */
@@ -1403,16 +1342,26 @@ body {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  animation: contact-card-in 0.68s cubic-bezier(0.22, 1.25, 0.36, 1) var(--card-delay, 0s)
+  animation: contact-card-in 0.9s cubic-bezier(0.25, 0.9, 0.3, 1) var(--card-delay, 0s)
     backwards;
 }
 
 @keyframes contact-card-in {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(1.1cqw) scale(0.86);
+    transform: translateY(1.6cqw) scale(0.58);
   }
-  to {
+  42% {
+    opacity: 1;
+    transform: translateY(-0.34cqw) scale(1.09);
+  }
+  62% {
+    transform: translateY(0.14cqw) scale(0.965);
+  }
+  79% {
+    transform: translateY(-0.07cqw) scale(1.025);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
@@ -1933,8 +1882,6 @@ body {
   .contact-territory img,
   .contact-map-marker,
   .contact-map-marker__ring,
-  .contact-map-routes,
-  .contact-map-route,
   .contact-reveal,
   .contact-channel__line,
   .contact-office-card,
@@ -1958,17 +1905,14 @@ body {
     opacity: 1;
     visibility: visible;
   }
-  .contact-territory {
-    opacity: 1;
+  .contact-territory img {
     clip-path: none;
+    opacity: 1;
     transform: none;
   }
   .contact-map-marker__ring {
     opacity: 0.45;
     transform: scale(0.9);
-  }
-  .contact-map-routes {
-    display: none;
   }
   .contact-click-ripple {
     display: none;
@@ -1982,5 +1926,83 @@ body {
   .contact-office-card.is-active,
   .contact-founder.group:hover > div:first-child {
     transform: none;
+  }
+}
+
+
+/* ============================================================
+   Kodevio glass logo — actual wordmark + Figma 1741:77246 sheen
+   ============================================================ */
+.kodevio-glass-logo {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  filter: drop-shadow(0 0 16px rgba(154, 150, 255, 0.42)) brightness(1.12) saturate(1.1);
+}
+
+.kodevio-glass-logo__img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.kodevio-glass-logo__glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: url("/navbar/kodevio-logo.webp");
+  mask-image: url("/navbar/kodevio-logo.webp");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  background-image:
+    linear-gradient(
+      112deg,
+      transparent 32%,
+      rgba(255, 255, 255, 0.82) 47%,
+      rgba(255, 255, 255, 0.14) 55%,
+      transparent 66%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.58) 26%,
+      rgba(255, 255, 255, 0.04) 50%,
+      rgba(255, 255, 255, 0) 68%,
+      rgba(255, 255, 255, 0.26) 86%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  background-size:
+    260% 100%,
+    100% 15%;
+  background-position:
+    120% 0,
+    0 0;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  animation: kodevio-logo-glass 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes kodevio-logo-glass {
+  0%,
+  52% {
+    background-position:
+      120% 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      -70% 0,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kodevio-glass-logo__glass {
+    animation: none;
   }
 }

@@ -16,13 +16,10 @@ import SplitButton from "./split-button";
 /* ============================================================
  * HERO SIZE CONTROLS — edit these numbers to resize the hero
  * ============================================================
- * • Floating icon size / position: edit `size` and the initial /
- *   final positions (`centerX`, `offsetFromCta`, `endCenterX`,
- *   `endOffsetFromCta`) in FLOATING_LOGOS below, or open the page
- *   with `?logos=edit` (or the dev "Edit hero" button), switch
- *   between Initial / Final, drag the logos, and copy the values.
- *   Scrolling interpolates each logo from its initial to its final
- *   position.
+ * • Floating icon size / position: edit `size` and `centerX` /
+ *   `offsetFromCta` in FLOATING_LOGOS below, or open the page with
+ *   `?logos=edit` (or the dev "Edit hero" button), drag the logos,
+ *   and copy the values.
  *   – ChatGPT uses `HERO_TUNING.chatgptLogoSize`; Claude uses
  *     `HERO_TUNING.ctaLogoSize` (artwork padding differs).
  * • Other hero components (headline, subtext, Contact Us button,
@@ -37,13 +34,12 @@ import SplitButton from "./split-button";
  * • Gap between copy and video row: edit `--hero-video-gap` in
  *   globals.css (marked "HERO VIDEO GAP").
  *
- * The hero is a static, page-flow section — no scroll-linked movement.
+ * The hero is a static, page-flow section with a single set of element
+ * positions. Nothing moves or pops in on scroll.
  * ============================================================ */
 const HERO_TUNING = {
   titleScale: 1.1,
   subtextScale: 0.8,
-  endTitleScale: 1.1,
-  endSubtextScale: 0.8,
   ctaLogoSize: 143, // Claude icon size (design px at 1200px content width)
   chatgptLogoSize: 200, // ChatGPT icon size — larger because its artwork has more transparent padding
 };
@@ -75,8 +71,6 @@ type FloatingLogo = {
   src: string;
   centerX: number;
   offsetFromCta: number;
-  endCenterX: number;
-  endOffsetFromCta: number;
   size: number;
   duration: number;
   delay: number;
@@ -86,14 +80,8 @@ type FloatingLogo = {
 
 type LogoPosition = Pick<FloatingLogo, "centerX" | "offsetFromCta">;
 
-type LogoPhases = {
-  start: LogoPosition;
-  end: LogoPosition;
-};
-
 type LogoDrag = {
   name: string;
-  phase: EditorPhase;
   pointerId: number;
   startClientX: number;
   startClientY: number;
@@ -103,28 +91,20 @@ type LogoDrag = {
   stageHeight: number;
 };
 
-const LOGO_POSITIONS_STORAGE_KEY = "kodevio:hero-logo-positions:v2";
-const TEXT_SCALE_STORAGE_KEY = "kodevio:hero-text-scale:v2";
-const ELEMENT_OFFSETS_STORAGE_KEY = "kodevio:hero-element-offsets:v1";
+/* Dev-only hero positioning editor — turned off. Positions are fixed in the
+   single-position config below. */
+const HERO_EDITOR_ENABLED = true;
+
+const LOGO_POSITIONS_STORAGE_KEY = "kodevio:hero-logo-positions:v3";
+const TEXT_SCALE_STORAGE_KEY = "kodevio:hero-text-scale:v3";
+const ELEMENT_OFFSETS_STORAGE_KEY = "kodevio:hero-element-offsets:v2";
 
 type TextScale = {
   title: number;
   subtext: number;
 };
 
-type TextPhases = {
-  start: TextScale;
-  end: TextScale;
-};
-
-type EditorPhase = "start" | "end";
-
 type ElementOffset = { x: number; y: number };
-
-type ElementPhases = {
-  start: ElementOffset;
-  end: ElementOffset;
-};
 
 type HeroElementId =
   | "title"
@@ -139,7 +119,6 @@ type HeroElementId =
 
 type ElementDrag = {
   id: HeroElementId;
-  phase: EditorPhase;
   pointerId: number;
   startClientX: number;
   startClientY: number;
@@ -149,22 +128,22 @@ type ElementDrag = {
   unitY: number;
 };
 
-/* Hero component offsets — initial / final translate in design px on a
+/* Hero component offsets — single translate position in design px on a
    1200×1206 reference (same space as the floating logos). Edit here, or
    drag each component in `?logos=edit` and paste the copied values. */
 const HERO_ELEMENT_CONFIG: Record<
   HeroElementId,
-  { label: string; start: ElementOffset; end: ElementOffset }
+  { label: string; offset: ElementOffset }
 > = {
-  title: { label: "Headline", start: { x: 0, y: 0 }, end: { x: 0, y: 0 } },
-  subtext: { label: "Subtext", start: { x: 0, y: 0 }, end: { x: 0, y: 0 } },
-  cta: { label: "Contact Us", start: { x: 0, y: 0 }, end: { x: 0, y: 0 } },
-  "video-row": { label: "Video strip", start: { x: 0, y: 0 }, end: { x: 0, y: 0 } },
-  "video-0": { label: "Card 01", start: { x: 0, y: 0 }, end: { x: 0, y: 0 } },
-  "video-1": { label: "Card 02", start: { x: 0, y: 0 }, end: { x: 0, y: 0 } },
-  "video-2": { label: "Card 03", start: { x: 0, y: 0 }, end: { x: 0, y: 0 } },
-  "video-3": { label: "Card 04", start: { x: 0, y: 0 }, end: { x: 0, y: 0 } },
-  trust: { label: "Trust row", start: { x: 0, y: 0 }, end: { x: 0, y: 0 } },
+  title: { label: "Headline", offset: { x: 0, y: 20 } },
+  subtext: { label: "Subtext", offset: { x: -14, y: 38 } },
+  cta: { label: "Contact Us", offset: { x: -1, y: 54 } },
+  "video-row": { label: "Video strip", offset: { x: 0, y: 0 } },
+  "video-0": { label: "Card 01", offset: { x: 7, y: -13 } },
+  "video-1": { label: "Card 02", offset: { x: 1, y: -15 } },
+  "video-2": { label: "Card 03", offset: { x: 4, y: -19 } },
+  "video-3": { label: "Card 04", offset: { x: -10, y: -17 } },
+  trust: { label: "Trust row", offset: { x: 0, y: 0 } },
 };
 
 const HERO_ELEMENT_IDS = Object.keys(HERO_ELEMENT_CONFIG) as HeroElementId[];
@@ -177,8 +156,6 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     src: "/hero/figma-assets/logo-figma.webp",
     centerX: 22,
     offsetFromCta: -336,
-    endCenterX: 22,
-    endOffsetFromCta: -350,
     size: 140,
     duration: 8.6,
     delay: -1.4,
@@ -189,8 +166,6 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     src: "/hero/figma-assets/logo-wordpress.webp",
     centerX: 158,
     offsetFromCta: -109,
-    endCenterX: 158,
-    endOffsetFromCta: -123,
     size: 126,
     duration: 9.8,
     delay: -3.1,
@@ -199,10 +174,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "ChatGPT",
     src: "/hero/figma-assets/logo-chatgpt.webp",
-    centerX: 16,
-    offsetFromCta: 99,
-    endCenterX: 16,
-    endOffsetFromCta: 85,
+    centerX: -55,
+    offsetFromCta: 98,
     size: HERO_TUNING.chatgptLogoSize,
     duration: 7.8,
     delay: -4.6,
@@ -212,10 +185,8 @@ const FLOATING_LOGOS: FloatingLogo[] = [
   {
     name: "Claude",
     src: "/hero/figma-assets/logo-claude.webp",
-    centerX: 1004,
-    offsetFromCta: 88,
-    endCenterX: 1004,
-    endOffsetFromCta: 74,
+    centerX: 964,
+    offsetFromCta: 25,
     size: HERO_TUNING.ctaLogoSize,
     duration: 8.9,
     delay: -2.3,
@@ -227,8 +198,6 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     src: "/hero/figma-assets/logo-code.webp",
     centerX: 1065,
     offsetFromCta: -363,
-    endCenterX: 1065,
-    endOffsetFromCta: -377,
     size: 144,
     duration: 10.4,
     delay: -5.4,
@@ -239,8 +208,6 @@ const FLOATING_LOGOS: FloatingLogo[] = [
     src: "/hero/figma-assets/logo-pr.webp",
     centerX: 1137,
     offsetFromCta: -123,
-    endCenterX: 1137,
-    endOffsetFromCta: -137,
     size: 152,
     duration: 9.2,
     delay: -0.8,
@@ -271,42 +238,30 @@ export default function MuseHero({
   const logoDragRef = useRef<LogoDrag | null>(null);
   const elementDragRef = useRef<ElementDrag | null>(null);
   const [editingLogos, setEditingLogos] = useState(false);
-  const [logoOverrides, setLogoOverrides] = useState<Record<string, LogoPhases>>({});
+  const [logoOverrides, setLogoOverrides] = useState<Record<string, LogoPosition>>({});
   const [elementOverrides, setElementOverrides] = useState<
-    Partial<Record<HeroElementId, ElementPhases>>
+    Partial<Record<HeroElementId, ElementOffset>>
   >({});
   const [activeLogo, setActiveLogo] = useState<string | null>(null);
   const [activeElement, setActiveElement] = useState<HeroElementId | null>(null);
   const [copiedPositions, setCopiedPositions] = useState(false);
-  const [editorPhase, setEditorPhase] = useState<EditorPhase>("start");
-  const [textScales, setTextScales] = useState<TextPhases>({
-    start: { title: HERO_TUNING.titleScale, subtext: HERO_TUNING.subtextScale },
-    end: { title: HERO_TUNING.endTitleScale, subtext: HERO_TUNING.endSubtextScale },
+  const [textScales, setTextScales] = useState<TextScale>({
+    title: HERO_TUNING.titleScale,
+    subtext: HERO_TUNING.subtextScale,
   });
 
-  const resolveLogoState = (logo: FloatingLogo): LogoPhases => {
-    const override = logoOverrides[logo.name];
-    return {
-      start: override?.start ?? {
+  const resolveLogoState = (logo: FloatingLogo): LogoPosition => {
+    return (
+      logoOverrides[logo.name] ?? {
         centerX: logo.centerX,
         offsetFromCta: logo.offsetFromCta,
-      },
-      end: override?.end ?? {
-        centerX: logo.endCenterX,
-        offsetFromCta: logo.endOffsetFromCta,
-      },
-    };
+      }
+    );
   };
 
-  const updateLogoPosition = (name: string, phase: EditorPhase, position: LogoPosition) => {
+  const updateLogoPosition = (name: string, position: LogoPosition) => {
     setLogoOverrides((previous) => {
-      const logo = FLOATING_LOGOS.find((item) => item.name === name);
-      if (!logo) return previous;
-      const current = previous[name] ?? {
-        start: { centerX: logo.centerX, offsetFromCta: logo.offsetFromCta },
-        end: { centerX: logo.endCenterX, offsetFromCta: logo.endOffsetFromCta },
-      };
-      const next = { ...previous, [name]: { ...current, [phase]: position } };
+      const next = { ...previous, [name]: position };
       try {
         window.localStorage.setItem(LOGO_POSITIONS_STORAGE_KEY, JSON.stringify(next));
       } catch {
@@ -316,9 +271,9 @@ export default function MuseHero({
     });
   };
 
-  const updateTextScale = (phase: EditorPhase, kind: keyof TextScale, value: number) => {
+  const updateTextScale = (kind: keyof TextScale, value: number) => {
     setTextScales((previous) => {
-      const next = { ...previous, [phase]: { ...previous[phase], [kind]: value } };
+      const next = { ...previous, [kind]: value };
       try {
         window.localStorage.setItem(TEXT_SCALE_STORAGE_KEY, JSON.stringify(next));
       } catch {
@@ -328,20 +283,13 @@ export default function MuseHero({
     });
   };
 
-  const resolveElementState = (id: HeroElementId): ElementPhases => {
-    const override = elementOverrides[id];
-    const defaults = HERO_ELEMENT_CONFIG[id];
-    return {
-      start: override?.start ?? defaults.start,
-      end: override?.end ?? defaults.end,
-    };
+  const resolveElementState = (id: HeroElementId): ElementOffset => {
+    return elementOverrides[id] ?? HERO_ELEMENT_CONFIG[id].offset;
   };
 
-  const updateElementOffset = (id: HeroElementId, phase: EditorPhase, offset: ElementOffset) => {
+  const updateElementOffset = (id: HeroElementId, offset: ElementOffset) => {
     setElementOverrides((previous) => {
-      const defaults = HERO_ELEMENT_CONFIG[id];
-      const current = previous[id] ?? { start: defaults.start, end: defaults.end };
-      const next = { ...previous, [id]: { ...current, [phase]: offset } };
+      const next = { ...previous, [id]: offset };
       try {
         window.localStorage.setItem(ELEMENT_OFFSETS_STORAGE_KEY, JSON.stringify(next));
       } catch {
@@ -352,11 +300,9 @@ export default function MuseHero({
   };
 
   const elementTranslateStyle = (id: HeroElementId): CSSProperties => {
-    const state = resolveElementState(id);
-    const deltaX = state.end.x - state.start.x;
-    const deltaY = state.end.y - state.start.y;
+    const position = resolveElementState(id);
     return {
-      translate: `calc((${state.start.x} + ${deltaX} * var(--hero-progress, 0)) * var(--hero-ux, 1px)) calc((${state.start.y} + ${deltaY} * var(--hero-progress, 0)) * var(--hero-uy, 1px))`,
+      translate: `calc(${position.x} * var(--hero-ux, 1px)) calc(${position.y} * var(--hero-uy, 1px))`,
     };
   };
 
@@ -383,11 +329,11 @@ export default function MuseHero({
       : {};
 
   /* Open /?logos=edit (or click the dev-only "Edit hero" button) to set
-     initial (scroll top) and final (after scroll) logo positions, component
-     offsets (headline, subtext, CTA, video strip, cards, trust row) and text
-     sizes, then copy the resulting values. Saved drafts are also applied on
-     normal loads for this browser. */
+     logo positions, component offsets (headline, subtext, CTA, video strip,
+     cards, trust row) and text sizes, then copy the resulting values. Saved
+     drafts are also applied on normal loads for this browser. */
   useEffect(() => {
+    if (!HERO_EDITOR_ENABLED) return;
     const requestedEditor = new URLSearchParams(window.location.search).get("logos") === "edit";
     const frame = window.requestAnimationFrame(() => {
       if (requestedEditor) setEditingLogos(true);
@@ -400,19 +346,10 @@ export default function MuseHero({
               typeof value === "number" && Number.isFinite(value)
                 ? Math.min(2, Math.max(0.5, value))
                 : fallback;
-            const candidate = parsedScale as {
-              start?: Partial<TextScale>;
-              end?: Partial<TextScale>;
-            };
+            const candidate = parsedScale as Partial<TextScale>;
             setTextScales({
-              start: {
-                title: clampScale(candidate.start?.title, HERO_TUNING.titleScale),
-                subtext: clampScale(candidate.start?.subtext, HERO_TUNING.subtextScale),
-              },
-              end: {
-                title: clampScale(candidate.end?.title, HERO_TUNING.endTitleScale),
-                subtext: clampScale(candidate.end?.subtext, HERO_TUNING.endSubtextScale),
-              },
+              title: clampScale(candidate.title, HERO_TUNING.titleScale),
+              subtext: clampScale(candidate.subtext, HERO_TUNING.subtextScale),
             });
           }
         }
@@ -434,15 +371,13 @@ export default function MuseHero({
                 Number.isFinite(offset.y)
               );
             };
-            const restored: Partial<Record<HeroElementId, ElementPhases>> = {};
+            const restored: Partial<Record<HeroElementId, ElementOffset>> = {};
             for (const id of HERO_ELEMENT_IDS) {
-              const value = (parsed as Record<string, unknown>)[id] as
-                | { start?: unknown; end?: unknown }
-                | undefined;
-              if (!value || !isOffset(value.start) || !isOffset(value.end)) continue;
+              const value = (parsed as Record<string, unknown>)[id];
+              if (!isOffset(value)) continue;
               restored[id] = {
-                start: { x: Math.round(value.start.x), y: Math.round(value.start.y) },
-                end: { x: Math.round(value.end.x), y: Math.round(value.end.y) },
+                x: Math.round(value.x),
+                y: Math.round(value.y),
               };
             }
             if (Object.keys(restored).length > 0) setElementOverrides(restored);
@@ -466,21 +401,13 @@ export default function MuseHero({
             Number.isFinite(position.offsetFromCta)
           );
         };
-        const restored: Record<string, LogoPhases> = {};
+        const restored: Record<string, LogoPosition> = {};
         for (const logo of FLOATING_LOGOS) {
-          const value = (parsed as Record<string, unknown>)[logo.name] as
-            | { start?: unknown; end?: unknown }
-            | undefined;
-          if (!value || !isPosition(value.start) || !isPosition(value.end)) continue;
+          const value = (parsed as Record<string, unknown>)[logo.name];
+          if (!isPosition(value)) continue;
           restored[logo.name] = {
-            start: {
-              centerX: Math.round(value.start.centerX),
-              offsetFromCta: Math.round(value.start.offsetFromCta),
-            },
-            end: {
-              centerX: Math.round(value.end.centerX),
-              offsetFromCta: Math.round(value.end.offsetFromCta),
-            },
+            centerX: Math.round(value.centerX),
+            offsetFromCta: Math.round(value.offsetFromCta),
           };
         }
         if (Object.keys(restored).length > 0) setLogoOverrides(restored);
@@ -497,10 +424,9 @@ export default function MuseHero({
       const stage = logoStageRef.current;
       if (!stage) return;
       event.preventDefault();
-      const position = resolveLogoState(logo)[editorPhase];
+      const position = resolveLogoState(logo);
       logoDragRef.current = {
         name: logo.name,
-        phase: editorPhase,
         pointerId: event.pointerId,
         startClientX: event.clientX,
         startClientY: event.clientY,
@@ -516,7 +442,7 @@ export default function MuseHero({
   const handleLogoPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const drag = logoDragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
-    updateLogoPosition(drag.name, drag.phase, {
+    updateLogoPosition(drag.name, {
       centerX: Math.round(
         drag.originX + ((event.clientX - drag.startClientX) / drag.stageWidth) * 1200,
       ),
@@ -547,9 +473,9 @@ export default function MuseHero({
       else if (event.key === "ArrowDown") deltaY = step;
       else return;
       event.preventDefault();
-      const position = resolveLogoState(logo)[editorPhase];
+      const position = resolveLogoState(logo);
       setActiveLogo(logo.name);
-      updateLogoPosition(logo.name, editorPhase, {
+      updateLogoPosition(logo.name, {
         centerX: position.centerX + deltaX,
         offsetFromCta: position.offsetFromCta + deltaY,
       });
@@ -576,10 +502,9 @@ export default function MuseHero({
     event.preventDefault();
     event.stopPropagation();
     const { unitX, unitY } = getStageUnits();
-    const position = resolveElementState(id)[editorPhase];
+    const position = resolveElementState(id);
     elementDragRef.current = {
       id,
-      phase: editorPhase,
       pointerId: event.pointerId,
       startClientX: event.clientX,
       startClientY: event.clientY,
@@ -596,7 +521,7 @@ export default function MuseHero({
   const handleElementPointerMove = (event: ReactPointerEvent<HTMLElement>) => {
     const drag = elementDragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
-    updateElementOffset(drag.id, drag.phase, {
+    updateElementOffset(drag.id, {
       x: Math.round(drag.originX + (event.clientX - drag.startClientX) / drag.unitX),
       y: Math.round(drag.originY + (event.clientY - drag.startClientY) / drag.unitY),
     });
@@ -622,9 +547,9 @@ export default function MuseHero({
     else if (event.key === "ArrowDown") deltaY = step;
     else return;
     event.preventDefault();
-    const position = resolveElementState(id)[editorPhase];
+    const position = resolveElementState(id);
     setActiveElement(id);
-    updateElementOffset(id, editorPhase, {
+    updateElementOffset(id, {
       x: position.x + deltaX,
       y: position.y + deltaY,
     });
@@ -636,10 +561,9 @@ export default function MuseHero({
     setActiveLogo(null);
     setActiveElement(null);
     elementDragRef.current = null;
-    setEditorPhase("start");
     setTextScales({
-      start: { title: HERO_TUNING.titleScale, subtext: HERO_TUNING.subtextScale },
-      end: { title: HERO_TUNING.endTitleScale, subtext: HERO_TUNING.endSubtextScale },
+      title: HERO_TUNING.titleScale,
+      subtext: HERO_TUNING.subtextScale,
     });
     try {
       window.localStorage.removeItem(LOGO_POSITIONS_STORAGE_KEY);
@@ -651,25 +575,20 @@ export default function MuseHero({
   };
 
   const copyLogoPositions = async () => {
-    const lines = FLOATING_LOGOS.flatMap((logo) => {
+    const lines = FLOATING_LOGOS.map((logo) => {
       const state = resolveLogoState(logo);
-      return [
-        `${logo.name} start: centerX: ${state.start.centerX}, offsetFromCta: ${state.start.offsetFromCta}`,
-        `${logo.name} end: centerX: ${state.end.centerX}, offsetFromCta: ${state.end.offsetFromCta}`,
-      ];
+      return `${logo.name}: centerX: ${state.centerX}, offsetFromCta: ${state.offsetFromCta}`;
     });
     const elementLines = HERO_ELEMENT_IDS.map((id) => {
       const state = resolveElementState(id);
-      return `${id}: start: { x: ${state.start.x}, y: ${state.start.y} }, end: { x: ${state.end.x}, y: ${state.end.y} }`;
+      return `${id}: { x: ${state.x}, y: ${state.y} }`;
     });
     const text = [
       "// Paste into FLOATING_LOGOS / HERO_TUNING / HERO_ELEMENT_CONFIG in src/components/muse-hero/muse-hero.tsx",
       ...lines,
       ...elementLines,
-      `titleScale: ${textScales.start.title.toFixed(2)}`,
-      `endTitleScale: ${textScales.end.title.toFixed(2)}`,
-      `subtextScale: ${textScales.start.subtext.toFixed(2)}`,
-      `endSubtextScale: ${textScales.end.subtext.toFixed(2)}`,
+      `titleScale: ${textScales.title.toFixed(2)}`,
+      `subtextScale: ${textScales.subtext.toFixed(2)}`,
     ].join("\n");
     try {
       await navigator.clipboard.writeText(text);
@@ -738,18 +657,17 @@ export default function MuseHero({
 
 
   const activeElementOffset = activeElement
-    ? resolveElementState(activeElement)[editorPhase]
+    ? resolveElementState(activeElement)
     : null;
   const videoCardControls = (["video-0", "video-1", "video-2", "video-3"] as const).map((id) => {
-    const state = resolveElementState(id);
-    const position = state[editorPhase];
+    const position = resolveElementState(id);
     const isActive = activeElement === id;
     return {
       style: elementTranslateStyle(id),
       editing: editingLogos,
       active: isActive,
       badge: isActive
-        ? `${HERO_ELEMENT_CONFIG[id].label} · ${editorPhase === "start" ? "Initial" : "Final"} · ${position.x}, ${position.y}`
+        ? `${HERO_ELEMENT_CONFIG[id].label} · ${position.x}, ${position.y}`
         : null,
       ...(editingLogos ? elementHandlers(id) : {}),
     };
@@ -764,13 +682,8 @@ export default function MuseHero({
         ref={sectionRef}
         style={
           {
-            "--hero-title-start": textScales.start.title,
-            "--hero-title-delta": textScales.end.title - textScales.start.title,
-            "--hero-subtext-start": textScales.start.subtext,
-            "--hero-subtext-delta": textScales.end.subtext - textScales.start.subtext,
-            ...(editingLogos
-              ? { "--hero-edit-progress": editorPhase === "end" ? 1 : 0 }
-              : {}),
+            "--hero-title-scale": textScales.title,
+            "--hero-subtext-scale": textScales.subtext,
           } as CSSProperties
         }
         className={`hero-cosmic relative isolate min-h-[100svh] w-full overflow-hidden bg-[#0c0b0f] text-white ${
@@ -810,17 +723,9 @@ export default function MuseHero({
             className="hero-logos-stage relative mx-auto h-full w-full max-w-[1920px]"
           >
             {FLOATING_LOGOS.map((logo) => {
-              const state = resolveLogoState(logo);
-              const activePosition = state[editorPhase];
-              const startLeft = (state.start.centerX / 1200) * 100;
-              const endLeft = (state.end.centerX / 1200) * 100;
-              const startTop = (state.start.offsetFromCta / 1206) * 100;
-              const endTop = (state.end.offsetFromCta / 1206) * 100;
-              const leftDelta = endLeft - startLeft;
-              const topDelta = endTop - startTop;
-              const pct = (value: number) => `${value.toFixed(3)}%`;
-              const signedPct = (value: number) =>
-                `${value >= 0 ? "+" : "-"} ${Math.abs(value).toFixed(3)}%`;
+              const position = resolveLogoState(logo);
+              const left = (position.centerX / 1200) * 100;
+              const top = (position.offsetFromCta / 1206) * 100;
               const isActive = activeLogo === logo.name;
               return (
                 <div
@@ -844,8 +749,8 @@ export default function MuseHero({
                   } ${editingLogos && isActive ? "hero-logo--active" : ""}`}
                   style={
                     {
-                      left: `calc(${pct(startLeft)} ${signedPct(leftDelta)} * var(--hero-progress, 0))`,
-                      top: `calc(var(--hero-cta-mid, 50%) ${signedPct(startTop)} ${signedPct(topDelta)} * var(--hero-progress, 0))`,
+                      left: `${left.toFixed(3)}%`,
+                      top: `calc(var(--hero-cta-mid, 50%) ${top >= 0 ? "+" : "-"} ${Math.abs(top).toFixed(3)}%)`,
                       width: `min(${(logo.size / 1200) * 100}%, ${(logo.size / 1206) * 100}svh)`,
                       "--logo-duration": `${logo.duration}s`,
                       "--logo-delay": `${logo.delay}s`,
@@ -862,8 +767,7 @@ export default function MuseHero({
                   />
                   {editingLogos && isActive ? (
                     <span className="hero-logo__badge">
-                      {logo.name} · {editorPhase === "start" ? "Initial" : "Final"} ·{" "}
-                      {activePosition.centerX}, {activePosition.offsetFromCta}
+                      {logo.name} · {position.centerX}, {position.offsetFromCta}
                     </span>
                   ) : null}
                 </div>
@@ -872,38 +776,17 @@ export default function MuseHero({
           </div>
         </div>
 
-        {editingLogos ? (
+        {HERO_EDITOR_ENABLED && editingLogos ? (
           <div
             role="toolbar"
             aria-label="Hero editor"
             className="fixed top-24 left-4 z-[70] flex w-max max-w-[calc(100vw-32px)] flex-col gap-2 rounded-2xl border border-white/15 bg-[#141220]/95 px-3 py-2.5 text-[12px] text-white shadow-2xl backdrop-blur-md"
           >
             <div className="flex flex-wrap items-center justify-center gap-1.5">
-              <div className="inline-flex rounded-full border border-white/15 p-0.5">
-                {(["start", "end"] as const).map((phase) => (
-                  <button
-                    key={phase}
-                    type="button"
-                    onClick={() => setEditorPhase(phase)}
-                    aria-pressed={editorPhase === phase}
-                    className={`rounded-full px-3 py-1.5 font-medium transition-colors ${
-                      editorPhase === phase
-                        ? "bg-white text-[#0c0b0f]"
-                        : "text-white/70 hover:text-white"
-                    }`}
-                  >
-                    {phase === "start" ? "Initial" : "Final"}
-                  </button>
-                ))}
-              </div>
               <span className="px-2 text-white/70">
                 {activeElement && activeElementOffset
-                  ? `${HERO_ELEMENT_CONFIG[activeElement].label} · ${
-                      editorPhase === "start" ? "Initial" : "Final"
-                    } · ${activeElementOffset.x}, ${activeElementOffset.y}`
-                  : editorPhase === "start"
-                    ? "Initial · drag any hero element · arrows nudge"
-                    : "Final · drag any hero element · arrows nudge"}
+                  ? `${HERO_ELEMENT_CONFIG[activeElement].label} · ${activeElementOffset.x}, ${activeElementOffset.y}`
+                  : "Drag any hero element · arrows nudge"}
               </span>
               <button
                 type="button"
@@ -935,14 +818,12 @@ export default function MuseHero({
                   min={0.5}
                   max={2}
                   step={0.02}
-                  value={textScales[editorPhase].title}
-                  onChange={(event) =>
-                    updateTextScale(editorPhase, "title", Number(event.target.value))
-                  }
+                  value={textScales.title}
+                  onChange={(event) => updateTextScale("title", Number(event.target.value))}
                   className="h-1 w-32 cursor-pointer accent-white"
                 />
                 <span className="w-10 text-right tabular-nums text-white/85">
-                  {Math.round(textScales[editorPhase].title * 100)}%
+                  {Math.round(textScales.title * 100)}%
                 </span>
               </label>
               <label className="flex items-center gap-2">
@@ -952,19 +833,17 @@ export default function MuseHero({
                   min={0.5}
                   max={2}
                   step={0.02}
-                  value={textScales[editorPhase].subtext}
-                  onChange={(event) =>
-                    updateTextScale(editorPhase, "subtext", Number(event.target.value))
-                  }
+                  value={textScales.subtext}
+                  onChange={(event) => updateTextScale("subtext", Number(event.target.value))}
                   className="h-1 w-32 cursor-pointer accent-white"
                 />
                 <span className="w-10 text-right tabular-nums text-white/85">
-                  {Math.round(textScales[editorPhase].subtext * 100)}%
+                  {Math.round(textScales.subtext * 100)}%
                 </span>
               </label>
             </div>
           </div>
-        ) : process.env.NODE_ENV === "development" ? (
+        ) : HERO_EDITOR_ENABLED && process.env.NODE_ENV === "development" ? (
           <button
             type="button"
             onClick={openLogoEditor}
@@ -975,7 +854,7 @@ export default function MuseHero({
         ) : null}
 
         {/* Hero content */}
-        <div className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col lg:pt-[88px]">
+        <div className="hero-content pointer-events-none relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1920px] flex-col lg:pt-[88px]">
           <div
             data-muse-copy
             className="flex flex-col items-center px-5 pt-[clamp(100px,15vh,138px)] text-center sm:px-8 md:pt-[clamp(112px,17.3vh,208px)] lg:mt-auto lg:pt-0"
@@ -995,8 +874,7 @@ export default function MuseHero({
               Ideas into Scalable Solutions
               {editingLogos && activeElement === "title" && activeElementOffset ? (
                 <span className="hero-editable__badge">
-                  Headline · {editorPhase === "start" ? "Initial" : "Final"} ·{" "}
-                  {activeElementOffset.x}, {activeElementOffset.y}
+                  Headline · {activeElementOffset.x}, {activeElementOffset.y}
                 </span>
               ) : null}
             </h1>
@@ -1015,8 +893,7 @@ export default function MuseHero({
               <span className="block"> enterprises with next-gen web, mobile & AI solutions. /&gt;</span>
               {editingLogos && activeElement === "subtext" && activeElementOffset ? (
                 <span className="hero-editable__badge">
-                  Subtext · {editorPhase === "start" ? "Initial" : "Final"} ·{" "}
-                  {activeElementOffset.x}, {activeElementOffset.y}
+                  Subtext · {activeElementOffset.x}, {activeElementOffset.y}
                 </span>
               ) : null}
             </p>
@@ -1036,18 +913,17 @@ export default function MuseHero({
               </SplitButton>
               {editingLogos && activeElement === "cta" && activeElementOffset ? (
                 <span className="hero-editable__badge">
-                  Contact Us · {editorPhase === "start" ? "Initial" : "Final"} ·{" "}
-                  {activeElementOffset.x}, {activeElementOffset.y}
+                  Contact Us · {activeElementOffset.x}, {activeElementOffset.y}
                 </span>
               ) : null}
             </div>
           </div>
 
-          {/* Four video containers + trust row — rise + play on scroll */}
-          <div className="hero-copy-video-gap pointer-events-auto relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(8px,1.2vh,14px)] lg:mt-0">
+          {/* Four video containers + trust row — static in the hero */}
+          <div className="hero-copy-video-gap pointer-events-none relative z-10 mt-auto flex w-full justify-center px-4 pt-6 pb-3 sm:px-6 md:pt-8 md:pb-[clamp(8px,1.2vh,14px)] lg:mt-0">
             <div
               data-hero-reveal
-              className="hero-video-reveal flex w-full flex-col items-center"
+              className="hero-video-reveal pointer-events-auto flex w-full flex-col items-center"
             >
               <div
                 {...editableElementProps("video-row")}
@@ -1067,7 +943,7 @@ export default function MuseHero({
                 {editingLogos ? (
                   <span className="hero-editable__badge hero-editable__badge--handle">
                     {activeElement === "video-row" && activeElementOffset
-                      ? `Video strip · ${editorPhase === "start" ? "Initial" : "Final"} · ${activeElementOffset.x}, ${activeElementOffset.y}`
+                      ? `Video strip · ${activeElementOffset.x}, ${activeElementOffset.y}`
                       : "Video strip"}
                   </span>
                 ) : null}
@@ -1121,8 +997,7 @@ export default function MuseHero({
                 </div>
                 {editingLogos && activeElement === "trust" && activeElementOffset ? (
                   <span className="hero-editable__badge">
-                    Trust row · {editorPhase === "start" ? "Initial" : "Final"} ·{" "}
-                    {activeElementOffset.x}, {activeElementOffset.y}
+                    Trust row · {activeElementOffset.x}, {activeElementOffset.y}
                   </span>
                 ) : null}
               </div>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent, type MouseEvent } from "react";
 
+import KodevioGlassLogo from "@/components/kodevio-glass-logo";
 import SplitButton from "@/components/muse-hero/split-button";
 
 /*
@@ -81,20 +82,13 @@ export default function ContactHero() {
   return (
     <section
       aria-label="Contact Kodevio"
-      className="relative w-full overflow-x-clip bg-[#0d0d0d] text-white"
+      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-x-clip bg-[#0d0d0d] text-white"
     >
       {/* ---------- Header ---------- */}
       <header className="absolute inset-x-0 top-0 z-20">
         <div className="mx-auto flex w-full max-w-[1248px] items-center justify-between px-6 pt-[clamp(16px,1.65vw,28px)]">
           <Link href="/" aria-label="Kodevio home" className="shrink-0">
-            <Image
-              src="/contact/hero/logo.webp"
-              alt="Kodevio"
-              width={640}
-              height={151}
-              priority
-              className="h-[26px] w-auto object-contain object-left sm:h-[30px] md:h-[33px] xl:h-[37px]"
-            />
+            <KodevioGlassLogo className="h-[26px] sm:h-[30px] md:h-[33px] xl:h-[37px]" />
           </Link>
           <SplitButton href="#contact-form" size="xl" onClick={scrollToForm}>
             Get Started
