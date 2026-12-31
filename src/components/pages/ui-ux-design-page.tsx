@@ -6,6 +6,7 @@ import LogoWall from "./logo-wall";
 import IndustrySolutions from "./industry-solutions";
 import FaqBand from "./faq-band";
 import PageContact from "./page-contact";
+import SectionEditor from "./section-editor";
 import SiteFooter from "@/components/site-footer";
 
 const BENEFITS = [
@@ -86,12 +87,12 @@ export default function UiUxDesignPage() {
       <LightHeader />
 
       <section aria-label="UI UX Design" className="relative w-full overflow-hidden bg-[#f8f8f8] pb-12 pt-4 lg:pb-[70px] lg:pt-[30px]">
-        <div className="mx-auto grid w-full max-w-[1920px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,932px)_minmax(0,1fr)] lg:gap-x-[60px] lg:px-[78px]">
+        <div className="mx-auto grid w-full max-w-[1920px] gap-10 px-5 sm:px-8 xl:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] xl:gap-x-[48px] xl:px-[78px]">
           <div className="flex flex-col items-start">
-            <h1 className="max-w-[932px] font-['Poppins'] text-[36px] leading-[1.4] font-medium text-[#2d2f33] sm:text-[48px] lg:text-[60px]">
+            <h1 className="max-w-[932px] font-['Poppins'] text-[34px] leading-[1.35] font-medium text-[#2d2f33] sm:text-[44px] xl:text-[52px] 2xl:text-[60px]">
               UI/UX Design That Puts Users First and Creates Meaningful Digital Experiences
             </h1>
-            <p className="mt-7 max-w-[885px] font-['Satoshi'] text-[18px] leading-[1.4] text-black sm:text-[22px] lg:text-[28px]">
+            <p className="mt-7 max-w-[885px] font-['Satoshi'] text-[17px] leading-[1.45] text-black sm:text-[21px] xl:text-[24px] 2xl:text-[28px]">
               We craft intuitive digital experiences that combine thoughtful design, seamless functionality, and user-focused strategy to help businesses stand out.
             </p>
             <div className="mt-8">
@@ -113,8 +114,12 @@ export default function UiUxDesignPage() {
             </div>
           </div>
 
-          <div className="relative flex items-start justify-center lg:-mr-8 lg:-mt-[170px]">
-            <img src="/pages/uiux/hero-tablet.webp" alt="Hands holding a tablet with a purple Kodevio experience" className="h-auto w-full max-w-[780px] object-contain lg:max-w-none lg:w-[880px]" />
+          <div className="relative flex items-start justify-center overflow-hidden rounded-[20px] xl:justify-end xl:overflow-visible">
+            <img
+              src="/pages/uiux/hero-tablet.webp"
+              alt="Hands holding a tablet with a purple Kodevio experience"
+              className="h-auto w-full max-w-[560px] rounded-[20px] object-contain xl:max-w-none xl:w-full xl:rounded-none xl:-mt-[96px] 2xl:-mt-[150px]"
+            />
           </div>
         </div>
       </section>
@@ -134,9 +139,9 @@ export default function UiUxDesignPage() {
       </section>
 
       <section aria-label="Great design real growth" className="w-full bg-[#f8f8f8] py-14 lg:py-[100px]">
-        <div className="mx-auto grid w-full max-w-[1920px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,880fr)_minmax(0,880fr)] lg:gap-x-[80px] lg:px-[78px]">
+        <div className="mx-auto grid w-full max-w-[1920px] gap-10 px-5 sm:px-8 xl:grid-cols-[minmax(0,880fr)_minmax(0,880fr)] xl:gap-x-[80px] xl:px-[78px]">
           <div>
-            <h2 className="max-w-[841px] font-['Poppins'] text-[36px] leading-[1.4] font-medium text-[#2d2f33] sm:text-[48px] lg:text-[60px]">
+            <h2 className="max-w-[841px] font-['Poppins'] text-[34px] leading-[1.35] font-medium text-[#2d2f33] sm:text-[44px] xl:text-[52px] 2xl:text-[60px]">
               Great Design. Real Growth. Better Experiences
             </h2>
             <div className="mt-8 flex flex-col gap-7 lg:mt-[46px]">
@@ -158,8 +163,8 @@ export default function UiUxDesignPage() {
       </section>
 
       <section aria-label="Behind the design" className="w-full overflow-hidden bg-[#f8f8f8] py-10 lg:py-[80px]">
-        <div className="mx-auto grid w-full max-w-[1920px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,52fr)_minmax(0,48fr)] lg:items-stretch lg:gap-0 lg:px-[78px]">
-          <div className="relative min-h-[420px] overflow-hidden rounded-[24px] bg-[#3b3b3b] lg:min-h-[740px]">
+        <div className="mx-auto grid w-full max-w-[1920px] gap-10 px-5 sm:px-8 xl:grid-cols-[minmax(0,52fr)_minmax(0,48fr)] xl:items-stretch xl:gap-0 xl:px-[78px]">
+          <div className="relative min-h-[420px] overflow-hidden rounded-[24px] bg-[#3b3b3b] xl:min-h-[740px]">
             <img src="/pages/uiux/rumi.webp" alt="Rumi Akter, Product Designer at Kodevio" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-6 lg:p-[46px]">
@@ -168,13 +173,13 @@ export default function UiUxDesignPage() {
             </div>
           </div>
 
-          <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden rounded-[24px] lg:min-h-[740px]">
+          <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden rounded-[24px] xl:min-h-[740px]">
             <div className="absolute top-1/2 left-1/2 aspect-square h-[min(560px,95%)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f583a5]" />
             <div className="relative z-10 flex w-full max-w-[879px] flex-col items-start px-8 py-10 lg:px-[64px]">
               <span className="rounded-full bg-white/70 px-5 py-2 font-['Satoshi'] text-[16px] leading-[1.4] font-medium text-black backdrop-blur-sm lg:px-6 lg:py-2.5 lg:text-[23px]">
                 Behind the Design
               </span>
-              <p className="mt-7 font-['Poppins'] text-[22px] leading-[1.45] font-medium text-[#97012d] sm:text-[28px] lg:mt-10 lg:text-[35px]">
+              <p className="mt-7 font-['Poppins'] text-[20px] leading-[1.45] font-medium text-[#97012d] sm:text-[26px] xl:mt-10 xl:text-[30px] 2xl:text-[35px]">
                 &ldquo;At Kodevio, we believe great UI/UX design goes beyond appearance. It&apos;s about understanding users, solving real problems, and creating intuitive experiences that make digital products more meaningful and enjoyable.&rdquo;
               </p>
               <div className="mt-7 self-end"><QuoteMark /></div>
@@ -206,11 +211,11 @@ export default function UiUxDesignPage() {
                     </span>
                   </div>
                   <article className="overflow-hidden rounded-[24px] p-2 lg:min-h-[408px]" style={{ backgroundColor: step.color }}>
-                    <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch lg:gap-0">
-                      <div className="relative aspect-[597/398] w-full overflow-hidden rounded-[18px] lg:aspect-auto lg:w-[39%] lg:shrink-0">
+                    <div className="flex flex-col gap-4 xl:flex-row xl:items-stretch xl:gap-0">
+                      <div className="relative aspect-[597/398] w-full overflow-hidden rounded-[18px] xl:aspect-auto xl:w-[39%] xl:shrink-0">
                         <img src={step.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                       </div>
-                      <div className="flex flex-1 flex-col items-start justify-center px-4 pb-5 lg:px-[44px] lg:py-8">
+                      <div className="flex flex-1 flex-col items-start justify-center px-4 pb-5 xl:px-[44px] xl:py-8">
                         <div className="mb-2 flex items-center gap-3 lg:hidden">
                           <span className="flex size-[42px] items-center justify-center rounded-full border-[4px] bg-white font-['Satoshi'] text-[13px] font-medium text-black" style={{ borderColor: step.border }}>{step.n}</span>
                         </div>
@@ -245,7 +250,7 @@ export default function UiUxDesignPage() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-[76px] lg:grid-cols-3 lg:gap-x-[24px] lg:gap-y-[42px]">
+          <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:mt-[76px] xl:grid-cols-3 xl:gap-x-[24px] xl:gap-y-[42px]">
             {PROJECTS.map((project, i) => (
               <article key={i} className="flex flex-col">
                 <div className="relative aspect-[548/390] w-full overflow-hidden rounded-[18px] bg-[#e9e9e9]">
@@ -267,6 +272,7 @@ export default function UiUxDesignPage() {
       <FaqBand />
       <PageContact />
       <SiteFooter compact={false} />
+      <SectionEditor />
     </main>
   );
 }

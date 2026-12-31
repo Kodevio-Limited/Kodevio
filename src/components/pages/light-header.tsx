@@ -19,20 +19,20 @@ export default function LightHeader({
 }) {
   return (
     <header className="relative z-30 w-full bg-[#f8f8f8]">
-      <div className="mx-auto flex w-full max-w-[1920px] items-center justify-between gap-4 px-5 py-6 sm:px-8 lg:grid lg:grid-cols-[251px_minmax(0,1fr)_204px] lg:gap-6 lg:px-[78px] lg:py-[40px]">
+      <div className="mx-auto flex w-full max-w-[1920px] items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-8 sm:py-6 xl:grid xl:grid-cols-[251px_minmax(0,1fr)_204px] xl:gap-6 xl:px-[78px] xl:py-[40px]">
         <Link href="/" aria-label="Kodevio home" className="shrink-0 justify-self-start">
           <KodevioGlassLogo
             variant="dark"
-            className="h-[36px] w-auto sm:h-[46px] lg:h-[59px]"
+            className="h-[30px] w-auto sm:h-[42px] lg:h-[48px] xl:h-[59px]"
           />
         </Link>
 
         {tagline ? (
-          <p className="hidden max-w-[853px] justify-self-center text-center font-['Satoshi'] text-[22px] leading-[1.4] text-black xl:text-[28px] lg:block">
+          <p className="hidden max-w-[853px] justify-self-center text-center font-['Satoshi'] text-[22px] leading-[1.4] text-black xl:block xl:text-[28px]">
             {tagline}
           </p>
         ) : (
-          <span aria-hidden="true" className="hidden lg:block" />
+          <span aria-hidden="true" className="hidden xl:block" />
         )}
 
         <div className="justify-self-end">

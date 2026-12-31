@@ -17,14 +17,14 @@ export default function IndustrySolutions() {
 
   return (
     <section aria-label="Technology solutions across industries" className="w-full overflow-hidden bg-[#f8f8f8] py-[64px] lg:py-[84px]">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-5 sm:px-8 lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:px-[78px]">
-        <h2 className="max-w-[666px] font-['Poppins'] text-[36px] leading-[1.51] font-medium text-[#2d2f33] sm:text-[48px] lg:text-[60px]">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-5 sm:px-8 xl:flex-row xl:items-start xl:justify-between xl:gap-10 xl:px-[78px]">
+        <h2 className="max-w-[666px] font-['Poppins'] text-[32px] leading-[1.4] font-medium text-[#2d2f33] sm:text-[44px] xl:text-[60px] xl:leading-[1.51]">
           Technology Solutions
           <br />
           Across Industries
         </h2>
         <div className="flex max-w-[639px] flex-col gap-7">
-          <p className="font-['Satoshi'] text-[20px] leading-[1.4] text-black lg:text-[28px]">
+          <p className="font-['Satoshi'] text-[18px] leading-[1.4] text-black sm:text-[22px] xl:text-[28px]">
             We create impactful digital experiences and innovative software solutions tailored to the unique needs of businesses across diverse industries.
           </p>
           <div className="flex items-center gap-[10px]">

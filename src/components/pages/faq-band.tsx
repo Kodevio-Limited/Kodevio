@@ -28,15 +28,15 @@ export default function FaqBand({ className = "" }: { className?: string }) {
 
   return (
     <section id="faq" aria-label="Frequently asked questions" className={`w-full bg-[#f8f8f8] ${className}`}>
-      <div className="mx-auto grid w-full max-w-[1920px] grid-cols-1 gap-12 px-5 py-[64px] sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-x-[80px] lg:px-[78px] lg:py-[84px]">
+      <div className="mx-auto grid w-full max-w-[1920px] grid-cols-1 gap-10 px-5 py-[56px] sm:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] xl:gap-x-[80px] xl:px-[78px] xl:py-[84px]">
         <div className="flex flex-col items-start">
           <QuestionIcon />
-          <h2 className="mt-6 font-['Poppins'] text-[36px] leading-[1.25] font-medium text-[#2d2f33] sm:text-[46px] lg:text-[60px] lg:leading-[1.4]">
+          <h2 className="mt-6 font-['Poppins'] text-[32px] leading-[1.25] font-medium text-[#2d2f33] sm:text-[44px] xl:text-[60px] xl:leading-[1.4]">
             Got Questions?
             <br />
             We&apos;ve Got Answers
           </h2>
-          <p className="mt-5 max-w-[657px] font-['Satoshi'] text-[18px] leading-[1.4] text-black sm:text-[22px] lg:text-[28px]">
+          <p className="mt-5 max-w-[657px] font-['Satoshi'] text-[17px] leading-[1.4] text-black sm:text-[21px] xl:text-[28px]">
             If you&apos;re unsure where to start or want to see how we can help, reach out, and we&apos;ll walk you through it.
           </p>
         </div>
@@ -52,9 +52,9 @@ export default function FaqBand({ className = "" }: { className?: string }) {
                     aria-expanded={isOpen}
                     aria-controls={`page-faq-panel-${index}`}
                     onClick={() => setOpen(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-6 py-[17px] text-left text-black transition-colors duration-200 hover:text-[#5851ea] lg:py-[19px]"
+                    className="flex w-full items-center justify-between gap-4 py-[14px] text-left text-black transition-colors duration-200 hover:text-[#5851ea] sm:gap-6 sm:py-[17px] xl:py-[19px]"
                   >
-                    <span className="font-['Satoshi'] text-[18px] leading-[1.4] font-medium sm:text-[24px] lg:text-[33px]">{item.q}</span>
+                    <span className="font-['Satoshi'] text-[17px] leading-[1.4] font-medium sm:text-[22px] xl:text-[33px]">{item.q}</span>
                     <span aria-hidden="true" className={`flex size-[28px] shrink-0 items-center justify-center transition-transform duration-300 lg:size-[34px] ${isOpen ? "rotate-45" : ""}`}>
                       <svg viewBox="0 0 24 24" fill="none" className="size-full">
                         <path d="M12 4v16M4 12h16" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />

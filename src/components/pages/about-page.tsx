@@ -8,6 +8,7 @@ import LightHeader from "./light-header";
 import LogoWall from "./logo-wall";
 import FaqBand from "./faq-band";
 import PageContact from "./page-contact";
+import SectionEditor from "./section-editor";
 
 const COLLAGE_TOP = [
   { src: "/pages/about/collage-01.webp", w: "21%", h: "clamp(170px,22vw,266px)" },
@@ -51,8 +52,8 @@ function TeamCard({ wide = false }: { wide?: boolean }) {
         <Image src="/pages/about/team.webp" alt="Farvez Hossen" fill sizes="(max-width: 768px) 50vw, 279px" className="object-cover" />
       </div>
       <div className="flex flex-col gap-0.5 pt-[6px]">
-        <span className="font-['Poppins'] text-[18px] leading-[1.35] font-medium text-[#3a3e41] lg:text-[27px]">Farvez Hossen</span>
-        <span className="font-['Poppins'] text-[13px] leading-[1.4] text-[#686868] lg:text-[19px]">Co-Founder, Kodevio Limited</span>
+        <span className="font-['Poppins'] text-[14px] leading-[1.35] font-medium text-[#3a3e41] sm:text-[18px] xl:text-[27px]">Farvez Hossen</span>
+        <span className="font-['Poppins'] text-[10px] leading-[1.4] text-[#686868] sm:text-[13px] xl:text-[19px]">Co-Founder, Kodevio Limited</span>
       </div>
     </div>
   );
@@ -64,7 +65,7 @@ export default function AboutPage() {
       <LightHeader tagline="We turn bold ideas into meaningful digital experiences through design and technology." />
 
       <section className="relative w-full bg-[#f8f8f8] pb-10 pt-8 lg:pb-16 lg:pt-14">
-        <h1 className="mx-auto max-w-[1055px] px-5 text-center font-['Poppins'] text-[34px] leading-[1.4] font-medium text-[#2d2f33] sm:text-[46px] lg:text-[60px]">
+        <h1 className="mx-auto max-w-[1055px] px-5 text-center font-['Poppins'] text-[32px] leading-[1.35] font-medium text-[#2d2f33] sm:text-[44px] xl:text-[60px] xl:leading-[1.4]">
           More Than Just a Technology Partner.
         </h1>
 
@@ -85,11 +86,11 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mx-auto mt-14 max-w-[1920px] px-5 sm:px-8 lg:mt-[92px] lg:px-[78px]">
+        <div className="mx-auto mt-14 max-w-[1920px] px-5 sm:px-8 xl:mt-[92px] xl:px-[78px]">
           <div className="relative mx-auto max-w-[1765px]">
             <div className="relative px-0 lg:px-[110px]">
               <div className="absolute -top-1 left-0 hidden lg:block"><QuoteMark /></div>
-              <p className="text-center font-['Poppins'] text-[24px] leading-[1.4] font-medium text-[#1e1e1e] sm:text-[34px] lg:text-[45px]">
+              <p className="text-center font-['Poppins'] text-[22px] leading-[1.4] font-medium text-[#1e1e1e] sm:text-[32px] xl:text-[45px]">
                 We build modern digital experiences and innovative software solutions that help businesses grow, adapt, and succeed.
               </p>
               <div className="mt-4 flex justify-end"><QuoteMark flip /></div>
@@ -112,7 +113,7 @@ export default function AboutPage() {
       </section>
 
       <section className="w-full bg-[#f8f8f8] pb-16 pt-14 lg:pb-[110px] lg:pt-[100px]">
-        <p className="mx-auto max-w-[1337px] px-5 text-center font-['Poppins'] text-[28px] leading-[1.4] font-medium text-[#1e1e1e] sm:text-[38px] lg:text-[45px]">
+        <p className="mx-auto max-w-[1337px] px-5 text-center font-['Poppins'] text-[24px] leading-[1.4] font-medium text-[#1e1e1e] sm:text-[34px] xl:text-[45px]">
           We partner with ambitious businesses and innovative brands to build digital experiences, powerful software solutions, and products that drive growth.
         </p>
         <LogoWall captionPosition="bottom" className="mt-12 lg:mt-[70px]" />
@@ -120,25 +121,25 @@ export default function AboutPage() {
 
       <section aria-label="The Faces Behind Our Work" className="w-full bg-[#f8f8f8] pb-16 pt-8 lg:pb-[100px] lg:pt-[100px]">
         <div className="mx-auto w-full max-w-[1920px] px-5 sm:px-8 lg:px-[78px]">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.33fr)] lg:items-start">
-            <h2 className="max-w-[553px] font-['Poppins'] text-[36px] leading-[1.4] font-medium text-black sm:text-[48px] lg:text-[60px]">
+          <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.33fr)] xl:items-start">
+            <h2 className="max-w-[553px] font-['Poppins'] text-[32px] leading-[1.35] font-medium text-black sm:text-[44px] xl:text-[60px] xl:leading-[1.4]">
               The Faces Behind Our Work
             </h2>
-            <div className="grid grid-cols-3 gap-3 lg:gap-4">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4">
               {TEAM.slice(0, 3).map((_, i) => <TeamCard key={i} />)}
             </div>
           </div>
 
           <div className="mt-14 lg:mt-[58px]">
             <h3 className="font-['Satoshi'] text-[24px] leading-[1.4] font-medium text-black lg:text-[33px]">Operations</h3>
-            <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:mt-[30px] lg:grid-cols-6 lg:gap-x-[19px]">
+            <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 xl:mt-[30px] xl:grid-cols-6 xl:gap-x-[19px]">
               {TEAM.map((_, i) => <TeamCard key={i} />)}
             </div>
           </div>
 
           <div className="mt-12 lg:mt-[54px]">
             <h3 className="font-['Satoshi'] text-[24px] leading-[1.4] font-medium text-black lg:text-[33px]">Sales</h3>
-            <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:mt-[30px] lg:grid-cols-6 lg:gap-x-[19px]">
+            <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 xl:mt-[30px] xl:grid-cols-6 xl:gap-x-[19px]">
               {TEAM.map((_, i) => <TeamCard key={i} />)}
             </div>
           </div>
@@ -147,7 +148,7 @@ export default function AboutPage() {
 
       <section aria-label="Careers at Kodevio" className="w-full overflow-hidden bg-[#f8f8f8] pb-16 lg:pb-[110px]">
         <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:px-[78px]">
-          <h2 className="font-['Poppins'] text-[34px] leading-[1.4] font-medium text-[#2d2f33] sm:text-[46px] lg:text-[60px]">
+          <h2 className="font-['Poppins'] text-[32px] leading-[1.35] font-medium text-[#2d2f33] sm:text-[44px] xl:text-[60px] xl:leading-[1.4]">
             <span className="block">MAKE YOUR NEXT</span>
             <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
               MOVE WITH
@@ -155,7 +156,7 @@ export default function AboutPage() {
             </span>
           </h2>
           <div className="flex max-w-[639px] flex-col items-start gap-7">
-            <p className="font-['Satoshi'] text-[18px] leading-[1.4] text-black lg:text-[28px]">
+            <p className="font-['Satoshi'] text-[17px] leading-[1.45] text-black sm:text-[21px] xl:text-[28px]">
               A space where fresh ideas take shape, bold thinking is encouraged, and every contribution helps build something worth being part of.
             </p>
             <Link href="/contact" className="inline-flex items-center">
@@ -178,6 +179,7 @@ export default function AboutPage() {
       <FaqBand />
       <PageContact />
       <SiteFooter compact={false} />
+      <SectionEditor />
     </main>
   );
 }

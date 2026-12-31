@@ -6,6 +6,7 @@ import LogoWall from "./logo-wall";
 import IndustrySolutions from "./industry-solutions";
 import FaqBand from "./faq-band";
 import PageContact from "./page-contact";
+import SectionEditor from "./section-editor";
 import SiteFooter from "@/components/site-footer";
 
 const ADVANTAGES = [
@@ -165,6 +166,7 @@ export default function AiCapabilitiesPage() {
       <FaqBand />
       <PageContact />
       <SiteFooter compact={false} />
+      <SectionEditor />
     </main>
   );
 }

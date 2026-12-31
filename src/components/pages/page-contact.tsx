@@ -10,7 +10,7 @@ const FOUNDERS = [
   { name: "Pratik Roy", image: "/contact/hero/founder-pratik.webp", width: 910, height: 1100, imgClass: "left-0 top-[-14.5%] h-auto w-full" },
   { name: "Omar Faruk", image: "/contact/hero/founder-omar.webp", width: 800, height: 1100, imgClass: "left-[-6.5%] top-[-19.6%] h-auto w-[113%] max-w-none" },
 ];
-const labelClass = "font-['Satoshi'] text-[16px] leading-[1.4] font-medium text-white lg:text-[23px]";
+const labelClass = "font-['Satoshi'] text-[16px] leading-[1.4] font-medium text-white xl:text-[20px] 2xl:text-[23px]";
 const fieldShellClass = "block border-b border-white/55 pb-[10px] transition-colors focus-within:border-white";
 const inputClass = "block h-[26px] w-full border-0 bg-transparent p-0 font-['Satoshi'] text-[16px] leading-[1.4] text-white outline-none placeholder:text-[#b9b9b9] lg:text-[19px]";
 const fieldGroupClass = "flex flex-col gap-[14px] lg:gap-[28px]";
@@ -36,9 +36,9 @@ export default function PageContact() {
 
   return (
     <section id="contact" aria-label="Contact Kodevio" className="relative w-full bg-[#0b0b0b] text-white">
-      <div className="mx-auto grid w-full max-w-[1920px] gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,675fr)_minmax(0,704fr)] lg:gap-x-[clamp(48px,20.05vw,385px)] lg:px-[78px] lg:py-[68px]">
+      <div className="mx-auto grid w-full max-w-[1920px] gap-12 px-5 py-14 sm:px-8 xl:grid-cols-[minmax(0,675fr)_minmax(0,704fr)] xl:gap-x-[clamp(48px,18vw,385px)] xl:px-[78px] xl:py-[68px]">
         <div className="flex flex-col">
-          <h2 className="max-w-[675px] font-['Poppins'] text-[36px] leading-[1.4] font-medium text-white sm:text-[48px] lg:text-[60px]">
+          <h2 className="max-w-[675px] font-['Poppins'] text-[34px] leading-[1.4] font-medium text-white sm:text-[46px] xl:text-[54px] 2xl:text-[60px]">
             Let&apos;s build something great together.
           </h2>
           <p className="mt-[22px] max-w-[675px] font-['Satoshi'] text-[20px] leading-[1.4] text-white lg:text-[28px]">
@@ -59,7 +59,7 @@ export default function PageContact() {
           </div>
         </div>
 
-        <form onSubmit={onSubmit} className="flex w-full max-w-[704px] flex-col justify-self-start lg:justify-self-end">
+        <form onSubmit={onSubmit} className="flex w-full max-w-[704px] flex-col justify-self-start xl:justify-self-end">
           <div className="flex flex-col gap-[22px] lg:gap-[35px]">
             <label className={fieldGroupClass}>
               <span className={labelClass}>YOUR NAME</span>
