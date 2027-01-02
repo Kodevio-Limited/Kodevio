@@ -294,25 +294,31 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
                   </div>
                 );
               })}
-              <Link
-                href="/contact"
-                onClick={() => closeMenu()}
-                className={`group flex items-center justify-between rounded-[14px] px-2 py-1.5 font-['Satoshi'] text-[16px] font-medium leading-[1.4] transition-colors duration-200 sm:text-[17px] ${
-                  darkBackdrop ? "text-[#141414] hover:text-[#665FEA]" : "text-white hover:text-[#9a93ff]"
-                }`}
-              >
-                <span>Contact</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className={`size-[15px] transition-[color,transform] duration-200 group-hover:translate-x-0.5 sm:size-[17px] ${
-                    darkBackdrop ? "text-black/50 group-hover:text-[#665FEA]" : "text-white/70 group-hover:text-[#9a93ff]"
+              {[
+                { label: "About", href: "/about" },
+                { label: "Contact", href: "/contact" },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => closeMenu()}
+                  className={`group flex items-center justify-between rounded-[14px] px-2 py-1.5 font-['Satoshi'] text-[16px] font-medium leading-[1.4] transition-colors duration-200 sm:text-[17px] ${
+                    darkBackdrop ? "text-[#141414] hover:text-[#665FEA]" : "text-white hover:text-[#9a93ff]"
                   }`}
-                  aria-hidden="true"
                 >
-                  <path d="M7 17 17 7M17 7H7M17 7v10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
+                  <span>{link.label}</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className={`size-[15px] transition-[color,transform] duration-200 group-hover:translate-x-0.5 sm:size-[17px] ${
+                      darkBackdrop ? "text-black/50 group-hover:text-[#665FEA]" : "text-white/70 group-hover:text-[#9a93ff]"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M17 7H7M17 7v10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+              ))}
             </nav>
 
             <div className={`my-4 h-px w-full sm:my-5 ${darkBackdrop ? "bg-black/10" : "bg-white/15"}`} />

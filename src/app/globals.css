@@ -684,10 +684,101 @@ body {
   }
 }
 
+/* ============================================================
+   Canonical section heading + subtitle typography.
+   Every homepage section shares these exact sizes/weights/leading.
+   Inside .compact-fluid these design values scale with the section
+   zoom; unzoomed full-viewport sections use the --viewport variants
+   so their visual size stays identical at every desktop width.
+   ============================================================ */
+.section-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: #2d2f33;
+}
+
+.section-subtitle {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #000;
+}
+
+.section-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.section-title--light {
+  color: #fff;
+}
+
+.section-subtitle--light {
+  color: #fff;
+}
+
+@media (min-width: 640px) {
+  .section-title {
+    font-size: 38px;
+  }
+
+  .section-subtitle {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-title {
+    font-size: 46px;
+  }
+
+  .section-subtitle {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .section-title {
+    font-size: 60px;
+  }
+
+  .section-subtitle {
+    font-size: 28px;
+  }
+
+  .section-title--viewport {
+    font-size: 2.5vw;
+  }
+
+  .section-subtitle--viewport {
+    font-size: 1.1667vw;
+  }
+
+  .section-icon--viewport {
+    width: 2.0833vw;
+    height: 2.0833vw;
+  }
+}
+
 /* Desktop 80% compact scale for the flowing (non-pinned-canvas) sections. */
 @media (min-width: 1200px) {
   .compact-80 {
     zoom: 0.8;
+  }
+}
+
+/* Homepage flowing sections: scale with the viewport width instead of
+   jumping to full-bleed below 1920. At 1920 this resolves to 0.8 (same
+   as the original compact-80 design); at 1366 it resolves to ~0.569 so
+   laptop layouts keep the same centered proportions and margins. */
+@media (min-width: 1200px) {
+  .compact-fluid {
+    zoom: 0.8;
+    zoom: calc(100vw / 2400px);
   }
 }
 
@@ -1025,6 +1116,18 @@ body {
     width: min(1200px, calc(100vw - 48px));
     height: clamp(230px, 31vh, 340px);
     gap: clamp(12px, 1.67vw, 24px);
+  }
+}
+
+/* On laptop/desktop screens keep the hero strip at the same 62.5vw
+   proportion as the 1920 design instead of letting it fill 1366px. */
+@media (min-width: 1280px) {
+  .hero-video-row {
+    width: min(1200px, 62.5vw);
+  }
+
+  .hero-logos-stage {
+    width: min(1200px, 62.5vw);
   }
 }
 
@@ -1908,4 +2011,149 @@ body {
   -webkit-mask-image: url("/navbar/kodevio-logo-dark.webp");
   mask-image: url("/navbar/kodevio-logo-dark.webp");
   opacity: 0.5;
+}
+
+/* ============================================================
+   UI/UX Design page — cosmic hero, interactive slider & motion
+   ============================================================ */
+.uiux-page [data-sx-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--sx-delay, 0ms);
+}
+
+.uiux-page [data-sx-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.uiux-hero {
+  --mx: 70%;
+  --my: 30%;
+}
+
+.uiux-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 34vw at var(--mx, 70%) var(--my, 30%),
+    rgba(154, 150, 255, 0.22),
+    rgba(124, 77, 255, 0.06) 42%,
+    transparent 72%
+  );
+  transition: background 0.25s ease-out;
+}
+
+.uiux-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: uiux-orb-float 12s ease-in-out infinite;
+}
+
+.uiux-orb--one {
+  top: 12%;
+  left: -6%;
+  width: 340px;
+  height: 340px;
+  background: rgba(124, 92, 255, 0.55);
+}
+
+.uiux-orb--two {
+  right: -4%;
+  bottom: -12%;
+  width: 420px;
+  height: 420px;
+  background: rgba(214, 89, 255, 0.4);
+  animation-delay: -5s;
+}
+
+@keyframes uiux-orb-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -22px, 0) scale(1.08);
+  }
+}
+
+.uiux-hero-art {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+  will-change: transform;
+}
+
+.uiux-hero-art:hover {
+  border-color: rgba(154, 150, 255, 0.45);
+  box-shadow:
+    0 44px 120px rgba(0, 0, 0, 0.6),
+    0 0 70px rgba(124, 92, 255, 0.28);
+}
+
+.uiux-art-glow {
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  background: radial-gradient(circle at 60% 40%, rgba(124, 92, 255, 0.55), transparent 62%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.uiux-step-card {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+}
+
+.uiux-step-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.uiux-pink-blob {
+  animation: uiux-blob 9s ease-in-out infinite;
+}
+
+@keyframes uiux-blob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(-50%, -52%) scale(1.045) rotate(4deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .uiux-spotlight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiux-page [data-sx-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .uiux-orb,
+  .uiux-pink-blob {
+    animation: none;
+  }
+  .uiux-hero-art {
+    transform: none;
+  }
 }

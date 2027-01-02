@@ -217,8 +217,10 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
     const el = blockRef.current;
     if (!el) return;
     const apply = () => {
-      const scale = Math.min(1, (window.innerWidth - 48) / 1765, (window.innerHeight - 64) / 723);
-      el.style.setProperty("zoom", String(Math.max(0.45, scale * 0.8)));
+      // Match the homepage's compact-fluid scale so headers and body copy stay
+      // identical across sections at 1920 / 1366 / in-between widths.
+      const scale = Math.min(window.innerWidth / 2400, window.innerHeight / 1350);
+      el.style.setProperty("zoom", String(Math.max(0.45, scale)));
     };
     apply();
     window.addEventListener("resize", apply);
@@ -342,10 +344,10 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
                   <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#2d2f33" />
                 </svg>
               </div>
-              <h2 className="mt-5 font-['Poppins',sans-serif] text-[28px] font-medium leading-[1.3] text-[#2d2f33]">
+              <h2 className="section-title mt-8">
                 How We Bring Your Vision to Life
               </h2>
-              <p className="mt-4 font-['Satoshi'] text-[15px] leading-[1.5] text-black">
+              <p className="section-subtitle mt-6">
                 Four clear phases that keep you in the loop at every milestone from our first
                 strategy call to post-launch scaling.
               </p>
@@ -369,11 +371,11 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
                 </svg>
               </div>
 
-              <h2 className="mt-[39px] w-[723px] font-['Poppins',sans-serif] text-[60px] font-medium leading-[1.4] text-[#2d2f33]">
+              <h2 className="section-title mt-[32px] w-[723px]">
                 How We Bring Your Vision to Life
               </h2>
 
-              <p className="mt-[40px] w-[723px] font-['Satoshi'] text-[28px] font-normal leading-[1.4] text-black">
+              <p className="section-subtitle mt-6 w-[723px]">
                 Four clear phases that keep you in the loop at every milestone from our first
                 strategy call to post-launch scaling.
               </p>

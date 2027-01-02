@@ -95,7 +95,7 @@ export default function DigitalProductsSection({ enabled = true }: { enabled?: b
       ref={rootRef}
       id="products"
       aria-label="Digital Products"
-      className="compact-80 relative mx-auto w-full max-w-[1763px] bg-white px-6 sm:px-12 lg:px-0 lg:py-28"
+      className="compact-fluid relative mx-auto w-full max-w-[1763px] bg-white px-6 sm:px-12 lg:px-0 lg:py-28"
     >
       {/* Header matching Figma node 565:577 */}
       <div className="mx-auto flex max-w-[930px] flex-col items-center text-center">
@@ -110,17 +110,11 @@ export default function DigitalProductsSection({ enabled = true }: { enabled?: b
           />
         </div>
 
-        <h2
-          data-reveal
-          className="mt-8 font-['Poppins',sans-serif] text-[36px] sm:text-[48px] lg:text-[60px] font-medium leading-[1.3] text-[#2d2f33]"
-        >
+        <h2 data-reveal className="section-title mt-8">
           Digital Products Engineered for Real Business Impact
         </h2>
 
-        <p
-          data-reveal
-          className="mt-6 max-w-[908px] font-['Satoshi'] text-[20px] sm:text-[24px] lg:text-[28px] font-normal leading-[1.4] text-black"
-        >
+        <p data-reveal className="section-subtitle mt-6 max-w-[908px]">
           Explore how we’ve helped ambitious brands design, build, and scale high converting web platforms, mobile apps, and AI-powered solutions.
         </p>
 

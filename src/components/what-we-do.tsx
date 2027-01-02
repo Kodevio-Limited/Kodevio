@@ -271,7 +271,7 @@ export default function WhatWeDoSection({
                 <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
               </svg>
             </div>
-            <h2 className="mt-5 font-['Poppins',sans-serif] text-[27px] font-medium leading-[1.35] text-[#2d2f33] sm:text-[36px]">
+            <h2 className="section-title mt-8 max-w-[640px]">
               Everything You Need to Design, Build, and Scale Digital Products
             </h2>
           </header>
@@ -292,7 +292,14 @@ export default function WhatWeDoSection({
                 <p className={`mt-3 max-w-[480px] font-['Satoshi'] text-[14px] leading-[1.5] sm:text-[16px] ${service.dark ? "text-[#e6e6e6]" : "text-[#686868]"}`}>
                   {service.description}
                 </p>
-                <SplitButton href="#contact" variant={service.dark ? "light" : "dark"} size="large" className="mt-5">See More</SplitButton>
+                <SplitButton
+                  href={service.title === "UI/UX Design" ? "/ui-ux-design" : service.title === "AI Integration" ? "/ai-capabilities" : "#contact"}
+                  variant={service.dark ? "light" : "dark"}
+                  size="large"
+                  className="mt-5"
+                >
+                  See More
+                </SplitButton>
                 <div className={`relative mt-7 aspect-[16/10] w-full max-w-[480px] overflow-hidden rounded-[18px] ${service.imageBg}`}>
                   <Image
                     src={service.image}
@@ -322,14 +329,14 @@ export default function WhatWeDoSection({
         className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-black"
       >
         {/* Black intro stage */}
-        <div className="what-heading-stage relative z-30 flex w-full max-w-[803px] flex-col items-center gap-[35px] px-5 text-center">
-          <div className="flex size-[50px] shrink-0 items-center justify-center rounded-[8px] border-2 border-[#7974ee]">
-            <svg viewBox="0 0 24 24" fill="none" className="size-[30px] text-[#7974ee]" stroke="currentColor" strokeWidth="2">
+        <div className="what-heading-stage relative z-30 flex w-full max-w-[803px] flex-col items-center gap-[clamp(20px,1.3333vw,32px)] px-5 text-center">
+          <div className="section-icon section-icon--viewport flex shrink-0 items-center justify-center rounded-[8px] border-2 border-[#7974ee]">
+            <svg viewBox="0 0 24 24" fill="none" className="size-[60%] text-[#7974ee]" stroke="currentColor" strokeWidth="2">
               <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
             </svg>
           </div>
 
-          <h2 className="w-full font-['Poppins',sans-serif] text-[34px] font-medium leading-[1.4] text-white sm:text-[46px] lg:text-[60px]">
+          <h2 className="section-title section-title--viewport section-title--light w-full">
             {LINES.map((line, idx) => (
               <span key={idx} className="block overflow-hidden py-[2px]">
                 <span className="what-line block">{line}</span>
@@ -372,7 +379,7 @@ export default function WhatWeDoSection({
                   </p>
                 </div>
 
-                <SplitButton href="#contact" variant="dark" size="large" className="mt-[37px]">See More</SplitButton>
+                <SplitButton href="/ui-ux-design" variant="dark" size="large" className="mt-[37px]">See More</SplitButton>
 
                 {/* Desk with keyboard & wireframe sketchbook */}
                 <div
@@ -495,7 +502,7 @@ export default function WhatWeDoSection({
                   </p>
                 </div>
 
-                <SplitButton href="#contact" variant="light" size="large" className="mt-[37px]">See More</SplitButton>
+                <SplitButton href="/ai-capabilities" variant="light" size="large" className="mt-[37px]">See More</SplitButton>
 
                 {/* Orange phone mockup on concrete steps */}
                 <div

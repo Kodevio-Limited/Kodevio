@@ -42,7 +42,7 @@ export default function WhyBrandsTrustSection({ enabled = true }: { enabled?: bo
       ref={rootRef}
       id="why-trust"
       aria-label="Why Brands Trust Us"
-      className="compact-80 relative mx-auto w-full max-w-[1765px] bg-white px-6 py-20 sm:px-12 lg:py-28"
+      className="compact-fluid relative mx-auto w-full max-w-[1765px] bg-white px-6 py-20 sm:px-12 lg:py-28"
     >
       <div className="flex flex-col gap-6 lg:gap-[23px]">
         {/* Top Row: Heading Block (657) + 2 Cards (525 + 525) matching Figma 678:17745 */}
@@ -62,19 +62,13 @@ export default function WhyBrandsTrustSection({ enabled = true }: { enabled?: bo
               </div>
 
               {/* Title */}
-              <h2
-                data-reveal
-                className="mt-8 lg:mt-[35px] font-['Poppins',sans-serif] text-[34px] sm:text-[44px] lg:text-[48px] xl:text-[60px] font-medium leading-[1.3] xl:leading-[1.4] text-[#2d2f33]"
-              >
+              <h2 data-reveal className="section-title mt-8">
                 Why 200+ Global Brands Trust Us With Their Vision
               </h2>
             </div>
 
             {/* Subcopy */}
-            <p
-              data-reveal
-              className="mt-6 lg:mt-[30px] max-w-[622px] font-['Satoshi'] text-[18px] sm:text-[22px] xl:text-[28px] font-normal leading-[1.4] text-black"
-            >
+            <p data-reveal className="section-subtitle mt-6 max-w-[622px]">
               From rapid agile delivery to rock-solid architecture, here is what sets our design and engineering team apart from traditional agencies.
             </p>
           </div>

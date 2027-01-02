@@ -41,8 +41,8 @@ const FAQS = [
 
 function FaqIcon() {
   return (
-    <span className="flex size-[46px] items-center justify-center rounded-[10px] border border-[#665FEA] bg-white sm:size-[50px]">
-      <svg viewBox="0 0 24 24" fill="none" className="size-[24px] text-[#665FEA]" aria-hidden="true">
+    <span className="flex size-[50px] items-center justify-center rounded-[8px] border-2 border-[#9a96ff] bg-white">
+      <svg viewBox="0 0 24 24" fill="none" className="size-[30px] text-[#665FEA]" aria-hidden="true">
         <path
           d="M9.2 9.1a2.9 2.9 0 1 1 4.3 2.6c-.9.5-1.5 1.1-1.5 2.2v.4"
           stroke="currentColor"
@@ -60,16 +60,16 @@ export default function FaqSection() {
 
   return (
     <section id="faq" aria-label="Frequently asked questions" className="w-full bg-white">
-      <div className="compact-80 mx-auto grid w-full max-w-[1765px] grid-cols-1 gap-12 px-5 py-20 sm:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] xl:gap-[min(80px,4.2vw)] xl:py-[100px]">
+      <div className="compact-fluid mx-auto grid w-full max-w-[1765px] grid-cols-1 gap-12 px-5 py-20 sm:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] xl:gap-[min(80px,4.2vw)] xl:py-[100px]">
         {/* Left */}
         <div className="flex flex-col items-start">
           <FaqIcon />
-          <h2 className="mt-6 font-['Poppins',sans-serif] text-[34px] font-medium leading-[1.25] text-[#2d2f33] sm:text-[46px] lg:text-[52px] lg:leading-[1.3] 2xl:text-[60px]">
+          <h2 className="section-title mt-8">
             Got Questions?
             <br />
             We&apos;ve Got Answers
           </h2>
-          <p className="mt-6 max-w-[520px] font-['Satoshi'] text-[16px] leading-[1.5] text-[#4b4b4b] sm:text-[19px] lg:text-[22px]">
+          <p className="section-subtitle mt-6 max-w-[520px]">
             If you&apos;re unsure where to start or want to see how we can help, reach out, and
             we&apos;ll walk you through it.
           </p>

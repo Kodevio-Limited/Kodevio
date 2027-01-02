@@ -288,17 +288,15 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
     >
       <h2
         data-reveal
-        className={`font-['Poppins',sans-serif] font-medium leading-[1.4] text-[#2d2f33] ${
-          compact ? "text-[30px]" : "text-[60px]"
-        }`}
+        className="section-title"
+        style={compact ? undefined : { fontSize: "64px" }}
       >
         Get A Full SaaS Design Team For Less Than Hiring In-House
       </h2>
       <p
         data-reveal
-        className={`font-['Satoshi'] font-normal leading-[1.4] text-[#2d2f33] ${
-          compact ? "mt-6 max-w-[560px] text-[17px]" : "mt-[36px] w-[937px] text-[28px]"
-        }`}
+        className={`section-subtitle ${compact ? "mt-6 max-w-[560px]" : "mt-[36px] w-[937px]"}`}
+        style={compact ? undefined : { fontSize: "30px" }}
       >
         SaaS teams lose time managing designers, developers, and communication. We join your team
         to design, build, and launch faster.

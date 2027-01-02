@@ -254,7 +254,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
                   <circle cx="12" cy="7" r="4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <h2 data-reveal className="mt-4 font-['Poppins',sans-serif] text-[27px] font-medium leading-[1.3] text-[#2d2f33]">
+              <h2 data-reveal className="section-title mt-8">
                 Hear what our customers are saying
               </h2>
             </div>
@@ -284,7 +284,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
           >
             {/* Header */}
             <div className="review-pad">
-              <div className="flex size-[clamp(40px,2.6vw,50px)] items-center justify-center rounded-[8px] border-2 border-[#9a96ff]">
+              <div className="section-icon section-icon--viewport flex items-center justify-center rounded-[8px] border-2 border-[#9a96ff]">
                 <svg viewBox="0 0 24 24" fill="none" className="size-[60%] text-[#9a96ff]" stroke="currentColor" strokeWidth="2">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" strokeLinecap="round" strokeLinejoin="round" />
                   <circle cx="12" cy="7" r="4" strokeLinecap="round" strokeLinejoin="round" />
@@ -292,7 +292,7 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
               </div>
               <h2
                 data-reveal
-                className="mt-[clamp(14px,3.6vh,39px)] font-['Poppins',sans-serif] text-[clamp(36px,3.125vw,60px)] font-medium leading-[1.4] text-[#2d2f33]"
+                className="section-title section-title--viewport mt-[clamp(14px,1.3333vw,32px)]"
               >
                 <span className="block">Hear what our</span>
                 <span className="block">customers are saying</span>
@@ -317,27 +317,50 @@ export default function ClientReviewSection({ enabled = true }: { enabled?: bool
               </div>
             </div>
 
-            {/* Arrows */}
-            <div className="review-pad mt-[clamp(18px,4vh,44px)] flex justify-end gap-[var(--rgap)]">
+            {/* Arrows — rounded-square arrow buttons matching the global SplitButton glyph */}
+            <div className="review-pad mt-[clamp(18px,4vh,44px)] flex justify-end gap-[clamp(10px,0.9vw,18px)]">
               <button
                 type="button"
                 aria-label="Previous reviews"
                 onClick={() => window.scrollBy({ top: -window.innerHeight, behavior: "smooth" })}
-                className="flex size-[clamp(56px,4.375vw,84px)] items-center justify-center rounded-full bg-[#f1f1f1] text-[#2d2f33] transition-opacity duration-200 hover:opacity-80"
+                className="group flex size-[clamp(56px,4.375vw,84px)] items-center justify-center rounded-[4.5px] bg-white text-[#0c0b0f] shadow-[0_3.6px_14.67px_9.9px_rgba(0,0,0,0.12)] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] hover:bg-[#f4f3f7] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a96ff] focus-visible:ring-offset-2 motion-reduce:transition-none"
               >
-                <svg viewBox="0 0 24 24" fill="none" className="size-[25%]" stroke="currentColor" strokeWidth="2">
-                  <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  className="size-[45%] -scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:-translate-x-[8%] motion-reduce:transition-none"
+                >
+                  <circle cx="4.2" cy="12" r="1.15" fill="currentColor" />
+                  <path
+                    d="M7 12h12.5M14 6.5 19.5 12 14 17.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
               <button
                 type="button"
                 aria-label="Next reviews"
                 onClick={() => window.scrollBy({ top: window.innerHeight, behavior: "smooth" })}
-                className="flex size-[clamp(56px,4.375vw,84px)] items-center justify-center rounded-full text-white"
-                style={{ backgroundColor: "#0f0e13" }}
+                className="group flex size-[clamp(56px,4.375vw,84px)] items-center justify-center rounded-[4.5px] bg-[#0f0e13] text-white shadow-[0_3.6px_7.34px_rgba(0,0,0,0.12)] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] hover:bg-[#23212c] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a96ff] focus-visible:ring-offset-2 motion-reduce:transition-none"
               >
-                <svg viewBox="0 0 24 24" fill="none" className="size-[25%]" stroke="currentColor" strokeWidth="2">
-                  <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  className="size-[45%] transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:translate-x-[8%] motion-reduce:transition-none"
+                >
+                  <circle cx="4.2" cy="12" r="1.15" fill="currentColor" />
+                  <path
+                    d="M7 12h12.5M14 6.5 19.5 12 14 17.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
             </div>

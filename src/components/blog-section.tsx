@@ -47,8 +47,8 @@ const POSTS = [
 
 function BlogIcon() {
   return (
-    <span className="flex size-[46px] items-center justify-center rounded-[10px] border border-[#665FEA] bg-white sm:size-[50px]">
-      <svg viewBox="0 0 24 24" fill="none" className="size-[22px] text-[#665FEA] sm:size-[24px]" aria-hidden="true">
+    <span className="flex size-[50px] items-center justify-center rounded-[8px] border-2 border-[#9a96ff] bg-white">
+      <svg viewBox="0 0 24 24" fill="none" className="size-[30px] text-[#665FEA]" aria-hidden="true">
         <path
           d="M5 4.5h9.5L19 9v10.5H5V4.5Z"
           stroke="currentColor"
@@ -93,10 +93,10 @@ function BlogCard({ post }: { post: (typeof POSTS)[number] }) {
 export default function BlogSection() {
   return (
     <section id="blog" aria-label="Ideas and insights from our blog" className="w-full bg-white">
-      <div className="compact-80 mx-auto w-full max-w-[1662px] px-5 pb-20 pt-20 sm:px-8 lg:pb-[100px] lg:pt-[96px]">
+      <div className="compact-fluid mx-auto w-full max-w-[1662px] px-5 pb-20 pt-20 sm:px-8 lg:pb-[100px] lg:pt-[96px]">
         <header className="flex flex-col items-center text-center">
           <BlogIcon />
-          <h2 className="mt-6 font-['Poppins',sans-serif] text-[34px] font-medium leading-[1.3] text-[#2d2f33] sm:text-[46px] lg:text-[60px] lg:leading-[1.4]">
+          <h2 className="section-title mt-8">
             Ideas &amp; Insights
             <br />
             From Our Blog

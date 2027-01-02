@@ -258,7 +258,7 @@ const NAV_LINKS: NavItem[] = [
       {
         label: "UI/UX Design",
         description: "Interfaces, dashboards & prototypes.",
-        href: "/ui-ux-design",
+        href: "#services",
         icon: "pen",
         category: "design",
       },
@@ -277,9 +277,9 @@ const NAV_LINKS: NavItem[] = [
         category: "dev",
       },
       {
-        label: "AI Capabilities",
+        label: "AI Integration",
         description: "Agents, automation & smart tools.",
-        href: "/ai-capabilities",
+        href: "#services",
         icon: "sparkle",
         category: "dev",
       },
@@ -484,7 +484,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
       }`}
     >
       <div ref={navRef} className="relative">
-        <div className="mx-auto w-full max-w-[1248px] px-6 pt-[clamp(16px,1.65vw,28px)]">
+        <div className="mx-auto w-full max-w-[1248px] px-6 pt-[clamp(16px,1.65vw,28px)] min-[1280px]:max-w-[min(1248px,72vw)]">
           <nav
             aria-label="Primary"
             className="relative flex h-[46px] items-center justify-between md:h-[53px]"
@@ -494,7 +494,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
             </a>
 
             {/* Desktop links — compact, centred inside the 1200px container */}
-            <ul className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-[clamp(24px,2.22vw,32px)] xl:flex">
+            <ul className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-[clamp(12px,1.45vw,24px)] xl:flex">
               {NAV_LINKS.map((link) => {
                 const isOpen = activeLabel === link.label;
                 return (
@@ -508,7 +508,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                       aria-expanded={isOpen}
                       aria-haspopup="menu"
                       onClick={() => toggleMenuPin(link.label)}
-                      className={`flex cursor-pointer items-center gap-[4px] font-[Satoshi] text-[16px] leading-[1.4] font-medium transition-colors duration-200 hover:text-white ${
+                      className={`flex cursor-pointer items-center gap-[4px] font-[Satoshi] text-[15px] leading-[1.4] font-medium transition-colors duration-200 hover:text-white 2xl:text-[16px] ${
                         isOpen ? "text-white" : "text-[#e9e9e9]"
                       }`}
                     >
@@ -524,12 +524,24 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
               })}
               <li>
                 <Link
+                  href="/about"
+                  onClick={() => {
+                    closeMega();
+                    setMenuOpen(false);
+                  }}
+                  className="flex cursor-pointer items-center font-[Satoshi] text-[15px] leading-[1.4] font-medium text-[#e9e9e9] transition-colors duration-200 hover:text-white 2xl:text-[16px]"
+                >
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/contact"
                   onClick={() => {
                     closeMega();
                     setMenuOpen(false);
                   }}
-                  className="flex cursor-pointer items-center font-[Satoshi] text-[16px] leading-[1.4] font-medium text-[#e9e9e9] transition-colors duration-200 hover:text-white"
+                  className="flex cursor-pointer items-center font-[Satoshi] text-[15px] leading-[1.4] font-medium text-[#e9e9e9] transition-colors duration-200 hover:text-white 2xl:text-[16px]"
                 >
                   Contact
                 </Link>
@@ -585,7 +597,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
               : "pointer-events-none invisible -translate-y-2 opacity-0"
           } transition-[opacity,transform,visibility] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]`}
         >
-          <div className="mx-auto w-[min(1200px,100%)] overflow-hidden rounded-[24px] border border-[#e9e5f3] bg-white shadow-[0_28px_80px_-24px_rgba(15,10,40,0.38),0_2px_10px_rgba(15,10,40,0.06)]">
+          <div className="mx-auto w-[min(1200px,100%)] overflow-hidden rounded-[24px] border border-[#e9e5f3] bg-white shadow-[0_28px_80px_-24px_rgba(15,10,40,0.38),0_2px_10px_rgba(15,10,40,0.06)] min-[1280px]:w-[min(1200px,72vw)]">
             <div className="grid min-h-[496px] w-full grid-cols-[minmax(0,1fr)_minmax(360px,420px)] gap-[clamp(32px,4vw,48px)] px-6 py-6">
               <div className="flex min-w-0 flex-col">
                 {panelMenu.tabs ? (
@@ -812,6 +824,22 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
                   </li>
                 );
               })}
+              <li>
+                <Link
+                  href="/about"
+                  onClick={() => {
+                    closeMega();
+                    setMenuOpen(false);
+                    setMobileAccordion(null);
+                  }}
+                  className="flex w-full items-center justify-between rounded-2xl px-5 py-3 font-[Satoshi] text-[17px] font-medium text-white transition-colors duration-200 hover:bg-white/10"
+                >
+                  <span>About</span>
+                  <svg viewBox="0 0 24 24" fill="none" className="size-4 text-white" aria-hidden="true">
+                    <path d="M7 17 17 7M17 7H7M17 7v10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/contact"
