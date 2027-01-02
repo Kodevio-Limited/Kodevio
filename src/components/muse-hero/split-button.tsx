@@ -31,7 +31,7 @@ type SplitButtonAsButton = SplitButtonBase & {
 };
 
 export default function SplitButton(props: SplitButtonAsAnchor | SplitButtonAsButton) {
-  const { children, className = "", labelClassName = "", size = "default" } = props;
+  const { children, className = "", labelClassName = "", size = "large" } = props;
 
   const xl = size === "xl";
   const large = size === "large";

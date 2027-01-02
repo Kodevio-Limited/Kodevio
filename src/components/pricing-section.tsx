@@ -128,6 +128,7 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
   useEffect(() => {
     if (compact) {
       blockRef.current?.style.removeProperty("zoom");
+      blockRef.current?.style.removeProperty("--pricing-btn-zoom");
       return;
     }
     const el = blockRef.current;
@@ -135,8 +136,14 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
     const apply = () => {
       // Rows are full-bleed: fit the canvas to the viewport width exactly so
       // the wave strips run edge to edge. The copy block is scaled separately.
-      const scale = Math.min(1, window.innerWidth / 2052, (window.innerHeight - 24) / 1091);
-      el.style.setProperty("zoom", String(Math.max(0.5, scale)));
+      const scale = Math.max(
+        0.5,
+        Math.min(1, window.innerWidth / 2052, (window.innerHeight - 24) / 1091),
+      );
+      el.style.setProperty("zoom", String(scale));
+      // Cancel both the canvas zoom and the copy block's 0.8 transform so the
+      // CTA stays the same physical size as every other SplitButton.
+      el.style.setProperty("--pricing-btn-zoom", String(1 / (scale * 0.8)));
     };
     apply();
     window.addEventListener("resize", apply);
@@ -280,11 +287,11 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
 
   const copyBlock = (
     <div
-      className={
+      className={`pricing-copy ${
         compact
           ? "flex w-full flex-col items-center px-5 text-center"
           : "absolute left-[499px] top-[357px] flex w-[1055px] origin-center flex-col items-center text-center [transform:scale(0.8)]"
-      }
+      }`}
     >
       <h2
         data-reveal
@@ -305,7 +312,7 @@ export default function PricingSection({ enabled = true }: { enabled?: boolean }
         <SplitButton
           href="#contact"
           variant="dark"
-          size={compact ? "default" : "large"}
+          size="large"
           onClick={(event) => {
             event.preventDefault();
             const target = document.getElementById("contact");

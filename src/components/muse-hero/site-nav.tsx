@@ -551,6 +551,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
             <div className="relative z-10 flex items-center gap-2">
               <div className="hidden sm:block">
                 <SplitButton
+                  size="large"
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToSection("#contact");
@@ -858,6 +859,7 @@ export default function SiteNav({ isNavVisible = true }: { isNavVisible?: boolea
               </li>
               <li className="pt-1 sm:hidden">
                 <SplitButton
+                  size="large"
                   className="w-full [&>span:last-child]:flex-1"
                   onClick={(e) => {
                     e.preventDefault();

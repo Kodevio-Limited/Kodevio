@@ -13,7 +13,7 @@ export default function DarkSplitButton({
   className?: string;
 }) {
   return (
-    <SplitButton href={href} variant="dark" size="xl" className={className}>
+    <SplitButton href={href} variant="dark" size="large" className={className}>
       {children}
     </SplitButton>
   );

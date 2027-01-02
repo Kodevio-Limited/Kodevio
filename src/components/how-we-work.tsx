@@ -212,6 +212,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
   useEffect(() => {
     if (compact) {
       blockRef.current?.style.removeProperty("zoom");
+      blockRef.current?.style.removeProperty("--how-btn-zoom");
       return;
     }
     const el = blockRef.current;
@@ -219,8 +220,12 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
     const apply = () => {
       // Match the homepage's compact-fluid scale so headers and body copy stay
       // identical across sections at 1920 / 1366 / in-between widths.
-      const scale = Math.min(window.innerWidth / 2400, window.innerHeight / 1350);
-      el.style.setProperty("zoom", String(Math.max(0.45, scale)));
+      const scale = Math.max(
+        0.45,
+        Math.min(window.innerWidth / 2400, window.innerHeight / 1350),
+      );
+      el.style.setProperty("zoom", String(scale));
+      el.style.setProperty("--how-btn-zoom", String(1 / scale));
     };
     apply();
     window.addEventListener("resize", apply);
@@ -361,7 +366,7 @@ export default function HowWeWorkSection({ enabled = true }: { enabled?: boolean
             </div>
           </div>
         ) : (
-          <div key="desktop" ref={blockRef} className="relative flex h-[624px] w-[1765px] shrink-0 items-start justify-between">
+          <div key="desktop" ref={blockRef} className="how-work-block relative flex h-[624px] w-[1765px] shrink-0 items-start justify-between">
             {/* Left column */}
             <div className="w-[723px] pt-0">
               <div className="flex size-[50px] items-center justify-center rounded-[8px] border-2 border-[#989898]">

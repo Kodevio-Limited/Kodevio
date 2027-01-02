@@ -325,6 +325,7 @@ export default function BottomDock({ visible = true }: { visible?: boolean }) {
 
             <SplitButton
               href="#contact"
+              size="large"
               variant={darkBackdrop ? "dark" : "light"}
               onClick={(e) => {
                 closeMenu();

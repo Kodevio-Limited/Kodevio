@@ -329,7 +329,7 @@ export default function OtherBrandsSection() {
             </p>
 
             <div className="mt-[26px]">
-              <SplitButton href={`#${brand.id}`} variant="dark" size="xl">
+              <SplitButton href={`#${brand.id}`} variant="dark" size="large">
                 {brand.cta}
               </SplitButton>
             </div>

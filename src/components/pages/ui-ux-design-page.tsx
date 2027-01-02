@@ -128,7 +128,7 @@ export default function UiUxDesignPage() {
               We craft intuitive digital experiences that combine thoughtful design, seamless functionality, and user-focused strategy to help businesses stand out.
             </p>
             <div data-sx-reveal style={delay(240)} className="mt-8">
-              <SplitButton href="#contact" variant="light" size="xl">Get Started</SplitButton>
+              <SplitButton href="#contact" variant="light" size="large">Get Started</SplitButton>
             </div>
             <div data-sx-reveal style={delay(320)} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
               <div className="flex items-center">
@@ -293,7 +293,7 @@ export default function UiUxDesignPage() {
               Explore how we&apos;ve helped ambitious brands design, build, and scale high converting web platforms, mobile apps, and AI-powered solutions.
             </p>
             <div className="mt-7 flex justify-center">
-              <SplitButton href="#contact" variant="light" size="xl">See All Work</SplitButton>
+              <SplitButton href="#contact" variant="light" size="large">See All Work</SplitButton>
             </div>
           </div>
 

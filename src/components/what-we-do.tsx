@@ -2,7 +2,7 @@
 
 import SplitButton from "@/components/muse-hero/split-button";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -349,11 +349,14 @@ export default function WhatWeDoSection({
         <div className="absolute inset-0 flex items-center overflow-hidden">
           <div
             className="what-rail relative h-[1080px] w-[3688px] shrink-0"
-            style={{
-              zoom,
-              transform: "translate3d(0,0,0)",
-              backfaceVisibility: "hidden",
-            }}
+            style={
+              {
+                zoom,
+                "--rail-btn-zoom": String(1 / zoom),
+                transform: "translate3d(0,0,0)",
+                backfaceVisibility: "hidden",
+              } as CSSProperties
+            }
           >
             {/* ---------------- CARD 1: UI/UX Design (Light) ---------------- */}
             <article

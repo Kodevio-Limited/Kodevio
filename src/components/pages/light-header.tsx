@@ -40,7 +40,7 @@ export default function LightHeader({
 
         <div className="justify-self-end">
           {dark ? (
-            <SplitButton href={ctaHref} variant="light" size="xl">Get Started</SplitButton>
+            <SplitButton href={ctaHref} variant="light" size="large">Get Started</SplitButton>
           ) : (
             <DarkSplitButton href={ctaHref}>Get Started</DarkSplitButton>
           )}

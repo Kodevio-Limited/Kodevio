@@ -780,6 +780,29 @@ body {
     zoom: 0.8;
     zoom: calc(100vw / 2400px);
   }
+
+  /* Buttons keep one consistent physical size everywhere and cancel the
+     section-level zoom / transform scaling of their parent canvas. */
+  .compact-fluid .split-button {
+    zoom: 1.25;
+    zoom: calc(2400px / 100vw);
+  }
+
+  .compact-80 .split-button {
+    zoom: 1.25;
+  }
+}
+
+.how-work-block .split-button {
+  zoom: var(--how-btn-zoom, 1);
+}
+
+.pricing-copy .split-button {
+  zoom: var(--pricing-btn-zoom, 1);
+}
+
+.what-rail .split-button {
+  zoom: var(--rail-btn-zoom, 1);
 }
 
 /* ============================================================
